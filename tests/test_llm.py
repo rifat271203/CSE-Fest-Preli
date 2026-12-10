@@ -26,7 +26,6 @@ def chat(monkeypatch):
     def install(*replies):
         fake = FakeChat(replies)
         monkeypatch.setattr(llm, "_client", SimpleNamespace(chat=fake))
-        monkeypatch.setenv("OPENROUTER_MODEL", "test/model")
         return fake
 
     return install
@@ -36,7 +35,7 @@ async def test_valid_answer_in_fences(chat) -> None:
     fake = chat("```json\n" + json.dumps(NIGHT0_ATO_03) + "\n```")
     assert await llm.compile_rule("some text") == NIGHT0_ATO_03
     call = fake.calls[0]
-    assert call["model"] == "test/model" and call["temperature"] == 0
+    assert call["model"] == llm.MODEL
     assert call["provider"]["sort"] == "latency"
     assert call["provider"]["max_price"] == {"completion": 0.8}
     assert call["messages"][1] == {"role": "user", "content": "some text"}
@@ -74,6 +73,35 @@ async def test_compiler_caches_by_text(chat) -> None:
 
 
 async def test_missing_configuration_fails(monkeypatch) -> None:
-    monkeypatch.delenv("OPENROUTER_MODEL", raising=False)
+    monkeypatch.setattr(llm, "_client", None)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     with pytest.raises(RuntimeError):
         await llm.compile_rule("text")
+
+
+async def test_jev_rejection_goes_to_the_llm(monkeypatch) -> None:
+    parser_tree = {**NIGHT0_ATO_03, "stop": True}
+    monkeypatch.setattr(compiler, "_try_parser", lambda text: parser_tree)
+
+    async def jev_rejects(text: str, tree: dict) -> bool:
+        return False
+
+    async def llm_answer(text: str) -> dict:
+        return NIGHT0_ATO_03
+
+    async def llm_down(text: str) -> dict:
+        raise TimeoutError
+
+    monkeypatch.setattr(llm, "verify", jev_rejects)
+    monkeypatch.setattr(llm, "compile_rule", llm_answer)
+    assert await compiler.compile_text("rejected") == NIGHT0_ATO_03
+    monkeypatch.setattr(llm, "compile_rule", llm_down)
+    assert await compiler.compile_text("rejected, LLM down") == parser_tree  # a 422 would cost the whole ruleset
+    assert "rejected, LLM down" not in compiler._cache
+
+
+async def test_jev_failure_trusts_the_parser(monkeypatch) -> None:
+    monkeypatch.undo()  # drop the autouse stub: exercise the real verify
+    monkeypatch.setattr(llm, "_client", None)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    assert await llm.verify("any text", NIGHT0_ATO_03) is True

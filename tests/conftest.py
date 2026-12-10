@@ -28,7 +28,11 @@ KNOWN_TEXTS: dict[str, dict] = {}
 
 
 @pytest.fixture(autouse=True)
-def fresh_state():
+def fresh_state(monkeypatch):
+    async def jev_approves(text: str, tree: dict) -> bool:
+        return True
+
+    monkeypatch.setattr(llm, "verify", jev_approves)  # no network in tests; test_llm covers a rejection
     sequencer.sessions.clear()
     compiler._cache.clear()
     KNOWN_TEXTS.clear()

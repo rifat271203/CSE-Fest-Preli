@@ -1,4 +1,4 @@
-"""Ruleset compilation: hand-written parser first, LLM fallback (Rule Language §1, §1.8)."""
+"""Ruleset compilation: hand-written parser, checked by Jev, LLM fallback (Rule Language §1, §1.8)."""
 
 import asyncio
 import logging
@@ -24,15 +24,22 @@ async def compile_ruleset(raw: dict) -> Ruleset:
 
 
 async def compile_text(text: str) -> dict:
+    """Parser first; Jev checks its tree; the LLM compiles only when the parser declines or Jev rejects."""
     if text in _cache:
         return _cache[text]
-    tree = _try_parser(text)
-    if tree is None:
-        try:
-            tree = await llm.compile_rule(text)
-        except Exception as exc:
+    parsed = _try_parser(text)
+    if parsed is not None and await llm.verify(text, parsed):
+        _cache[text] = parsed
+        return parsed
+    try:
+        tree = await llm.compile_rule(text)
+    except Exception as exc:
+        if parsed is None:
             log.warning("LLM could not compile %r: %s", text, exc)
             raise CompilationFailed(text) from exc
+        # A 422 would drop the whole ruleset to its default: one doubtful rule costs less.
+        log.warning("Jev rejected the parser and the LLM failed on %r (%s); keeping the parser's tree", text, exc)
+        return parsed  # not cached: Jev and the LLM get another try next time
     _cache[text] = tree
     return tree
 

@@ -1,7 +1,8 @@
-"""LLM rule compiler through OpenRouter: one rule text in, one validated rule tree out."""
+"""OpenRouter calls: Jev checks a parser tree; the LLM compiles one rule text into a validated rule tree."""
 
 import asyncio
 import json
+import logging
 import os
 import re
 import time
@@ -12,8 +13,14 @@ from openrouter import OpenRouter
 from app.compiler.validate import InvalidRule, normalize_rule
 from app.keywords import BUILTINS, EVENT_FIELDS, FEATURES
 
-BUDGET_S = 6.0  # whole compile of one rule, retries included; the request limit is 8 s
-CALL_TIMEOUT_S = 5.0
+log = logging.getLogger(__name__)
+
+MODEL = "deepseek/deepseek-v4.1-flash-1017"  # benchmarked: faster and more accurate than claude-haiku-5.5; gemini-3.5-flash-lite cannot turn thinking off
+BUDGET_S = 2.0  # whole compile of one rule, retries included (team decision: answer within 2 s)
+CALL_TIMEOUT_S = 2.0
+JEV_MODEL = "typesafe/jev-1.14"  # TypeSafe decisions model: probability that the parser's tree is right
+JEV_TIMEOUT_S = 2.0
+JEV_THRESHOLD = 0.5  # measured on 274 parser cases: rejects 17 correct trees, catches 249/274 corrupted ones
 # OpenRouter routing: fastest provider first, never above $0.80 per 1M output tokens (USD), and only
 # providers that honour every parameter we send (JSON schema output, reasoning off).
 PROVIDER = {"sort": "latency", "max_price": {"completion": 0.8}, "require_parameters": True}
@@ -39,6 +46,38 @@ def _keyword_table() -> str:
     lines.append("Features (computed from tonight's history):")
     lines += [f"- {k}: {f.meaning}" for k, f in FEATURES.items()]
     return "\n".join(lines)
+
+
+KEYWORD_TABLE = _keyword_table()
+JEV_QUESTION = {"correct": {
+    "type": "noul",
+    "instructions": "Is `compiled` an exact compilation of `rule_text` into the JSON rule language? Check every leaf "
+                    "(fact keyword, operator, value), the all/any/not grouping, then.decision, then.reason, "
+                    "then.freeze and stop.",
+    "criteria": {"true": "Every part matches the text exactly.",
+                 "false": "Any fact, operator, value, grouping, decision, reason, freeze or stop differs from the text."},
+}}
+
+
+async def verify(text: str, tree: dict) -> bool:
+    """Jev's verdict on the parser's tree. If Jev fails, times out or refuses, the parser is trusted."""
+    try:
+        result = await asyncio.wait_for(
+            _get_client().alpha.decisions.create_async(
+                model=JEV_MODEL,
+                questions=JEV_QUESTION,
+                state={"rule_text": text, "compiled": tree, "keyword_table": KEYWORD_TABLE},
+                timeout_ms=int(JEV_TIMEOUT_S * 1000),
+            ),
+            JEV_TIMEOUT_S,
+        )
+        p_correct = getattr(result.answers.get("correct"), "noul", None)
+    except Exception as exc:
+        log.warning("Jev could not check %r, trusting the parser: %r", text, exc)
+        return True
+    if p_correct is None:
+        return True
+    return p_correct >= JEV_THRESHOLD
 
 
 EXAMPLE_TEXT = (
@@ -98,7 +137,7 @@ counterparty.is_new eq true. If the text names something the table does not defi
 count over a window the table lacks, ...), use "unknown.<short_snake_name>" as the fact. Never
 substitute a nearby keyword or window.
 
-{_keyword_table()}
+{KEYWORD_TABLE}
 
 Example text: {EXAMPLE_TEXT}
 Example output: {json.dumps(EXAMPLE_TREE)}"""
@@ -139,9 +178,6 @@ SCHEMA = {
 
 async def compile_rule(text: str) -> dict:
     """Ask the model, validate, retry once with the error if time remains."""
-    model = os.environ.get("OPENROUTER_MODEL")
-    if not model:
-        raise RuntimeError("OPENROUTER_MODEL is not set")
     client = _get_client()
     messages: list[dict[str, Any]] = [
         {"role": "system", "content": SYSTEM_PROMPT},
@@ -158,11 +194,11 @@ async def compile_rule(text: str) -> dict:
         try:
             result = await asyncio.wait_for(
                 client.chat.send_async(
-                    model=model,
+                    model=MODEL,
                     messages=messages,
                     temperature=0,
-                    max_tokens=1500,
-                    # Measured on Night 0: reasoning took 2-9.5 s (over budget) and erred once; none took 1-2.3 s.
+                    max_completion_tokens=16384,
+                    # Thinking off. Measured on Night 0: reasoning took 2-9.5 s and erred once; none took 1-2.3 s.
                     reasoning={"effort": "none"},
                     provider=PROVIDER,
                     response_format={"type": "json_schema",

@@ -12,12 +12,20 @@ from app.validation import parse_event
 app = FastAPI(title="Night Watch", redirect_slashes=False)
 
 
-@app.middleware("http")
-async def normalize_path(request: Request, call_next):
-    # "/decide/" and "//decide" (base URL with a trailing slash) both reach "/decide".
-    path = re.sub(r"/+", "/", request.scope["path"])
-    request.scope["path"] = path.rstrip("/") or "/"
-    return await call_next(request)
+class NormalizePath:
+    """Plain ASGI middleware: cheaper than @app.middleware("http"), which wraps every request in a task."""
+
+    def __init__(self, app) -> None:
+        self.app = app
+
+    async def __call__(self, scope, receive, send) -> None:
+        # "/decide/" and "//decide" (base URL with a trailing slash) both reach "/decide".
+        if scope["type"] == "http":
+            scope["path"] = re.sub(r"/+", "/", scope["path"]).rstrip("/") or "/"
+        await self.app(scope, receive, send)
+
+
+app.add_middleware(NormalizePath)
 
 
 @app.exception_handler(HTTPException)
@@ -36,7 +44,7 @@ async def server_error(request: Request, exc: Exception) -> JSONResponse:
 
 
 @app.get("/health")
-def health() -> dict[str, str]:
+async def health() -> dict[str, str]:
     return {"status": "ok"}
 
 

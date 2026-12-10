@@ -25,7 +25,7 @@ Requires [uv](https://docs.astral.sh/uv/).
 git clone https://github.com/rifat271203/CSE-Fest-Preli.git
 cd CSE-Fest-Preli
 uv sync
-cp .env.example .env   # fill in OPENROUTER_API_KEY and OPENROUTER_MODEL
+cp .env.example .env   # fill in OPENROUTER_API_KEY
 uv run --env-file .env uvicorn app.main:app --reload
 uv run pytest
 ```
@@ -61,7 +61,7 @@ The service keeps all night state in memory, so it must run as a single process 
 | `app/night.py` | Balances, holds, freezes, analyst verdicts and the decision pipeline |
 | `app/keywords.py`, `app/features.py` | The keyword table, built-in facts and history features |
 | `app/engine.py` | Condition and ruleset evaluation |
-| `app/compiler/` | English rule text to condition tree: hand-written parser first (`parser.py`), LLM fallback (`llm.py`), then validation against the keyword table. Results are cached by text. |
+| `app/compiler/` | English rule text to condition tree: hand-written parser first (`parser.py`); TypeSafe Jev 1.14 (`typesafe/jev-1.14`, OpenRouter decisions API) checks every parser tree; when the parser declines or Jev rejects its tree, the LLM (`llm.py`) compiles the rule; then validation against the keyword table. Jev and the LLM each get 2 s. If Jev fails it trusts the parser; if Jev rejects and the LLM fails, the parser's tree is kept. Results are cached by text. |
 
 Every night processes its events one at a time in `seq` order, so concurrent requests on one account can never overspend.
 
@@ -70,7 +70,7 @@ When several rules match without stopping, the most severe decision wins (DECLIN
 ## Tech stack
 
 - Python 3.13, FastAPI, Uvicorn
-- Rule compilation: LLM via the OpenRouter Python SDK (`openrouter`), model set by `OPENROUTER_MODEL`
+- Rule compilation: OpenRouter Python SDK (`openrouter`): `deepseek/deepseek-v4.1-flash-1017` (thinking off) compiles, `typesafe/jev-1.14` verifies parser output
 - Tests: pytest (async tests via anyio), httpx
 - Packaging: uv
 - Hosting: Railway (Dockerfile)
@@ -83,7 +83,7 @@ Open-source libraries: [FastAPI](https://fastapi.tiangolo.com/), [Uvicorn](https
 
 - Cursor (Grok)
 - Claude Code (Claude Opus 5.5)
-- Rule compilation at runtime: an LLM served through OpenRouter
+- Rule compilation at runtime: DeepSeek V4.1 Flash and TypeSafe Jev 1.14, served through OpenRouter
 
 List any other models or coding assistants here before you submit.
 
