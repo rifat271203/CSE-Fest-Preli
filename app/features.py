@@ -34,8 +34,7 @@ def _same(a: Any, b: Any) -> bool:
 def compute_fact(name: str, event: dict, night: NightView) -> Any:
     """Value of one fact for `event`; None means missing. `night.history` excludes `event`."""
     if name.startswith("event."):
-        value = get_path(event, name[len("event."):])
-        return None if isinstance(value, (dict, list)) else value
+        return get_path(event, name[len("event."):])  # objects stay present; leaf() can't compare them
     if name in BUILTINS:
         return _builtin(name, event, night)
     feature = FEATURES.get(name)

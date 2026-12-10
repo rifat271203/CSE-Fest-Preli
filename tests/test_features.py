@@ -82,5 +82,5 @@ def test_event_fields_and_unknown_names() -> None:
     now = transfer(2, 0, 10, memo="")
     assert fact("event.memo", now) == ""
     assert fact("event.counterparty.first_seen", now) is None
-    assert fact("event.customer", now) is None
+    assert fact("event.customer", now) == now["customer"]  # present object, not missing (§1.5)
     assert fact("f.risk_score", now) is None
