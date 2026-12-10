@@ -14,6 +14,9 @@ from app.keywords import BUILTINS, EVENT_FIELDS, FEATURES
 
 BUDGET_S = 6.0  # whole compile of one rule, retries included; the request limit is 8 s
 CALL_TIMEOUT_S = 5.0
+# OpenRouter routing: fastest provider first, never above $0.80 per 1M output tokens (USD), and only
+# providers that honour every parameter we send (JSON schema output, reasoning off).
+PROVIDER = {"sort": "latency", "max_price": {"completion": 0.8}, "require_parameters": True}
 
 _client: OpenRouter | None = None
 
@@ -161,6 +164,7 @@ async def compile_rule(text: str) -> dict:
                     max_tokens=1500,
                     # Measured on Night 0: reasoning took 2-9.5 s (over budget) and erred once; none took 1-2.3 s.
                     reasoning={"effort": "none"},
+                    provider=PROVIDER,
                     response_format={"type": "json_schema",
                                      "json_schema": {"name": "rule", "schema": SCHEMA, "strict": False}},
                     timeout_ms=int(timeout * 1000),

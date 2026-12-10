@@ -37,6 +37,8 @@ async def test_valid_answer_in_fences(chat) -> None:
     assert await llm.compile_rule("some text") == NIGHT0_ATO_03
     call = fake.calls[0]
     assert call["model"] == "test/model" and call["temperature"] == 0
+    assert call["provider"]["sort"] == "latency"
+    assert call["provider"]["max_price"] == {"completion": 0.8}
     assert call["messages"][1] == {"role": "user", "content": "some text"}
 
 
