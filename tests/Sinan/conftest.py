@@ -60,9 +60,22 @@ MARKERS = {
 }
 
 
+def _load_dotenv(path: Path) -> None:
+    """Put KEY=VALUE lines of the git-ignored .env into os.environ (real environment variables win)."""
+    if not path.is_file():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            key, _, value = line.partition("=")
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
 def pytest_configure(config):
     for name, doc in MARKERS.items():
         config.addinivalue_line("markers", f"{name}: {doc}")
+    if config.getoption("--llm", False):
+        _load_dotenv(HERE.parents[1] / ".env")
     if config.getoption("--target", "app") == "live" and not config.getoption("--live-url", None):
         raise pytest.UsageError("--target live needs --live-url URL (or NW_BASE_URL)")
 
@@ -95,6 +108,16 @@ def pytest_collection_modifyitems(config, items):
             item.add_marker(pytest.mark.skip(reason="only meaningful with --target live"))
 
 
+def pytest_terminal_summary(terminalreporter):
+    from support.latency import summary_lines
+
+    lines = summary_lines()
+    if lines:
+        terminalreporter.section("Night Watch end-to-end latency (grader limit 8 s)")
+        for line in lines:
+            terminalreporter.write_line(line)
+
+
 @pytest.fixture(scope="session")
 def anyio_backend():
     return "asyncio"
@@ -114,7 +137,16 @@ def fuzz_events(request) -> int:
 @pytest.fixture(autouse=True)
 def compiler(request, monkeypatch, target):
     fc = FakeCompiler()
-    if target == "live" or "llm" in request.keywords:
+    if target == "live" or ("llm" in request.keywords and target == "app"):  # the reference has no LLM
+        if target == "app":
+            # The app caches one OpenRouter client (bound to the event loop it first ran on); every pytest
+            # test has its own loop, so start each test with a fresh client.  A deployed server has one loop.
+            try:
+                llm_mod = importlib.import_module(HOOKS["app"].split(":")[0])
+                if hasattr(llm_mod, "_client"):
+                    monkeypatch.setattr(llm_mod, "_client", None)
+            except ImportError:
+                pass
         yield fc
         return
     modname, attr = HOOKS[target].split(":")

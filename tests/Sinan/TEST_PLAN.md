@@ -144,3 +144,28 @@ The spec is silent here; `test_ambiguities.py` pins these choices (marked `ambig
 
 The reference model is a complete in-memory implementation of the spec. It lives under
 `tests/Sinan/` only so the suite has something to check itself against.
+
+## End-to-end with the real LLM (`test_e2e_live_llm.py`)
+
+```
+uv run pytest tests/Sinan/test_e2e_live_llm.py --llm -v                      # in-process app, real OpenRouter
+uv run pytest tests/Sinan/test_e2e_live_llm.py --llm --target live --live-url https://...
+```
+
+`--llm` loads OPENROUTER_API_KEY / OPENROUTER_MODEL from the git-ignored `.env`. Nothing is faked: rule texts
+are English, every answer is checked against the reference model, every request must answer in < 8 s, and a
+latency table (p50 / p95 / max per scenario) prints at the end. Each test runs twice: `deployed` (parser first,
+as shipped) and `llm_only` (parser switched off, so every text hits the LLM: the worst case).
+
+Scenarios: Night 0 replay; a 25-event night with 7 rules + a RULES_UPDATE of 4; all 36 catalog rules in one
+SESSION_START; shuffled bursts with duplicates; 8 nights starting at once with different rulesets; 12 nights
+starting with identical rules (cold cache); /health and another night staying fast while a big ruleset compiles;
+6 simultaneous RULES_UPDATEs; a 4-night shuffled rush.
+
+First run (2026-12-10, deepseek-v4.1-flash): 10 passed, 9 failed, all for real reasons:
+* the hand-written parser mis-compiles 9 of the 36 catalog texts instead of declining them to the LLM
+  (dormant, beneficiary-reset, nested-either, gambling-pos and night-hours lose or invent conditions);
+* under 36 concurrent LLM calls the provider's tail latency reaches 8-13 s; llm.py's 5 s per-call timeout then
+  fails the whole ruleset with 422. Raw single-call latency: p50 1.4 s / max 3.5 s alone, max 3.5 s at 8
+  concurrent, p90 8.6 s / max 13.3 s at 36 concurrent.
+Worst answer seen in any scenario: 5.1 s (limit 8 s).
