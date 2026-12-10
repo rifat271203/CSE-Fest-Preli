@@ -48,7 +48,8 @@ def _condition(cond: Any, depth: int) -> dict:
         return {"not": _condition(cond["not"], depth + 1)}
 
     fact, op = cond.get("fact"), cond.get("op")
-    if type(fact) is not str or not (is_known_fact(fact) or fact.startswith("unknown.")):
+    # Undefined names (parser: x.undefined, LLM: unknown.<name>) are legal and always read as missing.
+    if type(fact) is not str or not (is_known_fact(fact) or fact.startswith("unknown.") or fact == "x.undefined"):
         raise InvalidRule(f"unknown fact {fact!r}: use a keyword from the table or unknown.<name>")
     if op not in OPERATORS:
         raise InvalidRule(f"bad operator {op!r}")

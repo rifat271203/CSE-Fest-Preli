@@ -1,8 +1,8 @@
 {
  "totals": {
-  "PASS": 184,
-  "FAIL": 84,
-  "MANUAL": 6
+  "PASS": 274,
+  "FAIL": 0,
+  "MANUAL": 0
  },
  "by_category": {
   "anchor": {
@@ -16,59 +16,59 @@
    "MANUAL": 0
   },
   "op": {
-   "PASS": 19,
-   "FAIL": 3,
+   "PASS": 22,
+   "FAIL": 0,
    "MANUAL": 0
   },
   "empty": {
-   "PASS": 4,
-   "FAIL": 1,
-   "MANUAL": 1
+   "PASS": 6,
+   "FAIL": 0,
+   "MANUAL": 0
   },
   "not": {
-   "PASS": 3,
-   "FAIL": 3,
+   "PASS": 6,
+   "FAIL": 0,
    "MANUAL": 0
   },
   "grouping": {
-   "PASS": 1,
-   "FAIL": 6,
-   "MANUAL": 2
+   "PASS": 9,
+   "FAIL": 0,
+   "MANUAL": 0
   },
   "outcome": {
-   "PASS": 17,
-   "FAIL": 1,
+   "PASS": 18,
+   "FAIL": 0,
    "MANUAL": 0
   },
   "types": {
-   "PASS": 15,
-   "FAIL": 3,
+   "PASS": 18,
+   "FAIL": 0,
    "MANUAL": 0
   },
   "enum-words": {
-   "PASS": 11,
-   "FAIL": 6,
-   "MANUAL": 1
+   "PASS": 18,
+   "FAIL": 0,
+   "MANUAL": 0
   },
   "undefined": {
-   "PASS": 8,
-   "FAIL": 1,
-   "MANUAL": 1
+   "PASS": 10,
+   "FAIL": 0,
+   "MANUAL": 0
   },
   "kw-event": {
-   "PASS": 36,
-   "FAIL": 20,
+   "PASS": 56,
+   "FAIL": 0,
    "MANUAL": 0
   },
   "kw-builtin": {
-   "PASS": 4,
-   "FAIL": 12,
+   "PASS": 16,
+   "FAIL": 0,
    "MANUAL": 0
   },
   "kw-feature": {
-   "PASS": 59,
-   "FAIL": 28,
-   "MANUAL": 1
+   "PASS": 88,
+   "FAIL": 0,
+   "MANUAL": 0
   },
   "disabled": {
    "PASS": 2,
@@ -80,7 +80,7 @@
   {
    "check": "import time < 1000 ms",
    "verdict": "PASS",
-   "detail": "263.2 ms"
+   "detail": "74.9 ms"
   },
   {
    "check": "has compile_rule()",
@@ -114,8 +114,8 @@
   },
   {
    "check": "cold compile_ruleset of 10 rules < 50 ms",
-   "verdict": "FAIL",
-   "detail": "raised CompilationError: no outcome found"
+   "verdict": "PASS",
+   "detail": "22.8 ms"
   }
  ],
  "rulesets": [
@@ -134,11 +134,11 @@
   {
    "id": "RS-DISABLED-UNDEF",
    "spec": "PS 8.2: disabled rules' facts and undefined names excluded; event.* excluded",
-   "problems": [
-    "facts_read expected ['account.balance'] got []"
-   ],
-   "verdict": "FAIL",
-   "facts_read": []
+   "problems": [],
+   "verdict": "PASS",
+   "facts_read": [
+    "account.balance"
+   ]
   },
   {
    "id": "RS-EMPTY",
@@ -186,8 +186,8 @@
   },
   {
    "check": "compile_ruleset with no rules key",
-   "verdict": "FAIL",
-   "detail": "KeyError: 'rules' (only CompilationError may escape)"
+   "verdict": "PASS",
+   "detail": "returned {\"default\": {\"decision\": \"APPROVE\", \"reason\": \"NONE\"}, \"rules\": [], \"version\": \"v\"}"
   }
  ],
  "cases": [
@@ -279,7 +279,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.58
+   "ms": 3.27
   },
   {
    "id": "ANCHOR-2",
@@ -369,7 +369,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.3
+   "ms": 2.69
   },
   {
    "id": "ANCHOR-3",
@@ -431,7 +431,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.66
+   "ms": 1.45
   },
   {
    "id": "ANCHOR-4-PDFWRAP",
@@ -521,7 +521,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 2.22
+   "ms": 2.48
   },
   {
    "id": "ANCHOR-5-SPACES",
@@ -583,7 +583,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.7
+   "ms": 1.4
   },
   {
    "id": "OP-GTE-1",
@@ -627,7 +627,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.29
+   "ms": 0.6
   },
   {
    "id": "OP-GTE-2",
@@ -671,7 +671,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.27
+   "ms": 0.55
   },
   {
    "id": "OP-LTE-1",
@@ -715,7 +715,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.29
+   "ms": 0.61
   },
   {
    "id": "OP-LTE-2",
@@ -740,13 +740,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "OP-LTE-2",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "event.amount",
+     "op": "lte",
+     "value": 2500
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.62
   },
   {
    "id": "OP-GT",
@@ -790,7 +803,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.45
+   "ms": 0.57
   },
   {
    "id": "OP-LT",
@@ -834,7 +847,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.37
+   "ms": 0.69
   },
   {
    "id": "OP-EQ-1",
@@ -878,7 +891,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.4
+   "ms": 1.05
   },
   {
    "id": "OP-EQ-2",
@@ -922,7 +935,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.44
+   "ms": 1.18
   },
   {
    "id": "OP-EQ-3",
@@ -966,7 +979,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.56
+   "ms": 1.0
   },
   {
    "id": "OP-EQ-NUM",
@@ -1010,7 +1023,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.44
+   "ms": 1.25
   },
   {
    "id": "OP-NEQ-1",
@@ -1054,7 +1067,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.41
+   "ms": 1.16
   },
   {
    "id": "OP-NEQ-2",
@@ -1079,13 +1092,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "OP-NEQ-2",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "event.merchant.country",
+     "op": "neq",
+     "value": "BD"
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.89
   },
   {
    "id": "OP-IN-1",
@@ -1137,7 +1163,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.49
+   "ms": 1.17
   },
   {
    "id": "OP-IN-2",
@@ -1187,7 +1213,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.32
+   "ms": 0.85
   },
   {
    "id": "OP-IN-ONE",
@@ -1235,7 +1261,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.3
+   "ms": 0.8
   },
   {
    "id": "OP-NOTIN-ONE",
@@ -1283,7 +1309,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.31
+   "ms": 0.82
   },
   {
    "id": "OP-NOTIN-2",
@@ -1335,7 +1361,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.33
+   "ms": 0.87
   },
   {
    "id": "OP-CONT-1",
@@ -1385,7 +1411,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.5
+   "ms": 0.88
   },
   {
    "id": "OP-CONT-ONE",
@@ -1433,7 +1459,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.34
+   "ms": 0.83
   },
   {
    "id": "OP-MISS-1",
@@ -1458,13 +1484,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "OP-MISS-1",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "event.memo",
+     "op": "is_missing",
+     "value": null
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.61
   },
   {
    "id": "OP-MISS-2",
@@ -1508,7 +1547,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.6
+   "ms": 0.96
   },
   {
    "id": "OP-ORDER-LIST",
@@ -1560,7 +1599,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.61
+   "ms": 0.91
   },
   {
    "id": "EMPTY-IN",
@@ -1604,7 +1643,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.56
+   "ms": 0.89
   },
   {
    "id": "EMPTY-NOTIN",
@@ -1648,7 +1687,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.63
+   "ms": 1.0
   },
   {
    "id": "EMPTY-CONT",
@@ -1678,9 +1717,9 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
-     "op": "eq",
-     "value": true
+     "fact": "event.memo",
+     "op": "contains_any",
+     "value": []
     },
     "then": {
      "decision": "HOLD",
@@ -1689,12 +1728,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: event.memo contains_any [] | unexpected: <undefined fact: always false> | expected=event.memo contains_any [] | got=<undefined fact: always false>"
-   ],
-   "verdict": "MANUAL",
-   "exact": false,
-   "ms": 0.52
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.95
   },
   {
    "id": "EMPTY-ALL",
@@ -1734,7 +1771,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.33
+   "ms": 0.35
   },
   {
    "id": "EMPTY-ANY",
@@ -1762,9 +1799,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
-     "op": "eq",
-     "value": true
+     "any": []
     },
     "then": {
      "decision": "DECLINE",
@@ -1773,12 +1808,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: unexpected: <undefined fact: always false> | expected=ANY[] | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.41
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.35
   },
   {
    "id": "EMPTY-ALL-AND",
@@ -1840,7 +1873,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.74
+   "ms": 0.89
   },
   {
    "id": "NOT-LEAF",
@@ -1888,7 +1921,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.58
+   "ms": 0.67
   },
   {
    "id": "NOT-GROUP-BOTH",
@@ -1960,7 +1993,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.87
+   "ms": 1.39
   },
   {
    "id": "NOT-GROUP-EITHER",
@@ -2004,7 +2037,7 @@
      "not": {
       "any": [
        {
-        "fact": "x.undefined",
+        "fact": "event.customer.segment",
         "op": "eq",
         "value": "ELDERLY"
        },
@@ -2023,12 +2056,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: event.customer.segment eq \"ELDERLY\" | unexpected: <undefined fact: always false> | expected=NOT(ANY[event.amount lt 100, event.customer.segment eq \"ELDERLY\"]) | got=NOT(ANY[<undefined fact: always false>, event.amount lt 100])"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.64
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.88
   },
   {
    "id": "NOT-INSIDE-ALL",
@@ -2077,7 +2108,7 @@
       },
       {
        "not": {
-        "fact": "x.undefined",
+        "fact": "counterparty.confirmed_fraud",
         "op": "eq",
         "value": true
        }
@@ -2091,12 +2122,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: counterparty.confirmed_fraud eq true | unexpected: <undefined fact: always false> | expected=ALL[event.amount gte 1000, NOT(counterparty.confirmed_fraud eq true)] | got=ALL[event.amount gte 1000, NOT(<undefined fact: always false>)]"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.58
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.24
   },
   {
    "id": "NOT-UNDEF",
@@ -2144,7 +2173,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.45
+   "ms": 0.89
   },
   {
    "id": "NOT-ALLTHESE",
@@ -2193,9 +2222,9 @@
      "not": {
       "all": [
        {
-        "fact": "x.undefined",
+        "fact": "event.entry_mode",
         "op": "eq",
-        "value": true
+        "value": "ONLINE"
        },
        {
         "fact": "event.amount",
@@ -2217,12 +2246,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: event.entry_mode eq \"ONLINE\" | unexpected: <undefined fact: always false> | expected=NOT(ALL[event.amount lte 100, event.entry_mode eq \"ONLINE\", event.merchant.country eq \"BD\"]) | got=NOT(ALL[<undefined fact: always false>, event.amount lte 100, event.merchant.country eq \"BD\"])"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 1.2
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.5
   },
   {
    "id": "GRP-BOTH",
@@ -2268,7 +2295,7 @@
        "value": 20000
       },
       {
-       "fact": "x.undefined",
+       "fact": "event.customer.segment",
        "op": "eq",
        "value": "ELDERLY"
       }
@@ -2281,12 +2308,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: event.customer.segment eq \"ELDERLY\" | unexpected: <undefined fact: always false> | expected=ALL[event.amount gte 20000, event.customer.segment eq \"ELDERLY\"] | got=ALL[<undefined fact: always false>, event.amount gte 20000]"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.78
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.85
   },
   {
    "id": "GRP-EITHER",
@@ -2348,7 +2373,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.86
+   "ms": 0.94
   },
   {
    "id": "GRP-ALLTHESE",
@@ -2397,9 +2422,9 @@
     "when": {
      "all": [
       {
-       "fact": "x.undefined",
+       "fact": "event.customer.segment",
        "op": "eq",
-       "value": true
+       "value": "STUDENT"
       },
       {
        "fact": "event.amount",
@@ -2423,12 +2448,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: event.customer.segment eq \"STUDENT\" | unexpected: <undefined fact: always false> | expected=ALL[event.amount gte 10000, event.customer.segment eq \"STUDENT\", event.memo contains_any [\"job\", \"visa\"]] | got=ALL[<undefined fact: always false>, event.amount gte 10000, event.memo contains_any [\"job\", \"visa\"]]"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 1.24
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.48
   },
   {
    "id": "GRP-ANYONE",
@@ -2472,14 +2495,19 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "all": [
+     "any": [
       {
        "fact": "f.mins_since_sim_swap",
        "op": "lte",
        "value": 30
       },
       {
-       "fact": "x.undefined",
+       "fact": "f.mins_since_device_change",
+       "op": "lte",
+       "value": 30
+      },
+      {
+       "fact": "f.mins_since_reset",
        "op": "lte",
        "value": 30
       }
@@ -2492,12 +2520,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: f.mins_since_device_change lte 30; f.mins_since_reset lte 30 | unexpected: <undefined fact: always false> | expected=ANY[f.mins_since_device_change lte 30, f.mins_since_reset lte 30, f.mins_since_sim_swap lte 30] | got=ALL[<undefined fact: always false>, f.mins_since_sim_swap lte 30]"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 1.27
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 2.16
   },
   {
    "id": "GRP-THREE",
@@ -2553,9 +2579,9 @@
        "value": 5000
       },
       {
-       "fact": "x.undefined",
+       "fact": "txn.geo_is_home",
        "op": "eq",
-       "value": true
+       "value": false
       }
      ]
     },
@@ -2566,12 +2592,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: txn.geo_is_home eq false | unexpected: <undefined fact: always false> | expected=ALL[event.amount gte 5000, f.cashouts_10m gte 3, txn.geo_is_home eq false] | got=ALL[<undefined fact: always false>, event.amount gte 5000, f.cashouts_10m gte 3]"
-   ],
-   "verdict": "MANUAL",
-   "exact": false,
-   "ms": 1.24
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.68
   },
   {
    "id": "GRP-NESTED",
@@ -2626,7 +2650,7 @@
     "when": {
      "all": [
       {
-       "fact": "x.undefined",
+       "fact": "event.customer.segment",
        "op": "eq",
        "value": "ELDERLY"
       },
@@ -2638,7 +2662,7 @@
          "value": 50000
         },
         {
-         "fact": "x.undefined",
+         "fact": "counterparty.is_new",
          "op": "eq",
          "value": true
         }
@@ -2658,12 +2682,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: counterparty.is_new eq true; event.customer.segment eq \"ELDERLY\" | unexpected: <undefined fact: always false>; <undefined fact: always false> | expected=ALL[ANY[counterparty.is_new eq true, event.amount gte 50000], event.customer.segment eq \"ELDERLY\", event.rail eq \"RTGS\"] | got=ALL[<undefined fact: always false>, ANY[<undefined fact: always false>, event.amount gte 50000], event.rail eq \"RTGS\"]"
-   ],
-   "verdict": "MANUAL",
-   "exact": false,
-   "ms": 1.19
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.23
   },
   {
    "id": "GRP-DEEP",
@@ -2725,13 +2747,63 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: unbalanced groups",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: unbalanced groups"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "GRP-DEEP",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "all": [
+      {
+       "fact": "event.customer.segment",
+       "op": "eq",
+       "value": "ELDERLY"
+      },
+      {
+       "any": [
+        {
+         "fact": "event.amount",
+         "op": "gte",
+         "value": 20000
+        },
+        {
+         "all": [
+          {
+           "fact": "counterparty.is_new",
+           "op": "eq",
+           "value": true
+          },
+          {
+           "fact": "event.memo",
+           "op": "contains_any",
+           "value": [
+            "police",
+            "arrest"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "not": {
+        "fact": "event.counterparty.bank",
+        "op": "eq",
+        "value": "Byte City Bank"
+       }
+      }
+     ]
+    },
+    "then": {
+     "decision": "DECLINE",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": true
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 2.28
   },
   {
    "id": "GRP-ANY-OF-ALLS",
@@ -2788,21 +2860,34 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "all": [
+     "any": [
       {
-       "fact": "event.entry_mode",
-       "op": "eq",
-       "value": true
+       "all": [
+        {
+         "fact": "event.entry_mode",
+         "op": "eq",
+         "value": "ONLINE"
+        },
+        {
+         "fact": "event.merchant.country",
+         "op": "neq",
+         "value": "BD"
+        }
+       ]
       },
       {
-       "fact": "x.undefined",
-       "op": "eq",
-       "value": true
-      },
-      {
-       "fact": "event.amount",
-       "op": "gt",
-       "value": 100000
+       "all": [
+        {
+         "fact": "event.entry_mode",
+         "op": "eq",
+         "value": "POS"
+        },
+        {
+         "fact": "event.amount",
+         "op": "gt",
+         "value": 100000
+        }
+       ]
       }
      ]
     },
@@ -2813,12 +2898,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: event.entry_mode eq \"POS\"; event.entry_mode eq \"ONLINE\"; event.merchant.country neq \"BD\" | unexpected: <undefined fact: always false>; event.entry_mode eq true | expected=ANY[ALL[event.amount gt 100000, event.entry_mode eq \"POS\"], ALL[event.entry_mode eq \"ONLINE\", event.merchant.country neq \"BD\"]] | got=ALL[<undefined fact: always false>, event.amount gt 100000, event.entry_mode eq true]"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 1.7
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 2.13
   },
   {
    "id": "GRP-COMMA-AND",
@@ -2869,12 +2952,12 @@
        "value": 1000
       },
       {
-       "fact": "x.undefined",
+       "fact": "event.customer.segment",
        "op": "eq",
-       "value": true
+       "value": "STUDENT"
       },
       {
-       "fact": "x.undefined",
+       "fact": "counterparty.is_new",
        "op": "eq",
        "value": true
       }
@@ -2887,12 +2970,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: counterparty.is_new eq true; event.customer.segment eq \"STUDENT\" | unexpected: <undefined fact: always false>; <undefined fact: always false> | expected=ALL[counterparty.is_new eq true, event.amount gte 1000, event.customer.segment eq \"STUDENT\"] | got=ALL[<undefined fact: always false>, <undefined fact: always false>, event.amount gte 1000]"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.81
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.98
   },
   {
    "id": "OUT-ATO",
@@ -2936,7 +3017,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.44
+   "ms": 0.69
   },
   {
    "id": "OUT-MULE",
@@ -2980,7 +3061,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.49
+   "ms": 0.63
   },
   {
    "id": "OUT-SES",
@@ -3024,7 +3105,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.41
+   "ms": 0.59
   },
   {
    "id": "OUT-CT",
@@ -3068,7 +3149,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.32
+   "ms": 0.58
   },
   {
    "id": "OUT-DR",
@@ -3112,7 +3193,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.27
+   "ms": 0.67
   },
   {
    "id": "OUT-NONE-APPROVE",
@@ -3156,7 +3237,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.27
+   "ms": 0.66
   },
   {
    "id": "OUT-APPROVE-REASON",
@@ -3200,7 +3281,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.26
+   "ms": 0.58
   },
   {
    "id": "OUT-HOLD-NOANALYST",
@@ -3225,13 +3306,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "OUT-HOLD-NOANALYST",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "event.amount",
+     "op": "gte",
+     "value": 1
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "CARD_TESTING",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.54
   },
   {
    "id": "OUT-HOLD-NONE",
@@ -3275,7 +3369,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.36
+   "ms": 0.76
   },
   {
    "id": "OUT-DECL-NOFRZ-STOP",
@@ -3319,7 +3413,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.45
+   "ms": 0.61
   },
   {
    "id": "OUT-FIRST-1SENT",
@@ -3363,7 +3457,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.52
+   "ms": 0.59
   },
   {
    "id": "OUT-FIRST-2SENT",
@@ -3407,7 +3501,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.53
+   "ms": 0.66
   },
   {
    "id": "OUT-LAST-2SENT",
@@ -3451,7 +3545,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.56
+   "ms": 0.6
   },
   {
    "id": "OUT-STOP-MIDDLE",
@@ -3495,7 +3589,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.5
+   "ms": 0.63
   },
   {
    "id": "OUT-CURLY-STOP",
@@ -3539,7 +3633,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.46
+   "ms": 0.63
   },
   {
    "id": "OUT-CURLY-QUOTES",
@@ -3583,7 +3677,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.52
+   "ms": 0.56
   },
   {
    "id": "OUT-REASON-WORDS-IN-QUOTES",
@@ -3633,7 +3727,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.62
+   "ms": 0.77
   },
   {
    "id": "OUT-INJECTION",
@@ -3683,7 +3777,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.63
+   "ms": 0.78
   },
   {
    "id": "TY-NUM1",
@@ -3727,7 +3821,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.72
+   "ms": 0.84
   },
   {
    "id": "TY-TRUE",
@@ -3752,13 +3846,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "TY-TRUE",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "counterparty.is_new",
+     "op": "eq",
+     "value": true
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.52
   },
   {
    "id": "TY-FALSE",
@@ -3802,7 +3909,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.59
+   "ms": 0.51
   },
   {
    "id": "TY-STR7000",
@@ -3846,7 +3953,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.47
+   "ms": 0.53
   },
   {
    "id": "TY-NULL",
@@ -3890,7 +3997,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.48
+   "ms": 0.5
   },
   {
    "id": "TY-NEG",
@@ -3934,7 +4041,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.6
+   "ms": 0.74
   },
   {
    "id": "TY-NEG-LT",
@@ -3978,7 +4085,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.48
+   "ms": 0.57
   },
   {
    "id": "TY-BIG",
@@ -4022,7 +4129,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.54
+   "ms": 0.67
   },
   {
    "id": "TY-ZERO",
@@ -4066,7 +4173,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.39
+   "ms": 0.7
   },
   {
    "id": "TY-STRNUM-LIST",
@@ -4094,13 +4201,29 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "TY-STRNUM-LIST",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "event.agent_id",
+     "op": "in",
+     "value": [
+      "101",
+      "202"
+     ]
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.65
   },
   {
    "id": "TY-NUMLIST",
@@ -4154,7 +4277,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.64
+   "ms": 0.83
   },
   {
    "id": "TY-CASE",
@@ -4198,7 +4321,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.5
+   "ms": 0.57
   },
   {
    "id": "TY-SPACES",
@@ -4242,7 +4365,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.53
+   "ms": 0.6
   },
   {
    "id": "TY-BANGLA",
@@ -4294,7 +4417,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.74
+   "ms": 0.88
   },
   {
    "id": "TY-BANGLISH",
@@ -4344,7 +4467,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.6
+   "ms": 0.75
   },
   {
    "id": "TY-COMMA-IN-QUOTE",
@@ -4394,7 +4517,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.52
+   "ms": 0.67
   },
   {
    "id": "TY-EMPTYSTR",
@@ -4442,7 +4565,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.54
+   "ms": 0.72
   },
   {
    "id": "TY-NUMWORD-IN-QUOTE",
@@ -4467,13 +4590,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "TY-NUMWORD-IN-QUOTE",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "event.memo",
+     "op": "eq",
+     "value": "50000 Taka or more"
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.54
   },
   {
    "id": "EN-RTGS",
@@ -4517,7 +4653,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.3
+   "ms": 0.33
   },
   {
    "id": "EN-INTERNAL",
@@ -4561,7 +4697,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.4
+   "ms": 0.44
   },
   {
    "id": "EN-RAIL-LIST",
@@ -4611,7 +4747,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.39
+   "ms": 0.64
   },
   {
    "id": "EN-ELDERLY",
@@ -4641,7 +4777,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "event.customer.segment",
      "op": "eq",
      "value": "ELDERLY"
     },
@@ -4652,12 +4788,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: event.customer.segment eq \"ELDERLY\" | unexpected: <undefined fact: always false> | expected=event.customer.segment eq \"ELDERLY\" | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.31
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.38
   },
   {
    "id": "EN-ELDERLY2",
@@ -4687,9 +4821,9 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "event.customer.segment",
      "op": "eq",
-     "value": true
+     "value": "ELDERLY"
     },
     "then": {
      "decision": "HOLD",
@@ -4698,12 +4832,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: event.customer.segment eq \"ELDERLY\" | unexpected: <undefined fact: always false> | expected=event.customer.segment eq \"ELDERLY\" | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.2
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.37
   },
   {
    "id": "EN-60PLUS",
@@ -4747,7 +4879,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.18
+   "ms": 0.4
   },
   {
    "id": "EN-AGE-1825",
@@ -4791,7 +4923,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.19
+   "ms": 0.42
   },
   {
    "id": "EN-EXPAT",
@@ -4816,13 +4948,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "EN-EXPAT",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "event.customer.segment",
+     "op": "eq",
+     "value": "EXPAT_FAMILY"
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.36
   },
   {
    "id": "EN-SEG-LIST",
@@ -4872,7 +5017,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.33
+   "ms": 0.87
   },
   {
    "id": "EN-ONLINE",
@@ -4902,9 +5047,9 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "event.entry_mode",
      "op": "eq",
-     "value": true
+     "value": "ONLINE"
     },
     "then": {
      "decision": "DECLINE",
@@ -4913,12 +5058,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: event.entry_mode eq \"ONLINE\" | unexpected: <undefined fact: always false> | expected=event.entry_mode eq \"ONLINE\" | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.18
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.35
   },
   {
    "id": "EN-POS",
@@ -4962,7 +5105,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.2
+   "ms": 0.52
   },
   {
    "id": "EN-VERDICT",
@@ -5006,7 +5149,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.29
+   "ms": 0.66
   },
   {
    "id": "EN-TYPE-MFS",
@@ -5050,7 +5193,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.65
+   "ms": 0.77
   },
   {
    "id": "EN-TYPE-CARD",
@@ -5094,7 +5237,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.26
+   "ms": 0.34
   },
   {
    "id": "EN-TYPE-LIST",
@@ -5127,9 +5270,12 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
-     "op": "eq",
-     "value": true
+     "fact": "event.type",
+     "op": "in",
+     "value": [
+      "TRANSFER",
+      "BILL_PAY"
+     ]
     },
     "then": {
      "decision": "DECLINE",
@@ -5138,12 +5284,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: event.type in [\"TRANSFER\", \"BILL_PAY\"] | unexpected: <undefined fact: always false> | expected=event.type in [\"TRANSFER\", \"BILL_PAY\"] | got=<undefined fact: always false>"
-   ],
-   "verdict": "MANUAL",
-   "exact": false,
-   "ms": 0.41
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.02
   },
   {
    "id": "EN-ISNEW-ONLY",
@@ -5168,13 +5312,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "EN-ISNEW-ONLY",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "counterparty.is_new",
+     "op": "eq",
+     "value": true
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.5
   },
   {
    "id": "EN-ISNEW-2",
@@ -5218,7 +5375,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.35
+   "ms": 0.46
   },
   {
    "id": "EN-ISNEW-FALSE",
@@ -5250,7 +5407,7 @@
     "when": {
      "fact": "counterparty.is_new",
      "op": "eq",
-     "value": true
+     "value": false
     },
     "then": {
      "decision": "DECLINE",
@@ -5259,12 +5416,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: counterparty.is_new eq false | unexpected: counterparty.is_new eq true | expected=counterparty.is_new eq false | got=counterparty.is_new eq true"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.32
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.62
   },
   {
    "id": "UD-RISK",
@@ -5308,7 +5463,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.67
+   "ms": 0.82
   },
   {
    "id": "UD-WIN-FAIL12",
@@ -5352,7 +5507,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.44
+   "ms": 0.91
   },
   {
    "id": "UD-WIN-OUT45",
@@ -5396,7 +5551,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.48
+   "ms": 1.02
   },
   {
    "id": "UD-WIN-OUT60COUNT-OK",
@@ -5440,7 +5595,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.4
+   "ms": 0.91
   },
   {
    "id": "UD-WIN-CARD20",
@@ -5484,7 +5639,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.41
+   "ms": 0.93
   },
   {
    "id": "UD-WIN-CARDMAX60",
@@ -5509,13 +5664,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "UD-WIN-CARDMAX60",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "x.undefined",
+     "op": "gte",
+     "value": 5000
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.96
   },
   {
    "id": "UD-VELOCITY",
@@ -5559,7 +5727,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.64
+   "ms": 0.83
   },
   {
    "id": "UD-MISSING",
@@ -5603,7 +5771,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.78
+   "ms": 0.74
   },
   {
    "id": "UD-WIN-SENDERS30-EXCL",
@@ -5647,7 +5815,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.64
+   "ms": 1.15
   },
   {
    "id": "UD-MIX",
@@ -5686,9 +5854,18 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "event.amount",
-     "op": "gte",
-     "value": 100000
+     "any": [
+      {
+       "fact": "x.undefined",
+       "op": "gte",
+       "value": 80
+      },
+      {
+       "fact": "event.amount",
+       "op": "gte",
+       "value": 100000
+      }
+     ]
     },
     "then": {
      "decision": "HOLD",
@@ -5697,12 +5874,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: <undefined fact: always false> | expected=ANY[<undefined fact: always false>, event.amount gte 100000] | got=event.amount gte 100000"
-   ],
-   "verdict": "MANUAL",
-   "exact": false,
-   "ms": 0.48
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.32
   },
   {
    "id": "EV-01-amount",
@@ -5746,7 +5921,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.37
+   "ms": 0.78
   },
   {
    "id": "EV-02-account_id",
@@ -5790,7 +5965,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.31
+   "ms": 0.59
   },
   {
    "id": "EV-03-account_id",
@@ -5823,7 +5998,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "event.account_id",
      "op": "in",
      "value": [
       "A-1",
@@ -5837,12 +6012,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: event.account_id in [\"A-1\", \"A-2\"] | unexpected: <undefined fact: always false> | expected=event.account_id in [\"A-1\", \"A-2\"] | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.45
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.8
   },
   {
    "id": "EV-04-customer.id",
@@ -5872,7 +6045,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "event.customer.id",
      "op": "eq",
      "value": "C-9"
     },
@@ -5883,12 +6056,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: event.customer.id eq \"C-9\" | unexpected: <undefined fact: always false> | expected=event.customer.id eq \"C-9\" | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.29
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.5
   },
   {
    "id": "EV-05-customer.id",
@@ -5915,13 +6086,28 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "EV-05-customer.id",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "event.customer.id",
+     "op": "not_in",
+     "value": [
+      "C-1"
+     ]
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.67
   },
   {
    "id": "EV-06-customer.segment",
@@ -5965,7 +6151,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.4
+   "ms": 0.52
   },
   {
    "id": "EV-07-customer.age_band",
@@ -6053,7 +6239,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.36
+   "ms": 0.64
   },
   {
    "id": "EV-09-customer.account_age_days",
@@ -6097,7 +6283,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.39
+   "ms": 0.89
   },
   {
    "id": "EV-10-customer.last_active_days",
@@ -6127,9 +6313,9 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
-     "op": "eq",
-     "value": true
+     "fact": "event.customer.last_active_days",
+     "op": "gte",
+     "value": 365
     },
     "then": {
      "decision": "HOLD",
@@ -6138,12 +6324,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: event.customer.last_active_days gte 365 | unexpected: <undefined fact: always false> | expected=event.customer.last_active_days gte 365 | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.26
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.72
   },
   {
    "id": "EV-11-customer.last_active_days",
@@ -6173,7 +6357,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "event.customer.last_active_days",
      "op": "gt",
      "value": 180
     },
@@ -6184,12 +6368,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: event.customer.last_active_days gt 180 | unexpected: <undefined fact: always false> | expected=event.customer.last_active_days gt 180 | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.66
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.78
   },
   {
    "id": "EV-12-customer.avg_monthly_out",
@@ -6233,7 +6415,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.55
+   "ms": 0.75
   },
   {
    "id": "EV-13-customer.avg_monthly_out",
@@ -6258,13 +6440,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "EV-13-customer.avg_monthly_out",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "event.customer.avg_monthly_out",
+     "op": "gte",
+     "value": 100000
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.94
   },
   {
    "id": "EV-14-customer.home_geo",
@@ -6308,7 +6503,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.34
+   "ms": 0.62
   },
   {
    "id": "EV-15-customer.home_geo",
@@ -6358,7 +6553,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.34
+   "ms": 0.71
   },
   {
    "id": "EV-16-geo",
@@ -6388,7 +6583,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "event.geo",
      "op": "eq",
      "value": "Teknaf"
     },
@@ -6399,12 +6594,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: event.geo eq \"Teknaf\" | unexpected: <undefined fact: always false> | expected=event.geo eq \"Teknaf\" | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.51
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.66
   },
   {
    "id": "EV-17-geo",
@@ -6454,7 +6647,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.73
+   "ms": 0.97
   },
   {
    "id": "EV-18-device_id",
@@ -6498,7 +6691,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.4
+   "ms": 0.52
   },
   {
    "id": "EV-19-device_id",
@@ -6531,7 +6724,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "event.device_id",
      "op": "not_in",
      "value": [
       "D-1",
@@ -6545,12 +6738,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: event.device_id not_in [\"D-1\", \"D-2\"] | unexpected: <undefined fact: always false> | expected=event.device_id not_in [\"D-1\", \"D-2\"] | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.65
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.77
   },
   {
    "id": "EV-20-rail",
@@ -6594,7 +6785,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.44
+   "ms": 0.56
   },
   {
    "id": "EV-21-memo",
@@ -6619,13 +6810,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "EV-21-memo",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "event.memo",
+     "op": "is_missing",
+     "value": null
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.65
   },
   {
    "id": "EV-22-counterparty.account_id",
@@ -6669,7 +6873,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.43
+   "ms": 0.5
   },
   {
    "id": "EV-23-counterparty.account_id",
@@ -6702,7 +6906,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "event.counterparty.account_id",
      "op": "in",
      "value": [
       "X-1",
@@ -6716,12 +6920,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: event.counterparty.account_id in [\"X-1\", \"A-2\"] | unexpected: <undefined fact: always false> | expected=event.counterparty.account_id in [\"X-1\", \"A-2\"] | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.65
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.75
   },
   {
    "id": "EV-24-counterparty.bank",
@@ -6765,7 +6967,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.38
+   "ms": 0.54
   },
   {
    "id": "EV-25-counterparty.bank",
@@ -6797,7 +6999,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "event.counterparty.bank",
      "op": "not_in",
      "value": [
       "Byte City Bank"
@@ -6810,12 +7012,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: event.counterparty.bank not_in [\"Byte City Bank\"] | unexpected: <undefined fact: always false> | expected=event.counterparty.bank not_in [\"Byte City Bank\"] | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.62
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.69
   },
   {
    "id": "EV-26-counterparty.name",
@@ -6863,7 +7063,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.58
+   "ms": 0.72
   },
   {
    "id": "EV-27-counterparty.first_seen",
@@ -6907,7 +7107,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.54
+   "ms": 0.72
   },
   {
    "id": "EV-28-agent_id",
@@ -6951,7 +7151,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.52
+   "ms": 0.7
   },
   {
    "id": "EV-29-agent_id",
@@ -6979,13 +7179,29 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "EV-29-agent_id",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "event.agent_id",
+     "op": "in",
+     "value": [
+      "AG-1",
+      "AG-2"
+     ]
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.66
   },
   {
    "id": "EV-30-card_id",
@@ -7029,7 +7245,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.33
+   "ms": 0.49
   },
   {
    "id": "EV-31-card_id",
@@ -7073,7 +7289,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.28
+   "ms": 0.58
   },
   {
    "id": "EV-32-merchant.id",
@@ -7117,7 +7333,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.35
+   "ms": 0.51
   },
   {
    "id": "EV-33-merchant.id",
@@ -7167,7 +7383,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.48
+   "ms": 0.76
   },
   {
    "id": "EV-34-merchant.category",
@@ -7211,7 +7427,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.36
+   "ms": 0.56
   },
   {
    "id": "EV-35-merchant.country",
@@ -7255,7 +7471,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.26
+   "ms": 0.55
   },
   {
    "id": "EV-36-entry_mode",
@@ -7299,7 +7515,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.25
+   "ms": 0.52
   },
   {
    "id": "EV-37-biller_category",
@@ -7324,13 +7540,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "EV-37-biller_category",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "event.biller_category",
+     "op": "eq",
+     "value": "GAS"
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.53
   },
   {
    "id": "EV-38-biller_category",
@@ -7378,7 +7607,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.34
+   "ms": 0.62
   },
   {
    "id": "EV-39-source",
@@ -7408,7 +7637,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "event.source",
      "op": "eq",
      "value": "Acme Ltd"
     },
@@ -7419,12 +7648,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: event.source eq \"Acme Ltd\" | unexpected: <undefined fact: always false> | expected=event.source eq \"Acme Ltd\" | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.5
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.56
   },
   {
    "id": "EV-40-source",
@@ -7468,7 +7695,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.43
+   "ms": 0.7
   },
   {
    "id": "EV-41-source_country",
@@ -7498,9 +7725,9 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "event.source_country",
      "op": "eq",
-     "value": true
+     "value": "AE"
     },
     "then": {
      "decision": "HOLD",
@@ -7509,12 +7736,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: event.source_country eq \"AE\" | unexpected: <undefined fact: always false> | expected=event.source_country eq \"AE\" | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.22
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.77
   },
   {
    "id": "EV-42-source_country",
@@ -7547,7 +7772,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "event.source_country",
      "op": "in",
      "value": [
       "MY",
@@ -7561,12 +7786,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: event.source_country in [\"MY\", \"IT\"] | unexpected: <undefined fact: always false> | expected=event.source_country in [\"MY\", \"IT\"] | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.5
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.89
   },
   {
    "id": "EV-43-success",
@@ -7610,7 +7833,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.28
+   "ms": 0.53
   },
   {
    "id": "EV-44-success",
@@ -7654,7 +7877,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.31
+   "ms": 0.57
   },
   {
    "id": "EV-45-old_device_id",
@@ -7679,13 +7902,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "EV-45-old_device_id",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "event.old_device_id",
+     "op": "eq",
+     "value": "D-1"
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.6
   },
   {
    "id": "EV-46-old_device_id",
@@ -7729,7 +7965,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.32
+   "ms": 0.66
   },
   {
    "id": "EV-47-new_device_id",
@@ -7773,7 +8009,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.3
+   "ms": 0.61
   },
   {
    "id": "EV-48-new_device_id",
@@ -7805,7 +8041,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "event.new_device_id",
      "op": "in",
      "value": [
       "D-9"
@@ -7818,12 +8054,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: event.new_device_id in [\"D-9\"] | unexpected: <undefined fact: always false> | expected=event.new_device_id in [\"D-9\"] | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.46
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.78
   },
   {
    "id": "EV-49-method",
@@ -7853,9 +8087,9 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "event.method",
      "op": "eq",
-     "value": true
+     "value": "CALL_CENTER"
     },
     "then": {
      "decision": "HOLD",
@@ -7864,12 +8098,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: event.method eq \"CALL_CENTER\" | unexpected: <undefined fact: always false> | expected=event.method eq \"CALL_CENTER\" | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.22
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.61
   },
   {
    "id": "EV-50-method",
@@ -7919,7 +8151,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.67
+   "ms": 0.8
   },
   {
    "id": "EV-51-beneficiary.account_id",
@@ -7963,7 +8195,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.6
+   "ms": 0.58
   },
   {
    "id": "EV-52-beneficiary.bank",
@@ -8007,7 +8239,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.38
+   "ms": 0.56
   },
   {
    "id": "EV-53-beneficiary.name",
@@ -8034,13 +8266,28 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "EV-53-beneficiary.name",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "event.beneficiary.name",
+     "op": "contains_any",
+     "value": [
+      "agent"
+     ]
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.76
   },
   {
    "id": "EV-54-ref_seq",
@@ -8084,7 +8331,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.41
+   "ms": 0.79
   },
   {
    "id": "EV-55-verdict",
@@ -8128,7 +8375,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.24
+   "ms": 0.48
   },
   {
    "id": "EV-56-type",
@@ -8172,7 +8419,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.3
+   "ms": 0.54
   },
   {
    "id": "BI-01-account.balance",
@@ -8216,7 +8463,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.42
+   "ms": 0.92
   },
   {
    "id": "BI-02-account.balance",
@@ -8246,7 +8493,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "account.balance",
      "op": "gte",
      "value": 1000000
     },
@@ -8257,12 +8504,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: account.balance gte 1000000 | unexpected: <undefined fact: always false> | expected=account.balance gte 1000000 | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.47
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.71
   },
   {
    "id": "BI-03-txn.hour",
@@ -8306,7 +8551,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.34
+   "ms": 0.71
   },
   {
    "id": "BI-04-txn.hour",
@@ -8356,7 +8601,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.33
+   "ms": 0.71
   },
   {
    "id": "BI-05-txn.geo_is_home",
@@ -8381,13 +8626,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "BI-05-txn.geo_is_home",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "txn.geo_is_home",
+     "op": "eq",
+     "value": true
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.51
   },
   {
    "id": "BI-06-txn.geo_is_home",
@@ -8417,7 +8675,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "event.customer.home_geo",
+     "fact": "txn.geo_is_home",
      "op": "eq",
      "value": false
     },
@@ -8428,12 +8686,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: txn.geo_is_home eq false | unexpected: event.customer.home_geo eq false | expected=txn.geo_is_home eq false | got=event.customer.home_geo eq false"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.39
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.7
   },
   {
    "id": "BI-07-txn.amount_pct_of_monthly_avg",
@@ -8477,7 +8733,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.41
+   "ms": 0.81
   },
   {
    "id": "BI-08-txn.amount_pct_of_monthly_avg",
@@ -8507,7 +8763,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "event.amount",
+     "fact": "txn.amount_pct_of_monthly_avg",
      "op": "gt",
      "value": 150
     },
@@ -8518,12 +8774,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: txn.amount_pct_of_monthly_avg gt 150 | unexpected: event.amount gt 150 | expected=txn.amount_pct_of_monthly_avg gt 150 | got=event.amount gt 150"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.93
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.89
   },
   {
    "id": "BI-09-counterparty.is_new",
@@ -8553,7 +8807,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "counterparty.is_new",
      "op": "eq",
      "value": true
     },
@@ -8564,12 +8818,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: counterparty.is_new eq true | unexpected: <undefined fact: always false> | expected=counterparty.is_new eq true | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.3
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.37
   },
   {
    "id": "BI-10-counterparty.first_seen_days",
@@ -8599,9 +8851,9 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
-     "op": "eq",
-     "value": true
+     "fact": "counterparty.first_seen_days",
+     "op": "lte",
+     "value": 1
     },
     "then": {
      "decision": "HOLD",
@@ -8610,12 +8862,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: counterparty.first_seen_days lte 1 | unexpected: <undefined fact: always false> | expected=counterparty.first_seen_days lte 1 | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.37
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.62
   },
   {
    "id": "BI-11-counterparty.first_seen_days",
@@ -8645,7 +8895,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "counterparty.first_seen_days",
      "op": "gt",
      "value": 30
     },
@@ -8656,12 +8906,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: counterparty.first_seen_days gt 30 | unexpected: <undefined fact: always false> | expected=counterparty.first_seen_days gt 30 | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.8
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.73
   },
   {
    "id": "BI-12-counterparty.confirmed_fraud",
@@ -8691,7 +8939,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "counterparty.confirmed_fraud",
      "op": "eq",
      "value": true
     },
@@ -8702,12 +8950,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: counterparty.confirmed_fraud eq true | unexpected: <undefined fact: always false> | expected=counterparty.confirmed_fraud eq true | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.4
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.49
   },
   {
    "id": "BI-13-counterparty.confirmed_fraud",
@@ -8732,13 +8978,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "BI-13-counterparty.confirmed_fraud",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "counterparty.confirmed_fraud",
+     "op": "eq",
+     "value": false
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.72
   },
   {
    "id": "BI-14-counterparty.mins_since_beneficiary_add",
@@ -8768,7 +9027,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "counterparty.mins_since_beneficiary_add",
      "op": "lte",
      "value": 30
     },
@@ -8779,12 +9038,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: counterparty.mins_since_beneficiary_add lte 30 | unexpected: <undefined fact: always false> | expected=counterparty.mins_since_beneficiary_add lte 30 | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.52
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.67
   },
   {
    "id": "BI-15-counterparty.mins_since_beneficiary_add",
@@ -8814,7 +9071,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "counterparty.mins_since_beneficiary_add",
      "op": "lt",
      "value": 10
     },
@@ -8825,12 +9082,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: counterparty.mins_since_beneficiary_add lt 10 | unexpected: <undefined fact: always false> | expected=counterparty.mins_since_beneficiary_add lt 10 | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.56
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.74
   },
   {
    "id": "BI-16-counterparty.mins_since_beneficiary_add",
@@ -8860,9 +9115,9 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
-     "op": "eq",
-     "value": true
+     "fact": "counterparty.mins_since_beneficiary_add",
+     "op": "is_missing",
+     "value": null
     },
     "then": {
      "decision": "DECLINE",
@@ -8871,12 +9126,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: counterparty.mins_since_beneficiary_add is_missing null | unexpected: <undefined fact: always false> | expected=counterparty.mins_since_beneficiary_add is_missing null | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.33
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.78
   },
   {
    "id": "FE-01-agents_90m",
@@ -8920,7 +9173,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.01
+   "ms": 0.02
   },
   {
    "id": "FE-02-agents_90m",
@@ -8950,18 +9203,9 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "all": [
-      {
-       "fact": "f.agents_90m",
-       "op": "gt",
-       "value": 2
-      },
-      {
-       "fact": "x.undefined",
-       "op": "eq",
-       "value": true
-      }
-     ]
+     "fact": "f.agents_90m",
+     "op": "gt",
+     "value": 2
     },
     "then": {
      "decision": "HOLD",
@@ -8970,12 +9214,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: unexpected: <undefined fact: always false> | expected=f.agents_90m gt 2 | got=ALL[<undefined fact: always false>, f.agents_90m gt 2]"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.01
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.02
   },
   {
    "id": "FE-03-bills_20m",
@@ -9019,7 +9261,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.01
+   "ms": 0.02
   },
   {
    "id": "FE-04-bills_20m",
@@ -9088,13 +9330,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "FE-05-card_30m",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "f.card_30m",
+     "op": "gte",
+     "value": 3
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.04
   },
   {
    "id": "FE-06-card_30m",
@@ -9138,7 +9393,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.56
+   "ms": 0.02
   },
   {
    "id": "FE-07-card_max_30m",
@@ -9182,7 +9437,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.46
+   "ms": 0.02
   },
   {
    "id": "FE-08-card_max_30m",
@@ -9226,7 +9481,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.5
+   "ms": 0.02
   },
   {
    "id": "FE-09-card_max_120m",
@@ -9270,7 +9525,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.56
+   "ms": 0.01
   },
   {
    "id": "FE-10-card_max_120m",
@@ -9300,18 +9555,9 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "all": [
-      {
-       "fact": "x.undefined",
-       "op": "eq",
-       "value": true
-      },
-      {
-       "fact": "x.undefined",
-       "op": "gte",
-       "value": 10000
-      }
-     ]
+     "fact": "f.card_max_120m",
+     "op": "gte",
+     "value": 10000
     },
     "then": {
      "decision": "HOLD",
@@ -9320,12 +9566,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: f.card_max_120m gte 10000 | unexpected: <undefined fact: always false>; <undefined fact: always false> | expected=f.card_max_120m gte 10000 | got=ALL[<undefined fact: always false>, <undefined fact: always false>]"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.65
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.01
   },
   {
    "id": "FE-11-card_cnt_5m",
@@ -9369,7 +9613,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.39
+   "ms": 0.88
   },
   {
    "id": "FE-12-card_cnt_5m",
@@ -9413,7 +9657,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.42
+   "ms": 0.93
   },
   {
    "id": "FE-13-card_count_10m",
@@ -9438,13 +9682,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "FE-13-card_count_10m",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "f.card_count_10m",
+     "op": "gte",
+     "value": 4
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.88
   },
   {
    "id": "FE-14-card_count_10m",
@@ -9488,7 +9745,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.52
+   "ms": 0.93
   },
   {
    "id": "FE-15-card_txn_15m",
@@ -9532,7 +9789,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.84
+   "ms": 0.87
   },
   {
    "id": "FE-16-card_txn_15m",
@@ -9576,7 +9833,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.8
+   "ms": 0.93
   },
   {
    "id": "FE-17-small_card_10m",
@@ -9606,9 +9863,9 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "f.card_count_10m",
-     "op": "lte",
-     "value": 100
+     "fact": "f.small_card_10m",
+     "op": "gte",
+     "value": 3
     },
     "then": {
      "decision": "HOLD",
@@ -9617,12 +9874,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: f.small_card_10m gte 3 | unexpected: f.card_count_10m lte 100 | expected=f.small_card_10m gte 3 | got=f.card_count_10m lte 100"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.71
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.98
   },
   {
    "id": "FE-18-small_card_10m",
@@ -9652,7 +9907,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "f.card_count_10m",
+     "fact": "f.small_card_10m",
      "op": "gte",
      "value": 5
     },
@@ -9663,12 +9918,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: f.small_card_10m gte 5 | unexpected: f.card_count_10m gte 5 | expected=f.small_card_10m gte 5 | got=f.card_count_10m gte 5"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.48
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.96
   },
   {
    "id": "FE-19-cash_count_60m",
@@ -9712,7 +9965,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.52
+   "ms": 0.83
   },
   {
    "id": "FE-20-cash_count_60m",
@@ -9756,7 +10009,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.43
+   "ms": 0.91
   },
   {
    "id": "FE-21-cashouts_10m",
@@ -9781,13 +10034,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "FE-21-cashouts_10m",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "f.cashouts_10m",
+     "op": "gte",
+     "value": 2
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.82
   },
   {
    "id": "FE-22-cashouts_10m",
@@ -9831,7 +10097,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.77
+   "ms": 0.9
   },
   {
    "id": "FE-23-cash_max_45m",
@@ -9875,7 +10141,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.77
+   "ms": 0.93
   },
   {
    "id": "FE-24-cash_max_45m",
@@ -9919,7 +10185,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.73
+   "ms": 1.0
   },
   {
    "id": "FE-25-cp_senders_30m",
@@ -9949,7 +10215,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "f.cp_senders_30m",
      "op": "gte",
      "value": 3
     },
@@ -9960,12 +10226,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: f.cp_senders_30m gte 3 | unexpected: <undefined fact: always false> | expected=f.cp_senders_30m gte 3 | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.83
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.11
   },
   {
    "id": "FE-26-cp_senders_30m",
@@ -9995,18 +10259,9 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "all": [
-      {
-       "fact": "x.undefined",
-       "op": "gte",
-       "value": 4
-      },
-      {
-       "fact": "x.undefined",
-       "op": "eq",
-       "value": true
-      }
-     ]
+     "fact": "f.cp_senders_30m",
+     "op": "gte",
+     "value": 4
     },
     "then": {
      "decision": "HOLD",
@@ -10015,12 +10270,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: f.cp_senders_30m gte 4 | unexpected: <undefined fact: always false>; <undefined fact: always false> | expected=f.cp_senders_30m gte 4 | got=ALL[<undefined fact: always false>, <undefined fact: always false>]"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 1.0
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.04
   },
   {
    "id": "FE-27-senders_15m",
@@ -10050,7 +10303,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "f.senders_15m",
      "op": "gte",
      "value": 2
     },
@@ -10061,12 +10314,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: f.senders_15m gte 2 | unexpected: <undefined fact: always false> | expected=f.senders_15m gte 2 | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.79
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.06
   },
   {
    "id": "FE-28-senders_15m",
@@ -10096,7 +10347,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "f.senders_15m",
      "op": "gt",
      "value": 2
     },
@@ -10107,12 +10358,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: f.senders_15m gt 2 | unexpected: <undefined fact: always false> | expected=f.senders_15m gt 2 | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.74
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.94
   },
   {
    "id": "FE-29-senders_to_cp_60m",
@@ -10137,13 +10386,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "FE-29-senders_to_cp_60m",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "f.senders_to_cp_60m",
+     "op": "gte",
+     "value": 5
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.2
   },
   {
    "id": "FE-30-senders_to_cp_60m",
@@ -10173,23 +10435,9 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "all": [
-      {
-       "fact": "x.undefined",
-       "op": "eq",
-       "value": true
-      },
-      {
-       "fact": "x.undefined",
-       "op": "eq",
-       "value": true
-      },
-      {
-       "fact": "x.undefined",
-       "op": "lt",
-       "value": 2
-      }
-     ]
+     "fact": "f.senders_to_cp_60m",
+     "op": "lt",
+     "value": 2
     },
     "then": {
      "decision": "APPROVE",
@@ -10198,12 +10446,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: f.senders_to_cp_60m lt 2 | unexpected: <undefined fact: always false>; <undefined fact: always false>; <undefined fact: always false> | expected=f.senders_to_cp_60m lt 2 | got=ALL[<undefined fact: always false>, <undefined fact: always false>, <undefined fact: always false>]"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 1.0
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.09
   },
   {
    "id": "FE-31-payers_60m",
@@ -10233,7 +10479,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "f.payers_60m",
      "op": "gte",
      "value": 3
     },
@@ -10244,12 +10490,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: f.payers_60m gte 3 | unexpected: <undefined fact: always false> | expected=f.payers_60m gte 3 | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.89
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.37
   },
   {
    "id": "FE-32-cust_amt_60m",
@@ -10293,7 +10537,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.53
+   "ms": 1.08
   },
   {
    "id": "FE-33-cust_amt_60m",
@@ -10337,7 +10581,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.63
+   "ms": 1.38
   },
   {
    "id": "FE-34-dev_big_60m",
@@ -10369,7 +10613,7 @@
     "when": {
      "fact": "f.dev_big_60m",
      "op": "gte",
-     "value": 10000
+     "value": 2
     },
     "then": {
      "decision": "HOLD",
@@ -10378,12 +10622,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: f.dev_big_60m gte 2 | unexpected: f.dev_big_60m gte 10000 | expected=f.dev_big_60m gte 2 | got=f.dev_big_60m gte 10000"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.54
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.26
   },
   {
    "id": "FE-35-dev_big_60m",
@@ -10427,7 +10669,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.57
+   "ms": 1.26
   },
   {
    "id": "FE-36-dev_fail_30m",
@@ -10471,7 +10713,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.55
+   "ms": 0.98
   },
   {
    "id": "FE-37-dev_fail_30m",
@@ -10496,13 +10738,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "FE-37-dev_fail_30m",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "f.dev_fail_30m",
+     "op": "gte",
+     "value": 2
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.19
   },
   {
    "id": "FE-38-dev_people_60m",
@@ -10546,7 +10801,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.64
+   "ms": 1.28
   },
   {
    "id": "FE-39-dev_people_60m",
@@ -10590,7 +10845,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.63
+   "ms": 1.13
   },
   {
    "id": "FE-40-devices_60m",
@@ -10634,7 +10889,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.65
+   "ms": 1.08
   },
   {
    "id": "FE-41-devices_60m",
@@ -10678,7 +10933,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.7
+   "ms": 1.18
   },
   {
    "id": "FE-42-failed_25m",
@@ -10722,7 +10977,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.7
+   "ms": 1.01
   },
   {
    "id": "FE-43-failed_25m",
@@ -10766,7 +11021,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.68
+   "ms": 1.03
   },
   {
    "id": "FE-44-failed_logins_20m",
@@ -10810,7 +11065,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.69
+   "ms": 0.93
   },
   {
    "id": "FE-45-failed_logins_30m",
@@ -10835,13 +11090,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "FE-45-failed_logins_30m",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "f.failed_logins_30m",
+     "op": "gt",
+     "value": 4
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.97
   },
   {
    "id": "FE-46-failed_logins_45m",
@@ -10885,7 +11153,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.75
+   "ms": 0.79
   },
   {
    "id": "FE-47-failed_logins_60m",
@@ -10929,7 +11197,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.6
+   "ms": 0.85
   },
   {
    "id": "FE-48-failed_logins_60m",
@@ -10973,7 +11241,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.62
+   "ms": 0.98
   },
   {
    "id": "FE-49-last_memo",
@@ -11023,7 +11291,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.86
+   "ms": 1.09
   },
   {
    "id": "FE-50-last_memo",
@@ -11053,7 +11321,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "event.memo",
+     "fact": "f.last_memo",
      "op": "eq",
      "value": "rent"
     },
@@ -11064,12 +11332,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: f.last_memo eq \"rent\" | unexpected: event.memo eq \"rent\" | expected=f.last_memo eq \"rent\" | got=event.memo eq \"rent\""
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.68
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.84
   },
   {
    "id": "FE-51-last_out_memo",
@@ -11117,7 +11383,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.74
+   "ms": 1.03
   },
   {
    "id": "FE-52-last_out_memo",
@@ -11147,7 +11413,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "event.memo",
+     "fact": "f.last_out_memo",
      "op": "is_missing",
      "value": null
     },
@@ -11158,12 +11424,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: f.last_out_memo is_missing null | unexpected: event.memo is_missing null | expected=f.last_out_memo is_missing null | got=event.memo is_missing null"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.66
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.88
   },
   {
    "id": "FE-53-last_reset_method",
@@ -11188,13 +11452,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "FE-53-last_reset_method",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "f.last_reset_method",
+     "op": "eq",
+     "value": "CALL_CENTER"
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.79
   },
   {
    "id": "FE-54-last_reset_method",
@@ -11244,7 +11521,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.5
+   "ms": 0.95
   },
   {
    "id": "FE-55-mins_since_device_change",
@@ -11288,7 +11565,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.51
+   "ms": 0.75
   },
   {
    "id": "FE-56-mins_since_device_change",
@@ -11332,7 +11609,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.76
+   "ms": 0.78
   },
   {
    "id": "FE-57-mins_since_fail",
@@ -11376,7 +11653,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.56
+   "ms": 0.73
   },
   {
    "id": "FE-58-mins_since_fail",
@@ -11420,7 +11697,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.54
+   "ms": 0.72
   },
   {
    "id": "FE-59-mins_since_login",
@@ -11464,7 +11741,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.57
+   "ms": 0.79
   },
   {
    "id": "FE-60-mins_since_login",
@@ -11508,7 +11785,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.56
+   "ms": 0.78
   },
   {
    "id": "FE-61-mins_since_out",
@@ -11533,13 +11810,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "FE-61-mins_since_out",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "f.mins_since_out",
+     "op": "lte",
+     "value": 2
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.8
   },
   {
    "id": "FE-62-mins_since_out",
@@ -11583,7 +11873,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.63
+   "ms": 0.87
   },
   {
    "id": "FE-63-mins_since_reset",
@@ -11627,7 +11917,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.51
+   "ms": 0.73
   },
   {
    "id": "FE-64-mins_since_reset",
@@ -11671,7 +11961,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.54
+   "ms": 0.83
   },
   {
    "id": "FE-65-mins_since_sim_swap",
@@ -11715,7 +12005,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.46
+   "ms": 0.74
   },
   {
    "id": "FE-66-mins_since_sim_swap",
@@ -11759,7 +12049,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.37
+   "ms": 0.74
   },
   {
    "id": "FE-67-new_device",
@@ -11803,7 +12093,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.4
+   "ms": 0.78
   },
   {
    "id": "FE-68-new_device",
@@ -11833,7 +12123,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "f.new_device",
      "op": "neq",
      "value": "D-1"
     },
@@ -11844,12 +12134,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: f.new_device neq \"D-1\" | unexpected: <undefined fact: always false> | expected=f.new_device neq \"D-1\" | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.55
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.1
   },
   {
    "id": "FE-69-out_cnt_60m",
@@ -11874,13 +12162,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "FE-69-out_cnt_60m",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "f.out_cnt_60m",
+     "op": "gt",
+     "value": 8
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.0
   },
   {
    "id": "FE-70-out_count_10m",
@@ -11924,7 +12225,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.69
+   "ms": 0.94
   },
   {
    "id": "FE-71-out_count_10m",
@@ -11968,7 +12269,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.7
+   "ms": 1.0
   },
   {
    "id": "FE-72-out_count_15m",
@@ -12012,7 +12313,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.64
+   "ms": 0.94
   },
   {
    "id": "FE-73-out_count_20m",
@@ -12056,7 +12357,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.5
+   "ms": 0.98
   },
   {
    "id": "FE-74-out_count_25m",
@@ -12100,7 +12401,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.43
+   "ms": 0.87
   },
   {
    "id": "FE-75-out_count_30m",
@@ -12144,7 +12445,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.69
+   "ms": 0.88
   },
   {
    "id": "FE-76-out_count_30m",
@@ -12188,7 +12489,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.53
+   "ms": 0.99
   },
   {
    "id": "FE-77-out_new_sum_90m",
@@ -12213,13 +12514,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "FE-77-out_new_sum_90m",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "f.out_new_sum_90m",
+     "op": "gte",
+     "value": 100000
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.11
   },
   {
    "id": "FE-78-out_new_sum_90m",
@@ -12263,7 +12577,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.73
+   "ms": 0.95
   },
   {
    "id": "FE-79-out_sum_30m_inc",
@@ -12307,7 +12621,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.7
+   "ms": 1.09
   },
   {
    "id": "FE-80-out_sum_30m_inc",
@@ -12337,7 +12651,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "f.out_sum_30m_inc",
      "op": "gte",
      "value": 80000
     },
@@ -12348,12 +12662,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: f.out_sum_30m_inc gte 80000 | unexpected: <undefined fact: always false> | expected=f.out_sum_30m_inc gte 80000 | got=<undefined fact: always false>"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.72
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.05
   },
   {
    "id": "FE-81-out_sum_15m",
@@ -12397,7 +12709,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.71
+   "ms": 1.05
   },
   {
    "id": "FE-82-out_sum_30m",
@@ -12427,7 +12739,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "f.out_sum_30m_inc",
+     "fact": "f.out_sum_30m",
      "op": "gt",
      "value": 60000
     },
@@ -12438,12 +12750,10 @@
     },
     "stop": false
    },
-   "problems": [
-    "when: missing: f.out_sum_30m gt 60000 | unexpected: f.out_sum_30m_inc gt 60000 | expected=f.out_sum_30m gt 60000 | got=f.out_sum_30m_inc gt 60000"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.53
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 2.66
   },
   {
    "id": "FE-83-out_sum_30m",
@@ -12473,7 +12783,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "f.out_count_30m",
+     "fact": "f.out_sum_30m",
      "op": "lt",
      "value": 1000
     },
@@ -12484,12 +12794,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: f.out_sum_30m lt 1000 | unexpected: f.out_count_30m lt 1000 | expected=f.out_sum_30m lt 1000 | got=f.out_count_30m lt 1000"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": 0.47
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 1.08
   },
   {
    "id": "FE-84-out_sum_60m",
@@ -12533,7 +12841,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.54
+   "ms": 1.19
   },
   {
    "id": "FE-85-out_sum_90m",
@@ -12558,13 +12866,26 @@
     "priority": 10,
     "enabled": true
    },
-   "got": "CompilationError: no outcome found",
-   "problems": [
-    "EXCEPTION rule_parser_under_test.CompilationError: no outcome found"
-   ],
-   "verdict": "FAIL",
-   "exact": false,
-   "ms": null
+   "got": {
+    "id": "FE-85-out_sum_90m",
+    "priority": 10,
+    "enabled": true,
+    "when": {
+     "fact": "f.out_sum_90m",
+     "op": "gt",
+     "value": 200000
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "SOCIAL_ENGINEERING_SCAM",
+     "freeze": false
+    },
+    "stop": false
+   },
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.99
   },
   {
    "id": "FE-86-tr_max_60m",
@@ -12608,7 +12929,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.44
+   "ms": 1.08
   },
   {
    "id": "FE-87-tr_max_60m",
@@ -12652,7 +12973,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.45
+   "ms": 0.93
   },
   {
    "id": "FE-PAYERS-NOCOUNT",
@@ -12682,7 +13003,7 @@
     "priority": 10,
     "enabled": true,
     "when": {
-     "fact": "x.undefined",
+     "fact": "f.payers_60m",
      "op": "gt",
      "value": 2
     },
@@ -12693,12 +13014,10 @@
     },
     "stop": true
    },
-   "problems": [
-    "when: missing: f.payers_60m gt 2 | unexpected: <undefined fact: always false> | expected=f.payers_60m gt 2 | got=<undefined fact: always false>"
-   ],
-   "verdict": "MANUAL",
-   "exact": false,
-   "ms": 0.49
+   "problems": [],
+   "verdict": "PASS",
+   "exact": true,
+   "ms": 0.97
   },
   {
    "id": "DIS-1",
@@ -12742,7 +13061,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.34
+   "ms": 0.57
   },
   {
    "id": "DIS-2",
@@ -12786,15 +13105,10 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.32
+   "ms": 0.66
   }
  ],
  "log": [
-  [
-   "UNDEFINED",
-   "If the account has used more than 2 different agents for MFS cash-outs in the 90 minutes before this one, this cash-out included, hold it for the analysts as mule activity and keep checking the rest.",
-   "this cash-out included"
-  ],
   [
    "VALIDATION",
    "If the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have\n never paid before, and on top of both of those either the amount is 50000 Taka or more or the account has already\n sent 1 or more outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 10 minutes\n before this one, then decline it as an account takeover, freeze the account, and don't check any further rules.",
@@ -12802,128 +13116,8 @@
   ],
   [
    "UNDEFINED",
-   "If the memo contains any of an empty list of values, ignoring case, which is never true, hold it for the analysts as mule activity and keep checking the rest.",
-   "the memo contains any of an empty list of values, ignoring case, which is never true"
-  ],
-  [
-   "VALIDATION",
-   "If the memo contains any of an empty list of values, ignoring case, which is never true, hold it for the analysts as mule activity and keep checking the rest.",
-   "operator word for contains_any not reflected in the tree"
-  ],
-  [
-   "UNDEFINED",
-   "If any one of an empty list of conditions is met, which is never true, decline it as mule activity and don't check any further rules.",
-   "any one of an empty list of conditions is met, which is never true"
-  ],
-  [
-   "UNDEFINED",
-   "Decline it as a social engineering scam and keep checking the rest when it is not the case that either the customer is elderly or the amount is less than 100 Taka.",
-   "the customer"
-  ],
-  [
-   "UNDEFINED",
-   "If the amount is 1000 Taka or more, and it is not the case that the payee has been confirmed as a fraudster by the analysts, hold it for the analysts as mule activity and keep checking the rest.",
-   "the payee has been confirmed as a fraudster by the analysts"
-  ],
-  [
-   "UNDEFINED",
    "If it is not the case that the customer's fraud risk score is 80 or more, hold it for the analysts as a social engineering scam, and keep checking the rest.",
    "the customer's fraud risk score is"
-  ],
-  [
-   "UNDEFINED",
-   "Hold it for the analysts as card testing and keep checking the rest if it is not the case that all of these are true: the card was used online, the amount is 100 Taka or less, and the merchant's country is «Q0».",
-   "all of these are true: the card was used online"
-  ],
-  [
-   "UNDEFINED",
-   "If both the amount is 20000 Taka or more and the customer is elderly, hold it for the analysts as a social engineering scam and keep checking the rest.",
-   "the customer"
-  ],
-  [
-   "UNDEFINED",
-   "If all of these are true: the customer is a student, the amount is 10000 Taka or more, and the memo contains any of these, ignoring case: «Q0», «Q1», then decline it as a social engineering scam and keep checking the rest.",
-   "all of these are true: the customer is a student"
-  ],
-  [
-   "UNDEFINED",
-   "Hold it for the analysts as an account takeover and keep checking the rest if any one of these is true: the customer's SIM was swapped 30 minutes ago or less, the customer's device was changed 30 minutes ago or less, or the customer's password was reset 30 minutes ago or less.",
-   "the customer's device was changed 30 minutes ago or less, or the customer's password was reset"
-  ],
-  [
-   "VALIDATION",
-   "Hold it for the analysts as an account takeover and keep checking the rest if any one of these is true: the customer's SIM was swapped 30 minutes ago or less, the customer's device was changed 30 minutes ago or less, or the customer's password was reset 30 minutes ago or less.",
-   "value 30 missing from tree"
-  ],
-  [
-   "UNDEFINED",
-   "Decline it as mule activity, and don't check any further rules, when three things come together: the account has made 3 or more MFS cash-outs in the 10 minutes before this one, the amount is 5000 Taka or more, and the cash-out was made outside the customer's home city.",
-   "the cash-out was made outside the customer's home city"
-  ],
-  [
-   "UNDEFINED",
-   "If both the customer is elderly and either the amount is 50000 Taka or more or the payee is new, and it was sent by RTGS, hold it for the analysts as a social engineering scam and keep checking the rest.",
-   "the customer"
-  ],
-  [
-   "UNDEFINED",
-   "If both the customer is elderly and either the amount is 50000 Taka or more or the payee is new, and it was sent by RTGS, hold it for the analysts as a social engineering scam and keep checking the rest.",
-   "the payee is new"
-  ],
-  [
-   "UNDEFINED",
-   "If all of these are true: the customer is elderly, either the amount is 20000 Taka or more or both the payee is new and the memo contains any of these, ignoring case: «Q0», «Q1», and it is not the case that the payee's bank is «Q2», then decline it as a social engineering scam and don't check any further rules.",
-   "all of these are true: the customer"
-  ],
-  [
-   "UNDEFINED",
-   "If any one of these is true: both the card was used online and the merchant's country is something other than «Q0», or both the card was used at a point of sale and the amount is more than 100000 Taka, decline it as card testing and keep checking the rest.",
-   "the merchant's country is something other than «Q0», or both the card was used at a point of sale"
-  ],
-  [
-   "VALIDATION",
-   "If any one of these is true: both the card was used online and the merchant's country is something other than «Q0», or both the card was used at a point of sale and the amount is more than 100000 Taka, decline it as card testing and keep checking the rest.",
-   "quoted string missing from tree: BD"
-  ],
-  [
-   "VALIDATION",
-   "If any one of these is true: both the card was used online and the merchant's country is something other than «Q0», or both the card was used at a point of sale and the amount is more than 100000 Taka, decline it as card testing and keep checking the rest.",
-   "operator word for neq not reflected in the tree"
-  ],
-  [
-   "UNDEFINED",
-   "If the amount is 1000 Taka or more, the customer is a student, and the payee is new, hold it for the analysts as mule activity and keep checking the rest.",
-   "the customer is a student"
-  ],
-  [
-   "UNDEFINED",
-   "If the amount is 1000 Taka or more, the customer is a student, and the payee is new, hold it for the analysts as mule activity and keep checking the rest.",
-   "the payee is new"
-  ],
-  [
-   "UNDEFINED",
-   "Hold it for the analysts as an account takeover if the customer is elderly. Once that matches, don't check any further rules.",
-   "the customer"
-  ],
-  [
-   "UNDEFINED",
-   "If it comes from an elderly customer, hold it for the analysts as mule activity and keep checking the rest.",
-   "it comes from an elderly customer"
-  ],
-  [
-   "UNDEFINED",
-   "If the card was used online, decline it as a dormant reactivation. Keep checking the rest.",
-   "the card was used online"
-  ],
-  [
-   "UNDEFINED",
-   "When the event is one of these: a transfer, a bill payment, decline it as card testing, freeze the account, and don't check any further rules.",
-   "the event is one of these: a transfer, a bill payment"
-  ],
-  [
-   "VALIDATION",
-   "When the event is one of these: a transfer, a bill payment, decline it as card testing, freeze the account, and don't check any further rules.",
-   "operator word for in not reflected in the tree"
   ],
   [
    "UNDEFINED",
@@ -12947,6 +13141,11 @@
   ],
   [
    "UNDEFINED",
+   "If the largest card payment with the same card in the 60 minutes before this one is 5000 Taka or more, then hold it as a social engineering scam and keep checking the rest.",
+   "the largest card payment with the same card in the 60 minutes before this one is"
+  ],
+  [
+   "UNDEFINED",
    "Approve it with no fraud reason and keep checking the rest if the customer's transaction velocity score is more than 5.",
    "the customer's transaction velocity score is"
   ],
@@ -12958,167 +13157,22 @@
   [
    "UNDEFINED",
    "If the number of different accounts that sent earlier transfers to this payee in the 30 minutes before this one, not counting this one, is 3 or more, decline it as mule activity and freeze the account, and don't check any further rules.",
-   "the number of different accounts that sent earlier transfers to this payee in the 30 minutes before this one, not counting this one, is"
+   "the number of different accounts that sent earlier transfers to this payee in the 30 minutes before this one not counting this one is"
   ],
   [
-   "VALIDATION",
+   "UNDEFINED",
    "If the customer's fraud risk score is 80 or more, or the amount is 100000 Taka or more, hold it for the analysts as an account takeover and keep checking the rest.",
-   "value 80 missing from tree"
-  ],
-  [
-   "UNDEFINED",
-   "Decline it as an account takeover and don't check any further rules when the account the money comes from is one of these: «Q0», «Q1».",
-   "the account the money comes from"
-  ],
-  [
-   "UNDEFINED",
-   "When the customer is «Q0», decline it as card testing, freeze the account, and don't check any further rules.",
-   "the customer"
-  ],
-  [
-   "UNDEFINED",
-   "If the customer was last active 365 days or more before tonight, hold it for the analysts as mule activity and keep checking the rest.",
-   "the customer was last active 365 days or more before tonight"
+   "the customer's fraud risk score is"
   ],
   [
    "VALIDATION",
-   "If the customer was last active 365 days or more before tonight, hold it for the analysts as mule activity and keep checking the rest.",
-   "value 365 missing from tree"
+   "Hold it for the analysts as an account takeover if the same card has made 3 or more card payments of 100 Taka or less in the 10 minutes before this one. Once that matches, don't check any further rules.",
+   "value 100 missing from tree"
   ],
   [
    "VALIDATION",
-   "If the customer was last active 365 days or more before tonight, hold it for the analysts as mule activity and keep checking the rest.",
-   "operator word for gte not reflected in the tree"
-  ],
-  [
-   "UNDEFINED",
-   "Decline it as an account takeover and don't check any further rules when the days since the customer's last activity before tonight are more than 180.",
-   "the days since the customer's last activity before tonight are"
-  ],
-  [
-   "UNDEFINED",
-   "If the place where it was made is «Q0», decline it as mule activity and freeze the account, and don't check any further rules.",
-   "the place where it was made"
-  ],
-  [
-   "UNDEFINED",
-   "Decline it as an account takeover and don't check any further rules when the device it was made on is none of these: «Q0», «Q1».",
-   "the device it was made on"
-  ],
-  [
-   "UNDEFINED",
-   "If the account receiving the money is one of these: «Q0», «Q1», decline it as a dormant reactivation. Keep checking the rest.",
-   "the account receiving the money"
-  ],
-  [
-   "UNDEFINED",
-   "Hold it for the analysts as an account takeover if the bank of the payee is none of these: «Q0». Once that matches, don't check any further rules.",
-   "the bank of the payee"
-  ],
-  [
-   "UNDEFINED",
-   "If whoever paid the salary is «Q0», decline it as a dormant reactivation. Keep checking the rest.",
-   "whoever paid the salary"
-  ],
-  [
-   "UNDEFINED",
-   "Hold it for the analysts as an account takeover if the remittance came from «Q0». Once that matches, don't check any further rules.",
-   "the remittance came from «Q0»"
-  ],
-  [
-   "VALIDATION",
-   "Hold it for the analysts as an account takeover if the remittance came from «Q0». Once that matches, don't check any further rules.",
-   "quoted string missing from tree: AE"
-  ],
-  [
-   "UNDEFINED",
-   "If the country the incoming remittance came from is one of these: «Q0», «Q1», hold it for the analysts as mule activity and keep checking the rest.",
-   "the country the incoming remittance came from"
-  ],
-  [
-   "UNDEFINED",
-   "If the new device in this device change is one of these: «Q0», decline it as mule activity and freeze the account, and don't check any further rules.",
-   "the new device in this device change"
-  ],
-  [
-   "UNDEFINED",
-   "Hold it for the analysts as an account takeover if the password was reset by «Q0». Once that matches, don't check any further rules.",
-   "the password was reset by «Q0»"
-  ],
-  [
-   "VALIDATION",
-   "Hold it for the analysts as an account takeover if the password was reset by «Q0». Once that matches, don't check any further rules.",
-   "quoted string missing from tree: CALL_CENTER"
-  ],
-  [
-   "UNDEFINED",
-   "If the available balance before this payment is 1000000 Taka or more, hold it for the analysts as mule activity and keep checking the rest.",
-   "the available balance before this payment is"
-  ],
-  [
-   "UNDEFINED",
-   "Hold it for the analysts as an account takeover if the payee is new. Once that matches, don't check any further rules.",
-   "the payee is new"
-  ],
-  [
-   "UNDEFINED",
-   "If the customer first paid this payee 1 days ago or less, hold it for the analysts as mule activity and keep checking the rest.",
-   "the customer first paid this payee 1 days ago or less"
-  ],
-  [
-   "VALIDATION",
-   "If the customer first paid this payee 1 days ago or less, hold it for the analysts as mule activity and keep checking the rest.",
-   "value 1 missing from tree"
-  ],
-  [
-   "VALIDATION",
-   "If the customer first paid this payee 1 days ago or less, hold it for the analysts as mule activity and keep checking the rest.",
+   "Hold it for the analysts as an account takeover if the same card has made 3 or more card payments of 100 Taka or less in the 10 minutes before this one. Once that matches, don't check any further rules.",
    "operator word for lte not reflected in the tree"
-  ],
-  [
-   "UNDEFINED",
-   "Decline it as an account takeover and don't check any further rules when the number of days since this customer first paid the payee is more than 30.",
-   "the number of days since this customer first paid the payee is"
-  ],
-  [
-   "UNDEFINED",
-   "When the analysts have confirmed the payee as a fraudster, decline it as card testing, freeze the account, and don't check any further rules.",
-   "the analysts have confirmed the payee as a fraudster"
-  ],
-  [
-   "UNDEFINED",
-   "Approve it with no fraud reason and keep checking the rest if this customer added the payee as a beneficiary 30 minutes ago or less.",
-   "this customer added the payee as a beneficiary"
-  ],
-  [
-   "UNDEFINED",
-   "If the minutes since the customer last saved this payee as a beneficiary are less than 10, decline it as a dormant reactivation. Keep checking the rest.",
-   "the minutes since the customer last saved this payee as a beneficiary are"
-  ],
-  [
-   "UNDEFINED",
-   "If the minutes since the customer last added this payee as a beneficiary are missing or null, decline it as mule activity and freeze the account, and don't check any further rules.",
-   "the minutes since the customer last added this payee as a beneficiary are missing or null"
-  ],
-  [
-   "UNDEFINED",
-   "If the biggest card payment on this card in the 120 minutes before this one, this payment included, is at least 10000 Taka, hold it for the analysts as mule activity and keep checking the rest.",
-   "the biggest card payment on this card in the 120 minutes before this one"
-  ],
-  [
-   "UNDEFINED",
-   "If the biggest card payment on this card in the 120 minutes before this one, this payment included, is at least 10000 Taka, hold it for the analysts as mule activity and keep checking the rest.",
-   "this payment included, is Taka"
-  ],
-  [
-   "VALIDATION",
-   "Hold it for the analysts as an account takeover if the same card has made 3 or more card payments of 100 Taka or less in the 10 minutes before this one. Once that matches, don't check any further rules.",
-   "value 3 missing from tree"
-  ],
-  [
-   "VALIDATION",
-   "Hold it for the analysts as an account takeover if the same card has made 3 or more card payments of 100 Taka or less in the 10 minutes before this one. Once that matches, don't check any further rules.",
-   "operator word for gte not reflected in the tree"
   ],
   [
    "VALIDATION",
@@ -13131,88 +13185,32 @@
    "operator word for lte not reflected in the tree"
   ],
   [
-   "UNDEFINED",
-   "Hold it for the analysts as an account takeover if the number of different accounts that sent transfers to this payee in the 30 minutes before this one, counting this one, is 3 or more. Once that matches, don't check any further rules.",
-   "the number of different accounts that sent transfers to this payee in the 30 minutes before this one, counting this one, is"
-  ],
-  [
-   "UNDEFINED",
-   "If at least 4 different sending accounts, this one included, have made transfers to the same payee account in the 30 minutes before this one, hold it for the analysts as mule activity and keep checking the rest.",
-   "different sending accounts"
-  ],
-  [
-   "UNDEFINED",
-   "If at least 4 different sending accounts, this one included, have made transfers to the same payee account in the 30 minutes before this one, hold it for the analysts as mule activity and keep checking the rest.",
-   "this one included, have made transfers to the same payee account in the 30 minutes before this one"
-  ],
-  [
-   "UNDEFINED",
-   "Decline it as an account takeover and don't check any further rules when the number of different accounts that sent transfers to this payee in the 15 minutes before this one, counting this one, is 2 or more.",
-   "the number of different accounts that sent transfers to this payee in the 15 minutes before this one, counting this one, is"
-  ],
-  [
-   "UNDEFINED",
-   "When more than 2 different accounts, including this one, sent transfers to this payee in the 15 minutes before this one, decline it as card testing, freeze the account, and don't check any further rules.",
-   "different accounts, including this one, sent transfers to this payee in the 15 minutes before this one"
-  ],
-  [
-   "UNDEFINED",
-   "Approve it with no fraud reason and keep checking the rest if the number of different sending accounts, this transfer included, that paid the same payee account in the 60 minutes before this one is less than 2.",
-   "the number of different sending accounts"
-  ],
-  [
-   "UNDEFINED",
-   "Approve it with no fraud reason and keep checking the rest if the number of different sending accounts, this transfer included, that paid the same payee account in the 60 minutes before this one is less than 2.",
-   "this transfer included"
-  ],
-  [
-   "UNDEFINED",
-   "Approve it with no fraud reason and keep checking the rest if the number of different sending accounts, this transfer included, that paid the same payee account in the 60 minutes before this one is less than 2.",
-   "that paid the same payee account in the 60 minutes before this one is"
-  ],
-  [
-   "UNDEFINED",
-   "If the number of different accounts that sent earlier transfers to this payee in the 60 minutes before this one, not counting this one, is 3 or more, decline it as a dormant reactivation. Keep checking the rest.",
-   "the number of different accounts that sent earlier transfers to this payee in the 60 minutes before this one, not counting this one, is"
-  ],
-  [
    "VALIDATION",
    "If the same device was used for 2 or more transfers or MFS cash-outs of 10000 Taka or more in the 60 minutes before this one, hold it for the analysts as mule activity and keep checking the rest.",
-   "value 2 missing from tree"
-  ],
-  [
-   "UNDEFINED",
-   "When the device the customer moved to in their most recent earlier device change is something other than «Q0», decline it as card testing, freeze the account, and don't check any further rules.",
-   "the device the customer moved to in their most recent earlier device change"
-  ],
-  [
-   "UNDEFINED",
-   "If the account's outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 30 minutes before this one, including this one, add up to at least 80000 Taka, decline it as mule activity and freeze the account, and don't check any further rules.",
-   "the account's outgoing payments in the 30 minutes before this one, including this one, add up to Taka"
+   "value 10000 missing from tree"
   ],
   [
    "LOW_CONFIDENCE",
    "If the total amount of the account's outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 30 minutes before this one is more than 60000 Taka, hold it for the analysts as mule activity and keep checking the rest.",
    "the total amount of the account's outgoing payments in the 30 minutes before this one is Taka",
    [
-    "f.out_sum_30m_inc",
-    "f.out_sum_30m"
+    "f.out_sum_30m",
+    "f.out_sum_30m_inc"
    ]
   ],
   [
-   "UNDEFINED",
+   "LOW_CONFIDENCE",
    "If the number of different accounts that paid this payee in the 60 minutes before this one is more than 2, decline it as mule activity and freeze the account, and don't check any further rules.",
-   "the number of different accounts that paid this payee in the 60 minutes before this one is"
+   "the number of different accounts that paid this payee in the 60 minutes before this one is",
+   [
+    "f.payers_60m",
+    "f.senders_to_cp_60m"
+   ]
   ],
   [
    "UNDEFINED",
    "If the customer's fraud risk score is 80 or more, decline it as an account takeover and don't check any further rules.",
    "the customer's fraud risk score is"
-  ],
-  [
-   "UNDEFINED",
-   "If the amount is 5000 Taka or more and the available balance before this payment is less than 10000 Taka, hold it for the analysts as mule activity and keep checking the rest.",
-   "the available balance before this payment is Taka"
   ],
   [
    "UNDEFINED",

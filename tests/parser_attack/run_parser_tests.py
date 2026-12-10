@@ -93,7 +93,7 @@ def load(path):
     spec.loader.exec_module(m); return m
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("parser", nargs="?", default=os.path.join(os.path.dirname(HERE), "..", "rule_parser.py"), help="path to rule_parser.py (default: repo root rule_parser.py)"); ap.add_argument("--only", default="")
+    ap = argparse.ArgumentParser(); ap.add_argument("parser", nargs="?", default=os.path.join(os.path.dirname(HERE), "..", "app", "compiler", "parser.py"), help="path to the parser (default: app/compiler/parser.py)"); ap.add_argument("--only", default="")
     ap.add_argument("--strict-order", action="store_true", help="also require child order inside all/any to match")
     a = ap.parse_args()
     data = json.load(open(os.path.join(HERE, "cases.json"), encoding="utf-8"))

@@ -26,3 +26,7 @@ Thumbs.db
 *.swp
 
 CLAUDE.md
+
+# Generated test reports
+tests/api_attack/reports/
+test-tool/reports/

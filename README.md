@@ -36,6 +36,13 @@ Replay the practice night against any running service (local or deployed):
 uv run python scripts/replay_night.py problem_set/Night_Watch_Night_0.json --base http://localhost:8000/
 ```
 
+Attack suites (standard library only): the parser suite runs `app/compiler/parser.py` on 274 rule texts (also part of `uv run pytest`), and the API suite replays 24 hidden-style nights against a running service:
+
+```bash
+python tests/parser_attack/run_parser_tests.py
+python tests/api_attack/run_tests.py http://localhost:8000
+```
+
 Docker (same image Railway builds):
 
 ```bash
