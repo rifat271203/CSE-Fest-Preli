@@ -5,6 +5,10 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
+from app import sequencer
+from app.errors import ApiError
+from app.validation import parse_event
+
 app = FastAPI(title="Night Watch", redirect_slashes=False)
 
 
@@ -21,6 +25,11 @@ async def http_error(request: Request, exc: HTTPException) -> JSONResponse:
     return JSONResponse({"error": HTTPStatus(exc.status_code).name}, status_code=exc.status_code)
 
 
+@app.exception_handler(ApiError)
+async def api_error(request: Request, exc: ApiError) -> JSONResponse:
+    return JSONResponse({"error": exc.code}, status_code=exc.status)
+
+
 @app.exception_handler(Exception)
 async def server_error(request: Request, exc: Exception) -> JSONResponse:
     return JSONResponse({"error": "INTERNAL_ERROR"}, status_code=500)
@@ -34,6 +43,6 @@ def health() -> dict[str, str]:
 @app.post("/decide")
 async def decide(request: Request) -> JSONResponse:
     # Raw body on purpose: a Pydantic model would answer bad input with FastAPI's 422.
-    await request.body()
-    # TODO: validate, order, apply rules. Placeholder is the spec's plain ACK.
-    return JSONResponse({"decision": "ACK", "reason_codes": ["NONE"], "matched_rules": [], "actions": []})
+    event = parse_event(await request.body())
+    status, body = await sequencer.submit(event)
+    return JSONResponse(body, status_code=status)
