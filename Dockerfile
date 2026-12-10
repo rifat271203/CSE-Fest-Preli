@@ -11,4 +11,4 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY app ./app
 
 # State lives in memory: exactly one worker process.
-CMD ["sh", "-c", "/app/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]
+CMD ["sh", "-c", "/app/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1 --timeout-keep-alive 75"]

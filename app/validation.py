@@ -157,11 +157,15 @@ ENVELOPE = {
 }
 
 
+def _reject_constant(name: str):
+    raise ValueError(f"{name} is not valid JSON")
+
+
 def parse_event(raw: bytes) -> dict:
     """Body bytes to a validated event dict, or ApiError(400)."""
     try:
-        event = json.loads(raw)
-    except ValueError:
+        event = json.loads(raw, parse_constant=_reject_constant)  # NaN / Infinity are not JSON
+    except (ValueError, RecursionError):  # RecursionError: absurdly deep nesting
         raise ApiError(400, "MALFORMED_JSON") from None
     if not isinstance(event, dict):
         raise ApiError(400, "MALFORMED_JSON")

@@ -58,6 +58,16 @@ async def test_gap_is_given_up_and_late_copy_is_stale(client) -> None:
     assert await post(client, transfer(2, 1, 10)) == (409, {"error": "STALE_SEQ"})
 
 
+async def test_several_gaps_in_one_burst_expire_together(client) -> None:
+    await post(client, start(gap_ms=300))
+    loop = asyncio.get_running_loop()
+    began = loop.time()
+    # seqs 2, 4 and 6 never arrive; one gap timeout must release all of 3, 5 and 7, not one timeout per gap
+    results = await asyncio.gather(*(post(client, transfer(seq, seq, 10)) for seq in (3, 5, 7)))
+    assert [status for status, _ in results] == [200, 200, 200]
+    assert loop.time() - began < 0.6
+
+
 async def test_waiting_event_released_when_gap_fills(client) -> None:
     await post(client, start(gap_ms=5000))
     results = await asyncio.gather(post(client, transfer(3, 2, 10)), post(client, event(2, "SIM_SWAP", 1), 0.05))

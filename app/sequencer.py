@@ -29,6 +29,7 @@ class Session:
         self.next_seq: int = start["seq"]
         self.done: dict[int, tuple[Response, str]] = {}
         self.pending: dict[int, tuple[str, dict, asyncio.Future]] = {}
+        self.arrived: dict[int, float] = {}  # loop time each pending event arrived
         self.given_up: set[int] = set()
         self.compiles: dict[int, asyncio.Task] = {}
         self.lock = asyncio.Lock()
@@ -54,6 +55,7 @@ class Session:
         _check_accounts(event, self.night)
         future = asyncio.get_running_loop().create_future()
         self.pending[seq] = (fp, event, future)
+        self.arrived[seq] = asyncio.get_running_loop().time()
         if event["type"] in ("SESSION_START", "RULES_UPDATE"):
             rules = event["config"]["rules"] if event["type"] == "SESSION_START" else event["rules"]
             self.compiles[seq] = self._spawn(compile_ruleset(rules))  # start now; LLM latency overlaps waiting
@@ -83,6 +85,7 @@ class Session:
                     response = (500, {"error": "INTERNAL_ERROR"})
                 self.done[event["seq"]] = (response, fp)
                 del self.pending[event["seq"]]
+                self.arrived.pop(event["seq"], None)
                 self.next_seq += 1
                 if not future.done():
                     future.set_result(response)
@@ -111,7 +114,9 @@ class Session:
             self.timer = self._spawn(self._give_up_after(self.next_seq))
 
     async def _give_up_after(self, missing: int) -> None:
-        await asyncio.sleep(self.night.gap_seconds)
+        # Measured from the oldest waiting request, so several gaps in one burst expire together.
+        oldest = min(self.arrived.values(), default=asyncio.get_running_loop().time())
+        await asyncio.sleep(max(0.0, oldest + self.night.gap_seconds - asyncio.get_running_loop().time()))
         async with self.lock:
             if self.next_seq != missing or not self.pending:
                 return

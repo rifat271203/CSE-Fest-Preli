@@ -16,7 +16,7 @@ def err(code, status=400):
     return status, {"error": code}
 
 
-@pytest.mark.parametrize("raw", [b"{", b"", b"[]", b'"text"', b"\xff"])
+@pytest.mark.parametrize("raw", [b"{", b"", b"[]", b'"text"', b"\xff", b"[" * 100000, b'{"seq": NaN}'])
 async def test_malformed_json(client, raw) -> None:
     assert await post(client, raw) == err("MALFORMED_JSON")
 

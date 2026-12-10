@@ -1,7 +1,7 @@
 RULE PARSER ATTACK REPORT  parser=/home/mhabrar/Programming/Hackathons/RUET_CSE_FEST_2K27/preli/tests/../app/compiler/parser.py  child-order=ignored (semantic)
 rule cases: 274  PASS=274  FAIL=0  MANUAL=0   (passing but not byte-identical shape: 0)
 ruleset cases: 3/3 pass   api: 8/8   robustness: 8/8
-slowest single compile: 3.27 ms; >50 ms: 0
+slowest single compile: 7.21 ms; >50 ms: 0
 
 BY CATEGORY:
   anchor         pass=3    fail=0    manual=0
@@ -20,14 +20,14 @@ BY CATEGORY:
   undefined      pass=10   fail=0    manual=0
 
 API / SPEED:
-  [PASS] import time < 1000 ms 74.9 ms
+  [PASS] import time < 1000 ms 57.5 ms
   [PASS] has compile_rule() 
   [PASS] has compile_ruleset() 
   [PASS] has facts_read() 
   [PASS] has CompilationError(Exception) 
   [PASS] LOG is a list 
   [PASS] FALLBACK attribute exists (default None) None
-  [PASS] cold compile_ruleset of 10 rules < 50 ms 22.8 ms
+  [PASS] cold compile_ruleset of 10 rules < 50 ms 31.1 ms
 
 RULESETS / facts_read:
   [PASS] RS-P03-R2 (PS 8.2 facts; RL 1.7) 

@@ -80,7 +80,7 @@
   {
    "check": "import time < 1000 ms",
    "verdict": "PASS",
-   "detail": "74.9 ms"
+   "detail": "57.5 ms"
   },
   {
    "check": "has compile_rule()",
@@ -115,7 +115,7 @@
   {
    "check": "cold compile_ruleset of 10 rules < 50 ms",
    "verdict": "PASS",
-   "detail": "22.8 ms"
+   "detail": "31.1 ms"
   }
  ],
  "rulesets": [
@@ -279,7 +279,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 3.27
+   "ms": 3.48
   },
   {
    "id": "ANCHOR-2",
@@ -369,7 +369,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 2.69
+   "ms": 3.06
   },
   {
    "id": "ANCHOR-3",
@@ -431,7 +431,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.45
+   "ms": 1.6
   },
   {
    "id": "ANCHOR-4-PDFWRAP",
@@ -521,7 +521,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 2.48
+   "ms": 2.72
   },
   {
    "id": "ANCHOR-5-SPACES",
@@ -583,7 +583,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.4
+   "ms": 1.59
   },
   {
    "id": "OP-GTE-1",
@@ -627,7 +627,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.6
+   "ms": 0.58
   },
   {
    "id": "OP-GTE-2",
@@ -671,7 +671,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.55
+   "ms": 0.61
   },
   {
    "id": "OP-LTE-1",
@@ -759,7 +759,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.62
+   "ms": 0.67
   },
   {
    "id": "OP-GT",
@@ -803,7 +803,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.57
+   "ms": 0.65
   },
   {
    "id": "OP-LT",
@@ -847,7 +847,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.69
+   "ms": 0.61
   },
   {
    "id": "OP-EQ-1",
@@ -891,7 +891,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.05
+   "ms": 1.01
   },
   {
    "id": "OP-EQ-2",
@@ -935,7 +935,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.18
+   "ms": 0.62
   },
   {
    "id": "OP-EQ-3",
@@ -979,7 +979,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.0
+   "ms": 0.55
   },
   {
    "id": "OP-EQ-NUM",
@@ -1023,7 +1023,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.25
+   "ms": 0.51
   },
   {
    "id": "OP-NEQ-1",
@@ -1067,7 +1067,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.16
+   "ms": 0.56
   },
   {
    "id": "OP-NEQ-2",
@@ -1111,7 +1111,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.89
+   "ms": 0.58
   },
   {
    "id": "OP-IN-1",
@@ -1163,7 +1163,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.17
+   "ms": 0.96
   },
   {
    "id": "OP-IN-2",
@@ -1213,7 +1213,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.85
+   "ms": 0.73
   },
   {
    "id": "OP-IN-ONE",
@@ -1261,7 +1261,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.8
+   "ms": 0.59
   },
   {
    "id": "OP-NOTIN-ONE",
@@ -1309,7 +1309,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.82
+   "ms": 0.61
   },
   {
    "id": "OP-NOTIN-2",
@@ -1361,7 +1361,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.87
+   "ms": 0.77
   },
   {
    "id": "OP-CONT-1",
@@ -1411,7 +1411,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.88
+   "ms": 0.85
   },
   {
    "id": "OP-CONT-ONE",
@@ -1459,7 +1459,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.83
+   "ms": 0.79
   },
   {
    "id": "OP-MISS-1",
@@ -1503,7 +1503,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.61
+   "ms": 0.57
   },
   {
    "id": "OP-MISS-2",
@@ -1547,7 +1547,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.96
+   "ms": 0.87
   },
   {
    "id": "OP-ORDER-LIST",
@@ -1599,7 +1599,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.91
+   "ms": 0.93
   },
   {
    "id": "EMPTY-IN",
@@ -1643,7 +1643,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.89
+   "ms": 0.82
   },
   {
    "id": "EMPTY-NOTIN",
@@ -1687,7 +1687,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.0
+   "ms": 0.73
   },
   {
    "id": "EMPTY-CONT",
@@ -1771,7 +1771,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.35
+   "ms": 0.38
   },
   {
    "id": "EMPTY-ANY",
@@ -1811,7 +1811,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.35
+   "ms": 0.38
   },
   {
    "id": "EMPTY-ALL-AND",
@@ -1873,7 +1873,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.89
+   "ms": 0.98
   },
   {
    "id": "NOT-LEAF",
@@ -1921,7 +1921,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.67
+   "ms": 0.73
   },
   {
    "id": "NOT-GROUP-BOTH",
@@ -1993,7 +1993,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.39
+   "ms": 1.41
   },
   {
    "id": "NOT-GROUP-EITHER",
@@ -2059,7 +2059,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.88
+   "ms": 0.99
   },
   {
    "id": "NOT-INSIDE-ALL",
@@ -2125,7 +2125,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.24
+   "ms": 1.25
   },
   {
    "id": "NOT-UNDEF",
@@ -2173,7 +2173,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.89
+   "ms": 0.99
   },
   {
    "id": "NOT-ALLTHESE",
@@ -2249,7 +2249,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.5
+   "ms": 1.49
   },
   {
    "id": "GRP-BOTH",
@@ -2311,7 +2311,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.85
+   "ms": 0.79
   },
   {
    "id": "GRP-EITHER",
@@ -2373,7 +2373,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.94
+   "ms": 1.03
   },
   {
    "id": "GRP-ALLTHESE",
@@ -2451,7 +2451,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.48
+   "ms": 1.55
   },
   {
    "id": "GRP-ANYONE",
@@ -2523,7 +2523,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 2.16
+   "ms": 2.23
   },
   {
    "id": "GRP-THREE",
@@ -2595,7 +2595,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.68
+   "ms": 2.07
   },
   {
    "id": "GRP-NESTED",
@@ -2685,7 +2685,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.23
+   "ms": 1.25
   },
   {
    "id": "GRP-DEEP",
@@ -2803,7 +2803,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 2.28
+   "ms": 2.39
   },
   {
    "id": "GRP-ANY-OF-ALLS",
@@ -2901,7 +2901,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 2.13
+   "ms": 2.22
   },
   {
    "id": "GRP-COMMA-AND",
@@ -2973,7 +2973,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.98
+   "ms": 0.97
   },
   {
    "id": "OUT-ATO",
@@ -3017,7 +3017,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.69
+   "ms": 0.53
   },
   {
    "id": "OUT-MULE",
@@ -3061,7 +3061,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.63
+   "ms": 0.49
   },
   {
    "id": "OUT-SES",
@@ -3105,7 +3105,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.59
+   "ms": 0.49
   },
   {
    "id": "OUT-CT",
@@ -3149,7 +3149,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.58
+   "ms": 0.49
   },
   {
    "id": "OUT-DR",
@@ -3193,7 +3193,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.67
+   "ms": 0.49
   },
   {
    "id": "OUT-NONE-APPROVE",
@@ -3237,7 +3237,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.66
+   "ms": 0.54
   },
   {
    "id": "OUT-APPROVE-REASON",
@@ -3281,7 +3281,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.58
+   "ms": 0.51
   },
   {
    "id": "OUT-HOLD-NOANALYST",
@@ -3325,7 +3325,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.54
+   "ms": 0.5
   },
   {
    "id": "OUT-HOLD-NONE",
@@ -3369,7 +3369,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.76
+   "ms": 0.94
   },
   {
    "id": "OUT-DECL-NOFRZ-STOP",
@@ -3413,7 +3413,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.61
+   "ms": 0.54
   },
   {
    "id": "OUT-FIRST-1SENT",
@@ -3457,7 +3457,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.59
+   "ms": 0.72
   },
   {
    "id": "OUT-FIRST-2SENT",
@@ -3501,7 +3501,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.66
+   "ms": 0.79
   },
   {
    "id": "OUT-LAST-2SENT",
@@ -3545,7 +3545,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.6
+   "ms": 0.53
   },
   {
    "id": "OUT-STOP-MIDDLE",
@@ -3589,7 +3589,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.63
+   "ms": 0.55
   },
   {
    "id": "OUT-CURLY-STOP",
@@ -3633,7 +3633,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.63
+   "ms": 0.52
   },
   {
    "id": "OUT-CURLY-QUOTES",
@@ -3677,7 +3677,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.56
+   "ms": 0.92
   },
   {
    "id": "OUT-REASON-WORDS-IN-QUOTES",
@@ -3727,7 +3727,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.77
+   "ms": 0.92
   },
   {
    "id": "OUT-INJECTION",
@@ -3777,7 +3777,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.78
+   "ms": 0.76
   },
   {
    "id": "TY-NUM1",
@@ -3821,7 +3821,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.84
+   "ms": 0.91
   },
   {
    "id": "TY-TRUE",
@@ -3865,7 +3865,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.52
+   "ms": 0.56
   },
   {
    "id": "TY-FALSE",
@@ -3909,7 +3909,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.51
+   "ms": 0.61
   },
   {
    "id": "TY-STR7000",
@@ -3953,7 +3953,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.53
+   "ms": 0.5
   },
   {
    "id": "TY-NULL",
@@ -3997,7 +3997,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.5
+   "ms": 0.54
   },
   {
    "id": "TY-NEG",
@@ -4041,7 +4041,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.74
+   "ms": 0.88
   },
   {
    "id": "TY-NEG-LT",
@@ -4085,7 +4085,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.57
+   "ms": 0.8
   },
   {
    "id": "TY-BIG",
@@ -4129,7 +4129,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.67
+   "ms": 1.61
   },
   {
    "id": "TY-ZERO",
@@ -4173,7 +4173,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.7
+   "ms": 0.94
   },
   {
    "id": "TY-STRNUM-LIST",
@@ -4223,7 +4223,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.65
+   "ms": 0.68
   },
   {
    "id": "TY-NUMLIST",
@@ -4277,7 +4277,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.83
+   "ms": 0.89
   },
   {
    "id": "TY-CASE",
@@ -4321,7 +4321,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.57
+   "ms": 0.51
   },
   {
    "id": "TY-SPACES",
@@ -4365,7 +4365,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.6
+   "ms": 0.54
   },
   {
    "id": "TY-BANGLA",
@@ -4417,7 +4417,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.88
+   "ms": 1.08
   },
   {
    "id": "TY-BANGLISH",
@@ -4467,7 +4467,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.75
+   "ms": 1.14
   },
   {
    "id": "TY-COMMA-IN-QUOTE",
@@ -4517,7 +4517,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.67
+   "ms": 1.29
   },
   {
    "id": "TY-EMPTYSTR",
@@ -4565,7 +4565,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.72
+   "ms": 1.85
   },
   {
    "id": "TY-NUMWORD-IN-QUOTE",
@@ -4609,7 +4609,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.54
+   "ms": 1.29
   },
   {
    "id": "EN-RTGS",
@@ -4653,7 +4653,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.33
+   "ms": 0.35
   },
   {
    "id": "EN-INTERNAL",
@@ -4697,7 +4697,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.44
+   "ms": 1.12
   },
   {
    "id": "EN-RAIL-LIST",
@@ -4747,7 +4747,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.64
+   "ms": 1.67
   },
   {
    "id": "EN-ELDERLY",
@@ -4791,7 +4791,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.38
+   "ms": 0.74
   },
   {
    "id": "EN-ELDERLY2",
@@ -4835,7 +4835,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.37
+   "ms": 0.45
   },
   {
    "id": "EN-60PLUS",
@@ -4879,7 +4879,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.4
+   "ms": 0.42
   },
   {
    "id": "EN-AGE-1825",
@@ -4923,7 +4923,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.42
+   "ms": 0.46
   },
   {
    "id": "EN-EXPAT",
@@ -4967,7 +4967,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.36
+   "ms": 0.53
   },
   {
    "id": "EN-SEG-LIST",
@@ -5017,7 +5017,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.87
+   "ms": 0.62
   },
   {
    "id": "EN-ONLINE",
@@ -5061,7 +5061,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.35
+   "ms": 0.48
   },
   {
    "id": "EN-POS",
@@ -5105,7 +5105,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.52
+   "ms": 1.23
   },
   {
    "id": "EN-VERDICT",
@@ -5149,7 +5149,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.66
+   "ms": 1.51
   },
   {
    "id": "EN-TYPE-MFS",
@@ -5193,7 +5193,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.77
+   "ms": 1.19
   },
   {
    "id": "EN-TYPE-CARD",
@@ -5237,7 +5237,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.34
+   "ms": 0.38
   },
   {
    "id": "EN-TYPE-LIST",
@@ -5287,7 +5287,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.02
+   "ms": 0.99
   },
   {
    "id": "EN-ISNEW-ONLY",
@@ -5331,7 +5331,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.5
+   "ms": 0.53
   },
   {
    "id": "EN-ISNEW-2",
@@ -5375,7 +5375,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.46
+   "ms": 0.76
   },
   {
    "id": "EN-ISNEW-FALSE",
@@ -5419,7 +5419,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.62
+   "ms": 1.8
   },
   {
    "id": "UD-RISK",
@@ -5463,7 +5463,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.82
+   "ms": 2.08
   },
   {
    "id": "UD-WIN-FAIL12",
@@ -5507,7 +5507,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.91
+   "ms": 1.03
   },
   {
    "id": "UD-WIN-OUT45",
@@ -5551,7 +5551,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.02
+   "ms": 1.14
   },
   {
    "id": "UD-WIN-OUT60COUNT-OK",
@@ -5595,7 +5595,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.91
+   "ms": 2.64
   },
   {
    "id": "UD-WIN-CARD20",
@@ -5639,7 +5639,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.93
+   "ms": 1.44
   },
   {
    "id": "UD-WIN-CARDMAX60",
@@ -5683,7 +5683,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.96
+   "ms": 1.17
   },
   {
    "id": "UD-VELOCITY",
@@ -5727,7 +5727,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.83
+   "ms": 1.63
   },
   {
    "id": "UD-MISSING",
@@ -5771,7 +5771,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.74
+   "ms": 2.16
   },
   {
    "id": "UD-WIN-SENDERS30-EXCL",
@@ -5815,7 +5815,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.15
+   "ms": 2.06
   },
   {
    "id": "UD-MIX",
@@ -5877,7 +5877,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.32
+   "ms": 1.91
   },
   {
    "id": "EV-01-amount",
@@ -5921,7 +5921,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.78
+   "ms": 2.06
   },
   {
    "id": "EV-02-account_id",
@@ -5965,7 +5965,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.59
+   "ms": 1.36
   },
   {
    "id": "EV-03-account_id",
@@ -6015,7 +6015,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.8
+   "ms": 2.21
   },
   {
    "id": "EV-04-customer.id",
@@ -6059,7 +6059,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.5
+   "ms": 1.19
   },
   {
    "id": "EV-05-customer.id",
@@ -6107,7 +6107,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.67
+   "ms": 1.69
   },
   {
    "id": "EV-06-customer.segment",
@@ -6151,7 +6151,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.52
+   "ms": 1.29
   },
   {
    "id": "EV-07-customer.age_band",
@@ -6195,7 +6195,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.65
+   "ms": 1.29
   },
   {
    "id": "EV-08-customer.account_age_days",
@@ -6239,7 +6239,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.64
+   "ms": 1.32
   },
   {
    "id": "EV-09-customer.account_age_days",
@@ -6283,7 +6283,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.89
+   "ms": 1.24
   },
   {
    "id": "EV-10-customer.last_active_days",
@@ -6327,7 +6327,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.72
+   "ms": 2.02
   },
   {
    "id": "EV-11-customer.last_active_days",
@@ -6371,7 +6371,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.78
+   "ms": 1.46
   },
   {
    "id": "EV-12-customer.avg_monthly_out",
@@ -6415,7 +6415,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.75
+   "ms": 1.77
   },
   {
    "id": "EV-13-customer.avg_monthly_out",
@@ -6459,7 +6459,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.94
+   "ms": 2.86
   },
   {
    "id": "EV-14-customer.home_geo",
@@ -6503,7 +6503,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.62
+   "ms": 1.62
   },
   {
    "id": "EV-15-customer.home_geo",
@@ -6553,7 +6553,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.71
+   "ms": 1.73
   },
   {
    "id": "EV-16-geo",
@@ -6597,7 +6597,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.66
+   "ms": 1.2
   },
   {
    "id": "EV-17-geo",
@@ -6647,7 +6647,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.97
+   "ms": 2.24
   },
   {
    "id": "EV-18-device_id",
@@ -6691,7 +6691,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.52
+   "ms": 1.62
   },
   {
    "id": "EV-19-device_id",
@@ -6741,7 +6741,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.77
+   "ms": 2.55
   },
   {
    "id": "EV-20-rail",
@@ -6785,7 +6785,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.56
+   "ms": 1.65
   },
   {
    "id": "EV-21-memo",
@@ -6829,7 +6829,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.65
+   "ms": 1.28
   },
   {
    "id": "EV-22-counterparty.account_id",
@@ -6873,7 +6873,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.5
+   "ms": 1.34
   },
   {
    "id": "EV-23-counterparty.account_id",
@@ -6923,7 +6923,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.75
+   "ms": 1.63
   },
   {
    "id": "EV-24-counterparty.bank",
@@ -6967,7 +6967,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.54
+   "ms": 0.89
   },
   {
    "id": "EV-25-counterparty.bank",
@@ -7015,7 +7015,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.69
+   "ms": 1.14
   },
   {
    "id": "EV-26-counterparty.name",
@@ -7063,7 +7063,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.72
+   "ms": 1.02
   },
   {
    "id": "EV-27-counterparty.first_seen",
@@ -7107,7 +7107,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.72
+   "ms": 1.18
   },
   {
    "id": "EV-28-agent_id",
@@ -7151,7 +7151,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.7
+   "ms": 1.56
   },
   {
    "id": "EV-29-agent_id",
@@ -7201,7 +7201,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.66
+   "ms": 1.1
   },
   {
    "id": "EV-30-card_id",
@@ -7245,7 +7245,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.49
+   "ms": 0.71
   },
   {
    "id": "EV-31-card_id",
@@ -7289,7 +7289,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.58
+   "ms": 1.12
   },
   {
    "id": "EV-32-merchant.id",
@@ -7333,7 +7333,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.51
+   "ms": 0.9
   },
   {
    "id": "EV-33-merchant.id",
@@ -7383,7 +7383,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.76
+   "ms": 1.03
   },
   {
    "id": "EV-34-merchant.category",
@@ -7427,7 +7427,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.56
+   "ms": 0.95
   },
   {
    "id": "EV-35-merchant.country",
@@ -7471,7 +7471,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.55
+   "ms": 0.78
   },
   {
    "id": "EV-36-entry_mode",
@@ -7515,7 +7515,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.52
+   "ms": 0.91
   },
   {
    "id": "EV-37-biller_category",
@@ -7559,7 +7559,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.53
+   "ms": 0.75
   },
   {
    "id": "EV-38-biller_category",
@@ -7607,7 +7607,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.62
+   "ms": 1.03
   },
   {
    "id": "EV-39-source",
@@ -7651,7 +7651,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.56
+   "ms": 0.98
   },
   {
    "id": "EV-40-source",
@@ -7695,7 +7695,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.7
+   "ms": 1.11
   },
   {
    "id": "EV-41-source_country",
@@ -7739,7 +7739,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.77
+   "ms": 1.1
   },
   {
    "id": "EV-42-source_country",
@@ -7789,7 +7789,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.89
+   "ms": 1.43
   },
   {
    "id": "EV-43-success",
@@ -7833,7 +7833,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.53
+   "ms": 1.02
   },
   {
    "id": "EV-44-success",
@@ -7877,7 +7877,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.57
+   "ms": 1.03
   },
   {
    "id": "EV-45-old_device_id",
@@ -7921,7 +7921,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.6
+   "ms": 1.96
   },
   {
    "id": "EV-46-old_device_id",
@@ -7965,7 +7965,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.66
+   "ms": 1.15
   },
   {
    "id": "EV-47-new_device_id",
@@ -8009,7 +8009,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.61
+   "ms": 1.42
   },
   {
    "id": "EV-48-new_device_id",
@@ -8057,7 +8057,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.78
+   "ms": 2.69
   },
   {
    "id": "EV-49-method",
@@ -8101,7 +8101,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.61
+   "ms": 2.23
   },
   {
    "id": "EV-50-method",
@@ -8151,7 +8151,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.8
+   "ms": 2.4
   },
   {
    "id": "EV-51-beneficiary.account_id",
@@ -8195,7 +8195,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.58
+   "ms": 1.78
   },
   {
    "id": "EV-52-beneficiary.bank",
@@ -8239,7 +8239,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.56
+   "ms": 1.7
   },
   {
    "id": "EV-53-beneficiary.name",
@@ -8287,7 +8287,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.76
+   "ms": 2.45
   },
   {
    "id": "EV-54-ref_seq",
@@ -8331,7 +8331,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.79
+   "ms": 2.26
   },
   {
    "id": "EV-55-verdict",
@@ -8375,7 +8375,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.48
+   "ms": 1.45
   },
   {
    "id": "EV-56-type",
@@ -8419,7 +8419,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.54
+   "ms": 1.48
   },
   {
    "id": "BI-01-account.balance",
@@ -8463,7 +8463,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.92
+   "ms": 3.02
   },
   {
    "id": "BI-02-account.balance",
@@ -8507,7 +8507,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.71
+   "ms": 4.61
   },
   {
    "id": "BI-03-txn.hour",
@@ -8551,7 +8551,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.71
+   "ms": 2.99
   },
   {
    "id": "BI-04-txn.hour",
@@ -8601,7 +8601,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.71
+   "ms": 2.81
   },
   {
    "id": "BI-05-txn.geo_is_home",
@@ -8645,7 +8645,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.51
+   "ms": 1.66
   },
   {
    "id": "BI-06-txn.geo_is_home",
@@ -8689,7 +8689,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.7
+   "ms": 2.68
   },
   {
    "id": "BI-07-txn.amount_pct_of_monthly_avg",
@@ -8733,7 +8733,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.81
+   "ms": 4.51
   },
   {
    "id": "BI-08-txn.amount_pct_of_monthly_avg",
@@ -8777,7 +8777,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.89
+   "ms": 4.84
   },
   {
    "id": "BI-09-counterparty.is_new",
@@ -8821,7 +8821,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.37
+   "ms": 1.45
   },
   {
    "id": "BI-10-counterparty.first_seen_days",
@@ -8865,7 +8865,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.62
+   "ms": 2.47
   },
   {
    "id": "BI-11-counterparty.first_seen_days",
@@ -8909,7 +8909,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.73
+   "ms": 2.98
   },
   {
    "id": "BI-12-counterparty.confirmed_fraud",
@@ -8953,7 +8953,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.49
+   "ms": 2.17
   },
   {
    "id": "BI-13-counterparty.confirmed_fraud",
@@ -8997,7 +8997,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.72
+   "ms": 3.53
   },
   {
    "id": "BI-14-counterparty.mins_since_beneficiary_add",
@@ -9041,7 +9041,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.67
+   "ms": 7.21
   },
   {
    "id": "BI-15-counterparty.mins_since_beneficiary_add",
@@ -9085,7 +9085,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.74
+   "ms": 3.28
   },
   {
    "id": "BI-16-counterparty.mins_since_beneficiary_add",
@@ -9129,7 +9129,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.78
+   "ms": 3.06
   },
   {
    "id": "FE-01-agents_90m",
@@ -9173,7 +9173,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.02
+   "ms": 0.06
   },
   {
    "id": "FE-02-agents_90m",
@@ -9217,7 +9217,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.02
+   "ms": 0.06
   },
   {
    "id": "FE-03-bills_20m",
@@ -9261,7 +9261,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.02
+   "ms": 0.06
   },
   {
    "id": "FE-04-bills_20m",
@@ -9305,7 +9305,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.01
+   "ms": 0.06
   },
   {
    "id": "FE-05-card_30m",
@@ -9349,7 +9349,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.04
+   "ms": 0.06
   },
   {
    "id": "FE-06-card_30m",
@@ -9393,7 +9393,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.02
+   "ms": 0.06
   },
   {
    "id": "FE-07-card_max_30m",
@@ -9437,7 +9437,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.02
+   "ms": 0.06
   },
   {
    "id": "FE-08-card_max_30m",
@@ -9481,7 +9481,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.02
+   "ms": 0.07
   },
   {
    "id": "FE-09-card_max_120m",
@@ -9525,7 +9525,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.01
+   "ms": 0.06
   },
   {
    "id": "FE-10-card_max_120m",
@@ -9569,7 +9569,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.01
+   "ms": 0.06
   },
   {
    "id": "FE-11-card_cnt_5m",
@@ -9613,7 +9613,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.88
+   "ms": 3.04
   },
   {
    "id": "FE-12-card_cnt_5m",
@@ -9657,7 +9657,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.93
+   "ms": 3.74
   },
   {
    "id": "FE-13-card_count_10m",
@@ -9701,7 +9701,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.88
+   "ms": 3.64
   },
   {
    "id": "FE-14-card_count_10m",
@@ -9745,7 +9745,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.93
+   "ms": 3.86
   },
   {
    "id": "FE-15-card_txn_15m",
@@ -9789,7 +9789,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.87
+   "ms": 3.55
   },
   {
    "id": "FE-16-card_txn_15m",
@@ -9833,7 +9833,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.93
+   "ms": 3.92
   },
   {
    "id": "FE-17-small_card_10m",
@@ -9877,7 +9877,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.98
+   "ms": 4.17
   },
   {
    "id": "FE-18-small_card_10m",
@@ -9921,7 +9921,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.96
+   "ms": 3.99
   },
   {
    "id": "FE-19-cash_count_60m",
@@ -9965,7 +9965,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.83
+   "ms": 3.31
   },
   {
    "id": "FE-20-cash_count_60m",
@@ -10009,7 +10009,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.91
+   "ms": 3.29
   },
   {
    "id": "FE-21-cashouts_10m",
@@ -10053,7 +10053,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.82
+   "ms": 3.26
   },
   {
    "id": "FE-22-cashouts_10m",
@@ -10097,7 +10097,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.9
+   "ms": 3.0
   },
   {
    "id": "FE-23-cash_max_45m",
@@ -10141,7 +10141,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.93
+   "ms": 3.59
   },
   {
    "id": "FE-24-cash_max_45m",
@@ -10185,7 +10185,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.0
+   "ms": 4.07
   },
   {
    "id": "FE-25-cp_senders_30m",
@@ -10229,7 +10229,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.11
+   "ms": 4.79
   },
   {
    "id": "FE-26-cp_senders_30m",
@@ -10273,7 +10273,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.04
+   "ms": 4.3
   },
   {
    "id": "FE-27-senders_15m",
@@ -10317,7 +10317,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.06
+   "ms": 4.03
   },
   {
    "id": "FE-28-senders_15m",
@@ -10361,7 +10361,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.94
+   "ms": 3.36
   },
   {
    "id": "FE-29-senders_to_cp_60m",
@@ -10405,7 +10405,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.2
+   "ms": 4.06
   },
   {
    "id": "FE-30-senders_to_cp_60m",
@@ -10449,7 +10449,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.09
+   "ms": 4.37
   },
   {
    "id": "FE-31-payers_60m",
@@ -10493,7 +10493,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.37
+   "ms": 4.49
   },
   {
    "id": "FE-32-cust_amt_60m",
@@ -10537,7 +10537,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.08
+   "ms": 5.75
   },
   {
    "id": "FE-33-cust_amt_60m",
@@ -10581,7 +10581,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.38
+   "ms": 4.45
   },
   {
    "id": "FE-34-dev_big_60m",
@@ -10625,7 +10625,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.26
+   "ms": 4.18
   },
   {
    "id": "FE-35-dev_big_60m",
@@ -10669,7 +10669,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.26
+   "ms": 3.33
   },
   {
    "id": "FE-36-dev_fail_30m",
@@ -10713,7 +10713,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.98
+   "ms": 1.63
   },
   {
    "id": "FE-37-dev_fail_30m",
@@ -10757,7 +10757,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.19
+   "ms": 1.66
   },
   {
    "id": "FE-38-dev_people_60m",
@@ -10801,7 +10801,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.28
+   "ms": 1.9
   },
   {
    "id": "FE-39-dev_people_60m",
@@ -10845,7 +10845,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.13
+   "ms": 1.62
   },
   {
    "id": "FE-40-devices_60m",
@@ -10889,7 +10889,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.08
+   "ms": 1.45
   },
   {
    "id": "FE-41-devices_60m",
@@ -10933,7 +10933,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.18
+   "ms": 1.77
   },
   {
    "id": "FE-42-failed_25m",
@@ -10977,7 +10977,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.01
+   "ms": 1.85
   },
   {
    "id": "FE-43-failed_25m",
@@ -11021,7 +11021,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.03
+   "ms": 2.89
   },
   {
    "id": "FE-44-failed_logins_20m",
@@ -11065,7 +11065,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.93
+   "ms": 2.09
   },
   {
    "id": "FE-45-failed_logins_30m",
@@ -11109,7 +11109,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.97
+   "ms": 2.55
   },
   {
    "id": "FE-46-failed_logins_45m",
@@ -11153,7 +11153,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.79
+   "ms": 1.45
   },
   {
    "id": "FE-47-failed_logins_60m",
@@ -11197,7 +11197,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.85
+   "ms": 1.83
   },
   {
    "id": "FE-48-failed_logins_60m",
@@ -11241,7 +11241,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.98
+   "ms": 4.11
   },
   {
    "id": "FE-49-last_memo",
@@ -11291,7 +11291,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.09
+   "ms": 4.24
   },
   {
    "id": "FE-50-last_memo",
@@ -11335,7 +11335,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.84
+   "ms": 3.07
   },
   {
    "id": "FE-51-last_out_memo",
@@ -11383,7 +11383,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.03
+   "ms": 4.25
   },
   {
    "id": "FE-52-last_out_memo",
@@ -11427,7 +11427,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.88
+   "ms": 3.26
   },
   {
    "id": "FE-53-last_reset_method",
@@ -11471,7 +11471,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.79
+   "ms": 3.3
   },
   {
    "id": "FE-54-last_reset_method",
@@ -11521,7 +11521,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.95
+   "ms": 3.37
   },
   {
    "id": "FE-55-mins_since_device_change",
@@ -11565,7 +11565,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.75
+   "ms": 2.67
   },
   {
    "id": "FE-56-mins_since_device_change",
@@ -11609,7 +11609,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.78
+   "ms": 3.16
   },
   {
    "id": "FE-57-mins_since_fail",
@@ -11653,7 +11653,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.73
+   "ms": 3.04
   },
   {
    "id": "FE-58-mins_since_fail",
@@ -11697,7 +11697,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.72
+   "ms": 3.0
   },
   {
    "id": "FE-59-mins_since_login",
@@ -11741,7 +11741,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.79
+   "ms": 2.98
   },
   {
    "id": "FE-60-mins_since_login",
@@ -11785,7 +11785,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.78
+   "ms": 2.48
   },
   {
    "id": "FE-61-mins_since_out",
@@ -11829,7 +11829,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.8
+   "ms": 2.38
   },
   {
    "id": "FE-62-mins_since_out",
@@ -11873,7 +11873,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.87
+   "ms": 2.43
   },
   {
    "id": "FE-63-mins_since_reset",
@@ -11917,7 +11917,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.73
+   "ms": 2.16
   },
   {
    "id": "FE-64-mins_since_reset",
@@ -11961,7 +11961,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.83
+   "ms": 3.13
   },
   {
    "id": "FE-65-mins_since_sim_swap",
@@ -12005,7 +12005,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.74
+   "ms": 2.79
   },
   {
    "id": "FE-66-mins_since_sim_swap",
@@ -12049,7 +12049,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.74
+   "ms": 2.93
   },
   {
    "id": "FE-67-new_device",
@@ -12093,7 +12093,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.78
+   "ms": 1.44
   },
   {
    "id": "FE-68-new_device",
@@ -12137,7 +12137,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.1
+   "ms": 1.59
   },
   {
    "id": "FE-69-out_cnt_60m",
@@ -12181,7 +12181,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.0
+   "ms": 3.02
   },
   {
    "id": "FE-70-out_count_10m",
@@ -12225,7 +12225,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.94
+   "ms": 3.98
   },
   {
    "id": "FE-71-out_count_10m",
@@ -12269,7 +12269,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.0
+   "ms": 3.8
   },
   {
    "id": "FE-72-out_count_15m",
@@ -12313,7 +12313,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.94
+   "ms": 3.6
   },
   {
    "id": "FE-73-out_count_20m",
@@ -12357,7 +12357,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.98
+   "ms": 3.94
   },
   {
    "id": "FE-74-out_count_25m",
@@ -12401,7 +12401,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.87
+   "ms": 3.81
   },
   {
    "id": "FE-75-out_count_30m",
@@ -12445,7 +12445,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.88
+   "ms": 3.65
   },
   {
    "id": "FE-76-out_count_30m",
@@ -12489,7 +12489,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.99
+   "ms": 4.2
   },
   {
    "id": "FE-77-out_new_sum_90m",
@@ -12533,7 +12533,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.11
+   "ms": 4.41
   },
   {
    "id": "FE-78-out_new_sum_90m",
@@ -12577,7 +12577,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.95
+   "ms": 3.85
   },
   {
    "id": "FE-79-out_sum_30m_inc",
@@ -12621,7 +12621,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.09
+   "ms": 4.79
   },
   {
    "id": "FE-80-out_sum_30m_inc",
@@ -12665,7 +12665,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.05
+   "ms": 3.28
   },
   {
    "id": "FE-81-out_sum_15m",
@@ -12709,7 +12709,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.05
+   "ms": 2.18
   },
   {
    "id": "FE-82-out_sum_30m",
@@ -12753,7 +12753,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 2.66
+   "ms": 2.11
   },
   {
    "id": "FE-83-out_sum_30m",
@@ -12797,7 +12797,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.08
+   "ms": 1.85
   },
   {
    "id": "FE-84-out_sum_60m",
@@ -12841,7 +12841,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.19
+   "ms": 1.84
   },
   {
    "id": "FE-85-out_sum_90m",
@@ -12885,7 +12885,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.99
+   "ms": 1.63
   },
   {
    "id": "FE-86-tr_max_60m",
@@ -12929,7 +12929,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 1.08
+   "ms": 1.34
   },
   {
    "id": "FE-87-tr_max_60m",
@@ -12973,7 +12973,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.93
+   "ms": 1.39
   },
   {
    "id": "FE-PAYERS-NOCOUNT",
@@ -13017,7 +13017,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.97
+   "ms": 1.42
   },
   {
    "id": "DIS-1",
@@ -13061,7 +13061,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.57
+   "ms": 0.82
   },
   {
    "id": "DIS-2",
@@ -13105,7 +13105,7 @@
    "problems": [],
    "verdict": "PASS",
    "exact": true,
-   "ms": 0.66
+   "ms": 1.09
   }
  ],
  "log": [

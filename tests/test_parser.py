@@ -35,3 +35,26 @@ def test_api_suite_rule(text):
 def test_no_outcome_raises():
     with pytest.raises(parser.CompilationError):
         parser.parse("The weather in Rajshahi is pleasant tonight.")
+
+
+def test_venom_generated_rules():
+    """Every rule text Venom's English generator (test-tool/) produces for a fixed seed parses to its meaning."""
+    import random
+    import sys
+
+    sys.path.insert(0, str(HERE.parent / "test-tool"))
+    from venom import gen
+    from venom.engine import TEXTS
+
+    for i in range(200):
+        gen.random_ruleset(random.Random(i), size=5, depth=3)
+    wrong = [text for text, meaning in TEXTS.items() if not _matches(text, meaning)]
+    assert not wrong, f"{len(wrong)} of {len(TEXTS)} texts differ, e.g. {wrong[0]}"
+
+
+def _matches(text: str, meaning: dict) -> bool:
+    try:
+        _same(parser.parse(text), meaning)
+        return True
+    except (AssertionError, parser.CompilationError):
+        return False

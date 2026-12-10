@@ -144,7 +144,7 @@ OPERATOR_PHRASES: list[tuple[str, int, str]] = [
     (
         "eq",
         3,
-        r"\b(?:is|was)\s+(?:exactly\s+)?(?P<val>the number\s+-?\d+|the string\s+«Q\d+»|«Q\d+»|60\+|\d{2}-\d{2}|-?\d+(?:\s+taka)?|true|false|null|expat family|npsb|beftn|rtgs|internal|student|salaried|business|elderly|general|online|pos|fraud|legit)(?!\w)",
+        r"\b(?:is|was)\s+(?:exactly\s+)?(?P<val>the boolean\s+(?:true|false)|the number\s+-?\d+|the string\s+«Q\d+»|«Q\d+»|60\+|\d{2}-\d{2}|-?\d+(?:\s+taka)?|true|false|null|expat family|npsb|beftn|rtgs|internal|student|salaried|business|elderly|general|online|pos|fraud|legit)(?!\w)",
     ),
 ]
 
@@ -162,7 +162,7 @@ _OP_WORD_CHECKS: list[tuple[str, str]] = [
 ]
 
 _CLAUSE_START = re.compile(
-    r"(?:the|this|that|it(?:'s)?|its|their|either|both|all|any|whether|there|aged)\b",
+    r"(?:the|this|that|it(?:'s)?|its|their|either|both|all|any|whether|there|aged|how|what|they)\b",
     re.IGNORECASE,
 )
 _NUM_WORD = r"(?:two|three|four|five|six|seven|eight|nine|ten|\d+)"
@@ -371,11 +371,94 @@ EVENT_SYNONYMS: list[tuple[str, list[str]]] = [
 ]
 
 
+_OPS = "outgoing payments"
+# Whole noun phrases for one fact, taken from the keyword table's meanings and common rewordings.
+# A clause whose subject is exactly one of these maps to that fact before any scoring.
+PHRASE_TABLE: list[tuple[str, list[str]]] = [
+    ("event.type", ["the event type"]),
+    ("event.amount", ["the amount", "the amount in taka", "this payment's amount", "they are moving", "the amount of money being moved"]),
+    ("event.account_id", ["the customer's own account"]),
+    ("event.customer.id", ["the customer's identifier", "the customer"]),
+    ("event.customer.segment", ["the customer's segment", "the segment the customer belongs to"]),
+    ("event.customer.age_band", ["the customer's age band"]),
+    ("event.customer.account_age_days", ["the number of days since the customer's account was opened", "the customer's account age in days"]),
+    ("event.customer.last_active_days", ["the number of days since the customer was last active before tonight"]),
+    ("event.customer.avg_monthly_out", ["the customer's average monthly outgoing amount", "what the customer sends out in an average month in taka"]),
+    ("event.customer.home_geo", ["the customer's usual city or district"]),
+    ("event.geo", ["the place where this event was made", "the city or district this event was made from"]),
+    ("event.device_id", ["the device used for this event"]),
+    ("event.rail", ["the transfer rail", "the rail the transfer was sent over"]),
+    ("event.memo", ["the memo the customer wrote on this payment", "the customer's free-text memo on this event"]),
+    ("event.counterparty.account_id", ["the payee's account"]),
+    ("event.counterparty.bank", ["the payee's bank"]),
+    ("event.counterparty.name", ["the payee's name"]),
+    ("event.counterparty.first_seen", ["the date this customer first paid this payee"]),
+    ("event.agent_id", ["the mfs agent who paid the cash out"]),
+    ("event.card_id", ["the card used"]),
+    ("event.merchant.id", ["the merchant's identifier"]),
+    ("event.merchant.category", ["what the merchant sells", "the merchant's category"]),
+    ("event.merchant.country", ["the merchant's country", "the country the merchant is in"]),
+    ("event.entry_mode", ["how the card was used", "the card's entry mode"]),
+    ("event.biller_category", ["the kind of bill", "the bill's category"]),
+    ("account.balance", ["what the customer could still spend from the account just before this event", "the available balance on the account just before this payment"]),
+    ("txn.hour", ["the hour a clock in dhaka showed when this event happened", "the dhaka clock hour of this payment 0 to 23"]),
+    ("txn.geo_is_home", ["whether this payment was made exactly in the customer's usual city or district", "whether geo is exactly customer home_geo"]),
+    ("txn.amount_pct_of_monthly_avg", ["the amount as a whole percentage of the customer's average monthly outgoing amount", "this payment's size as a percentage of what the customer sends out in an average month"]),
+    ("counterparty.is_new", ["whether this is a transfer to a payee the customer has never paid before", "whether this is a transfer to a payee this customer has never paid before"]),
+    ("counterparty.first_seen_days", ["how many days ago on a dhaka calendar the customer first paid this payee", "the number of calendar days in dhaka since the customer first paid this payee"]),
+    ("counterparty.confirmed_fraud", ["whether the bank's analysts have confirmed this payee as a fraudster", "whether the analysts have confirmed this payee as a fraudster"]),
+    ("counterparty.mins_since_beneficiary_add", ["the number of minutes since this customer last added this payee as a beneficiary", "how many full minutes have passed since the customer last saved this payee as a beneficiary"]),
+    ("f.agents_90m", ["the number of different mfs agents that paid cash out of the same account in the 90 minutes before this event counting this one too"]),
+    ("f.bills_20m", ["the number of bill payments from the same account in the 20 minutes before this one", "how many bill payments this account made in the 20 minutes before this event"]),
+    ("f.card_max_120m", ["the largest card payment on the same card in the 120 minutes before this event counting this one too"]),
+    ("f.card_max_30m", ["the largest card payment on the same card in the 30 minutes before this event not counting this one"]),
+    ("f.cash_count_60m", ["the number of mfs cash-outs by the same customer in the 60 minutes before this one", "how many mfs cash-outs this customer made in the 60 minutes before this event"]),
+    ("f.cash_max_45m", ["the largest mfs cash-out from the same account in the 45 minutes before this event"]),
+    ("f.cashouts_10m", ["the number of mfs cash-outs from the same account in the 10 minutes before this one"]),
+    ("f.cp_senders_30m", ["the number of different accounts that sent transfers to the same payee account in the 30 minutes before this event counting this one too"]),
+    ("f.cust_amt_60m", ["the total amount of the transfers or logins by the same customer in the 60 minutes before this event"]),
+    ("f.dev_big_60m", ["the number of transfers or mfs cash-outs of at least 10000 taka made from the same device in the 60 minutes before this event"]),
+    ("f.dev_fail_30m", ["the number of failed logins on the same device in the 30 minutes before this event", "how many times a login failed on this same device in the 30 minutes before this event"]),
+    ("f.dev_people_60m", ["the number of different customers who logged in or made transfers on the same device in the 60 minutes before this event"]),
+    ("f.devices_60m", ["the number of different devices the same customer logged in from in the 60 minutes before this event"]),
+    ("f.last_memo", ["the memo on the latest earlier transfer from the same account"]),
+    ("f.last_out_memo", ["the memo on the latest earlier transfer or mfs cash-out from the same account"]),
+    ("f.last_reset_method", ["the method of the customer's latest password reset", "how the customer's password was last reset tonight"]),
+    ("f.mins_since_device_change", ["the number of minutes since the customer's latest device change"]),
+    ("f.mins_since_fail", ["the number of minutes since the customer's latest failed login"]),
+    ("f.mins_since_login", ["the number of minutes since the customer's latest successful login"]),
+    ("f.mins_since_out", ["the number of minutes since the latest outgoing payment from the same account", "the number of minutes since the latest outgoing payment transfer mfs cash-out card payment or bill payment from the same account"]),
+    ("f.mins_since_reset", ["the number of minutes since the customer's latest password reset"]),
+    ("f.mins_since_sim_swap", ["the number of minutes since the customer's latest sim swap", "how many minutes ago the customer's sim was last swapped"]),
+    ("f.new_device", ["the new device from the customer's latest device change"]),
+    ("f.out_new_sum_90m", ["the total amount of transfers from the same account to payees the customer had never paid before in the 90 minutes before this event not counting this one"]),
+    ("f.out_sum_30m_inc", [f"the total amount of {_OPS} from the same account in the 30 minutes before this event counting this one too"]),
+    ("f.payers_60m", ["the number of different accounts that sent transfers to the same payee account in the 60 minutes before this event not counting this one"]),
+    ("f.senders_15m", ["the number of different accounts that sent transfers to the same payee account in the 15 minutes before this event counting this one too"]),
+    ("f.senders_to_cp_60m", ["the number of different accounts that sent transfers to the same payee account in the 60 minutes before this event counting this one too"]),
+    ("f.small_card_10m", ["the number of card payments of no more than 100 taka on the same card in the 10 minutes before this one"]),
+    ("f.tr_max_60m", ["the largest transfer from the same account in the 60 minutes before this event"]),
+]
+for _key, _w in (("card_30m", 30), ("card_cnt_5m", 5), ("card_count_10m", 10), ("card_txn_15m", 15)):
+    PHRASE_TABLE.append((f"f.{_key}", [f"the number of card payments on the same card in the {_w} minutes before this one",
+                                       f"how many times this card was used to pay in the {_w} minutes before this event"]))
+for _key, _w in [("failed_25m", 25)] + [(f"failed_logins_{_n}m", _n) for _n in (20, 30, 45, 60)]:
+    PHRASE_TABLE.append((f"f.{_key}", [f"the number of failed logins by the same customer in the {_w} minutes before this event",
+                                       f"how many times the customer failed to log in during the {_w} minutes before this event"]))
+for _key, _w in [("out_cnt_60m", 60)] + [(f"out_count_{_n}m", _n) for _n in (10, 15, 20, 25, 30)]:
+    PHRASE_TABLE.append((f"f.{_key}", [f"the number of {_OPS} from the same account in the {_w} minutes before this one",
+                                       f"how many {_OPS} this account made in the {_w} minutes before this event"]))
+for _w in (15, 30, 60, 90):
+    PHRASE_TABLE.append((f"f.out_sum_{_w}m", [f"the total amount of {_OPS} from the same account in the {_w} minutes before this event not counting this one",
+                                              f"the taka total of earlier {_OPS} from this account in the {_w} minutes before this one"]))
+
+
 def _compile_table(table: list[tuple[str, list[str]]]) -> list[tuple[str, list[re.Pattern[str]]]]:
     return [(kw, [re.compile(p, re.IGNORECASE) for p in pats]) for kw, pats in table]
 
 
 _PRECISE_RES = _compile_table(PRECISE_PATTERNS)
+_PHRASES: dict[str, str] = {}  # filled after the normalising regexes exist (see _normalize_phrase)
 _EVENT_RES = _compile_table(EVENT_SYNONYMS)
 _OUTCOME_RES = [(re.compile(p, re.IGNORECASE), k, v) for p, k, v in OUTCOME_PATTERNS]
 _OP_RES = [(op, cls, re.compile(p, re.IGNORECASE)) for op, cls, p in OPERATOR_PHRASES]
@@ -387,7 +470,8 @@ _OP_RES = [(op, cls, re.compile(p, re.IGNORECASE)) for op, cls, p in OPERATOR_PH
 
 _QUOTE_RE = re.compile(r"[“\"]([^“”\"]*)[”\"]")
 _OUTGOING_PAREN_RE = re.compile(r"(outgoing\s+payments?)\s*\([^)]*\)", re.IGNORECASE)
-_PAREN_RE = re.compile(r"\(([^()]*)\)")
+_PAREN_RE = re.compile(r"\((?!\d+\))([^()]*)\)")  # "(1)" list numbers stay for the list splitter
+_ONLY_ONE_RE = re.compile(r"\s*\(there is only one\)", re.IGNORECASE)
 # ", this one included," belongs to the clause around it, not a new clause.
 _INCLUSION_RE = re.compile(
     r",?\s*\b((?:not\s+)?(?:including|counting)\s+this\s+[\w-]+(?:\s+too)?|this\s+[\w-]+\s+included|excluding\s+this\s+[\w-]+)\s*(?:,|(?=$))",
@@ -432,11 +516,11 @@ def _tidy(text: str) -> str:
     text = text.replace(".", " ")
     text = _ON_TOP_RE.sub(" ", text)
     text = re.sub(r"\s+", " ", text)
-    return text.strip(" ,;")
+    return text.strip(" ,;:")
 
 
 def _strip_fillers(text: str) -> str:
-    text = re.sub(r"\bonce that matches\b|\bin that case\b", " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bonce that matches\b|\bin that case\b|\bwhen you find it\b|^\s*look for this\s*:", " ", text, flags=re.IGNORECASE)
     text = re.sub(r"^\s*(?:if|whenever)\b", " ", text, flags=re.IGNORECASE)
     text = re.sub(
         rf"\bwhen\s+(?=(?:{_NUM_WORD})\s+things\b)",
@@ -508,6 +592,9 @@ def _parse_simple(token: str) -> Any:
         return False
     if low == "null":
         return None
+    match = re.fullmatch(r"the boolean\s+(true|false)", raw, flags=re.IGNORECASE)
+    if match:
+        return match.group(1).lower() == "true"
     match = re.fullmatch(r"the number\s+(-?\d+)", raw, flags=re.IGNORECASE)
     if match:
         return int(match.group(1))
@@ -601,7 +688,15 @@ def _split_clauses(text: str, mode: str) -> list[str]:
     n = len(text)
     # A nested "both ... and ..." / "either ... or ..." owns the next and / or after it.
     open_groups = {"and": 0, "or": 0}
+    brackets = 0
     while i < n:
+        if text[i] == "[":
+            brackets += 1
+        elif text[i] == "]":
+            brackets -= 1
+        if brackets > 0 or text[i] == "]":
+            i += 1
+            continue
         if i == 0 or text[i - 1] in " ,:;":
             opener = re.match(r"(both|either)\s", text[i:], flags=re.IGNORECASE)
             if opener:
@@ -637,6 +732,31 @@ def _split_clauses(text: str, mode: str) -> list[str]:
     return cleaned
 
 
+def _balanced(text: str) -> bool:
+    depth = 0
+    for ch in text:
+        depth += {"[": 1, "]": -1}.get(ch, 0)
+        if depth < 0:
+            return False
+    return depth == 0
+
+
+def _split_numbered(text: str) -> list[str]:
+    """Split "(1) A; (2) B" at the top bracket level and drop the numbers."""
+    parts, depth, start = [], 0, 0
+    for match in re.finditer(r"[\[\]]|;\s*\(\d+\)\s*", text):
+        token = match.group()
+        if token == "[":
+            depth += 1
+        elif token == "]":
+            depth -= 1
+        elif depth == 0:
+            parts.append(text[start : match.start()])
+            start = match.end()
+    parts.append(text[start:])
+    return [re.sub(r"^\s*\(\d+\)\s*", "", part).strip() for part in parts if part.strip()]
+
+
 def _expand_same(parts: list[str]) -> list[str]:
     """Rewrite "the same in the 5 minutes before is less than 0" from the clause before it."""
     out: list[str] = []
@@ -654,7 +774,7 @@ def _group(kind: str, parts: list[str], depth: int) -> dict[str, Any]:
 
 
 def _parse_condition(text: str, depth: int = 0) -> dict[str, Any]:
-    if depth > 5:
+    if depth > 12:
         raise CompilationError("unbalanced groups")
     text = _tidy(text)
     text = re.sub(r"^(?:and|or)\b\s*", "", text, flags=re.IGNORECASE).strip()
@@ -675,6 +795,13 @@ def _parse_condition(text: str, depth: int = 0) -> dict[str, Any]:
     match = re.match(r"^it is not the case that\s+(.+)$", text, flags=re.IGNORECASE | re.DOTALL)
     if match:
         return {"not": _parse_condition(match.group(1), depth + 1)}
+    match = re.match(
+        r"^(all of these(?:\s+(?:is|are)\s+true)?|any(?: one)? of these(?:\s+(?:is|are)\s+true)?)\s*:\s*\[(.*)\]$",
+        text,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    if match and _balanced(match.group(2)):
+        return _group("all" if match.group(1).lower().startswith("all") else "any", _split_numbered(match.group(2)), depth)
     match = re.match(r"^both\s+(.+)$", text, flags=re.IGNORECASE | re.DOTALL)
     if match:
         parts = _split_clauses(match.group(1), "and")
@@ -933,8 +1060,30 @@ def _first_pattern(table: list[tuple[str, list[re.Pattern[str]]]], text: str) ->
     return None
 
 
+def _normalize_phrase(text: str) -> str:
+    text = text.lower().replace("’", "'")
+    for regex, repl in ((_OUTGOING_PAREN_RE, r"\1"), (_PAREN_RE, r" \1 "), (_INCLUSION_RE, r" \1 ")):
+        text = regex.sub(repl, text)
+    text = _SMALL_RE.sub(lambda m: f"{m.group(1)} of small amount" if m.group(1) else "of small amount ", text)
+    text = _BIG_RE.sub(lambda m: f"{m.group(1)} of big amount" if m.group(1) else "of big amount ", text)
+    text = re.sub(r"[,.:;]", " ", text)
+    text = re.sub(r"\s+(?:is|are|was|were)$", "", re.sub(r"\s+", " ", text).strip())
+    return text
+
+
+def _phrase_fact(fact_phrase: str) -> str | None:
+    if not _PHRASES:
+        for fact, phrases in PHRASE_TABLE:
+            for phrase in phrases:
+                _PHRASES.setdefault(_normalize_phrase(phrase), fact)
+    return _PHRASES.get(_normalize_phrase(fact_phrase))
+
+
 def _match_fact(fact_phrase: str, signal_text: str) -> str:
     """Link a clause to one keyword, or ``x.undefined``."""
+    known = _phrase_fact(fact_phrase)
+    if known:
+        return known
     precise = _first_pattern(_PRECISE_RES, signal_text)
     # Days-ago phrasing is the built-in; a bare "first paid" without "days" is the event field.
     if precise == "counterparty.first_seen_days" and not re.search(r"days ago|how many days|days since|number of days", signal_text, re.IGNORECASE):
@@ -1007,11 +1156,16 @@ def _map_full_clause(text: str) -> dict[str, Any] | None:
     typed = _map_event_type(text)
     if typed:
         return typed
-    # An explicit comparison ("... is false", "equals the number 1") goes through the operator path.
-    if re.search(r"\b(?:is|are|equals|equal to)\s+(?:true|false|null|the number|the string)\b", text, flags=re.IGNORECASE):
+    # An explicit comparison ("... is false", "equals the number 1", "is missing or null") goes through the operator path.
+    if re.search(
+        r"\b(?:is|are|equals|equal to|exactly)\s+(?:true|false|null|the number|the string|the boolean)\b"
+        r"|\b(?:is|are)\s+missing\s+or\s+null\b|\bis\s+(?:one|none)\s+of\b|\bis\s+not\s+equal\s+to\b|\bsomething\s+other\s+than\b",
+        text,
+        flags=re.IGNORECASE,
+    ):
         return None
     seg = r"(student|salaried|business|elderly|expat family|general)"
-    match = re.fullmatch(rf"(?:the|this) customer is (?:an? )?{seg}", text, flags=re.IGNORECASE) or re.search(
+    match = re.fullmatch(rf"(?:the|this) customer is (?:from )?(?:an? )?{seg}(?: customer)?", text, flags=re.IGNORECASE) or re.search(
         rf"\b(?:from|by|for) an? {seg} customer$", text, flags=re.IGNORECASE
     )
     if match:
@@ -1027,10 +1181,10 @@ def _map_full_clause(text: str) -> dict[str, Any] | None:
     )
     if match:
         return _leaf("txn.geo_is_home", "eq", match.group(1) is None)
-    if re.fullmatch(r"(?:the |this )?payee is new", text, flags=re.IGNORECASE):
+    if re.fullmatch(r"(?:the |this )?payee is new|it'?s a transfer to a payee who is new to (?:this|the) customer", text, flags=re.IGNORECASE):
         return _leaf("counterparty.is_new", "eq", True)
     match = re.search(
-        r"\bmade (in|at|from|outside(?: of)?) (?:the )?customer'?s (?:home city|usual (?:city|district|place))",
+        r"\bmade (?:exactly )?(in|at|from|outside(?: of)?) (?:the )?customer'?s (?:home city|usual (?:city|district|place)(?: or district)?)",
         text,
         flags=re.IGNORECASE,
     )
@@ -1279,6 +1433,8 @@ def _compile_text(text: str) -> dict[str, Any]:
     _QUOTES = quotes
     _RULE_TEXT = masked
     body, outcome = _extract_outcome(masked)
+    body = _ONLY_ONE_RE.sub("", body)
+    body = re.sub(r",\s*(on a dhaka calendar)\s*,", r" \1 ", body, flags=re.IGNORECASE)
     body = _OUTGOING_PAREN_RE.sub(r"\1", body)
     body = _PAREN_RE.sub(r" \1 ", body)
     body = _INCLUSION_RE.sub(r" \1 ", body)
