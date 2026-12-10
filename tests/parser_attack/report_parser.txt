@@ -1,0 +1,590 @@
+RULE PARSER ATTACK REPORT  parser=D:\CSE-Fest-Preli\tests\..\rule_parser.py  child-order=ignored (semantic)
+rule cases: 274  PASS=184  FAIL=84  MANUAL=6   (passing but not byte-identical shape: 0)
+ruleset cases: 2/3 pass   api: 7/8   robustness: 7/8
+slowest single compile: 2.22 ms; >50 ms: 0
+
+BY CATEGORY:
+  anchor         pass=3    fail=0    manual=0
+  disabled       pass=2    fail=0    manual=0
+  empty          pass=4    fail=1    manual=1
+  enum-words     pass=11   fail=6    manual=1
+  grouping       pass=1    fail=6    manual=2
+  kw-builtin     pass=4    fail=12   manual=0
+  kw-event       pass=36   fail=20   manual=0
+  kw-feature     pass=59   fail=28   manual=1
+  not            pass=3    fail=3    manual=0
+  op             pass=19   fail=3    manual=0
+  outcome        pass=17   fail=1    manual=0
+  robustness     pass=2    fail=0    manual=0
+  types          pass=15   fail=3    manual=0
+  undefined      pass=8    fail=1    manual=1
+
+API / SPEED:
+  [PASS] import time < 1000 ms 263.2 ms
+  [PASS] has compile_rule() 
+  [PASS] has compile_ruleset() 
+  [PASS] has facts_read() 
+  [PASS] has CompilationError(Exception) 
+  [PASS] LOG is a list 
+  [PASS] FALLBACK attribute exists (default None) None
+  [FAIL] cold compile_ruleset of 10 rules < 50 ms raised CompilationError: no outcome found
+
+RULESETS / facts_read:
+  [PASS] RS-P03-R2 (PS 8.2 facts; RL 1.7) 
+  [FAIL] RS-DISABLED-UNDEF (PS 8.2: disabled rules' facts and undefined names excluded; event.* excluded) facts_read expected ['account.balance'] got []
+  [PASS] RS-EMPTY (RL 1.1 (ruleset with no rules)) 
+
+ROBUSTNESS:
+  [PASS] text with no outcome -> CompilationError -> CompilationError: no outcome found
+  [PASS] empty text -> CompilationError (not crash) -> CompilationError: no outcome found
+  [PASS] unknown phrase in ruleset -> compile_ruleset must not raise -> returned {"default": {"decision": "APPROVE", "reason": "NONE"}, "rules": [{"enabled": true, "id": "ROB", "priority": 1, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, 
+  [PASS] non-breaking spaces / tabs -> returned {"enabled": true, "id": "ROB", "priority": 1, "stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "event.amount", "op": "gte", "value": 50000}}
+  [PASS] Windows newlines -> returned {"enabled": true, "id": "ROB", "priority": 1, "stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "event.amount", "op": "gte", "value": 50000}}
+  [PASS] very long quoted list (200 values) -> returned {"enabled": true, "id": "ROB", "priority": 1, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "event.memo", "op": "contains_any", "value": ["w
+  [PASS] missing text key -> CompilationError: no outcome found
+  [FAIL] compile_ruleset with no rules key -> KeyError: 'rules' (only CompilationError may escape)
+
+FAILURES (and MANUAL):
+--- [FAIL] OP-LTE-2 (op; RL 1.7 Boundaries)
+    text    : If the amount is no more than 2500 Taka, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "event.amount", "op": "lte", "value": 2500}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] OP-NEQ-2 (op; RL 1.7 Not and missing)
+    text    : If the merchant's country is something other than "BD", then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "event.merchant.country", "op": "neq", "value": "BD"}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] OP-MISS-1 (op; RL 1.7 is_missing)
+    text    : If the memo is missing or null, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "event.memo", "op": "is_missing", "value": null}}
+    got     : "CompilationError: no outcome found"
+--- [MANUAL] EMPTY-CONT (empty; RL 1.7 Lists (empty))
+    text    : If the memo contains any of an empty list of values, ignoring case, which is never true, hold it for the analysts as mule activity and keep checking the rest.
+    problem : when: missing: event.memo contains_any [] | unexpected: <undefined fact: always false> | expected=event.memo contains_any [] | got=<undefined fact: always false>
+    manual  : exact spoken form of empty contains_any not shown in spec
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "event.memo", "op": "contains_any", "value": []}}
+    got     : {"enabled": true, "id": "EMPTY-CONT", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "x.undefined", "op": "eq", "value": true}}
+--- [FAIL] EMPTY-ANY (empty; RL 1.7 Lists (empty group))
+    text    : If any one of an empty list of conditions is met, which is never true, decline it as mule activity and don't check any further rules.
+    problem : when: unexpected: <undefined fact: always false> | expected=ANY[] | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"any": []}}
+    got     : {"enabled": true, "id": "EMPTY-ANY", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "x.undefined", "op": "eq", "value": true}}
+--- [FAIL] NOT-GROUP-EITHER (not; RL 1.7 Not (over group))
+    text    : Decline it as a social engineering scam and keep checking the rest when it is not the case that either the customer is elderly or the amount is less than 100 Taka.
+    problem : when: missing: event.customer.segment eq "ELDERLY" | unexpected: <undefined fact: always false> | expected=NOT(ANY[event.amount lt 100, event.customer.segment eq "ELDERLY"]) | got=NOT(ANY[<undefined fact: always false>, event.amount lt 100])
+    expected: {"stop": false, "then": {"decision": "DECLINE", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"not": {"any": [{"fact": "event.customer.segment", "op": "eq", "value": "ELDERLY"}, {"fact": "event.amount", "op": "lt", "value": 100}]}}}
+    got     : {"enabled": true, "id": "NOT-GROUP-EITHER", "priority": 10, "stop": false, "then": {"decision": "DECLINE", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"not": {"any": [{"fact": "x.undefined", "op": "eq", "value": "ELDERLY"}, {"fact": "event.amount", "op": "lt", "value": 100}]}}}
+--- [FAIL] NOT-INSIDE-ALL (not; RL 1.7 Not (scope = only its group))
+    text    : If the amount is 1000 Taka or more, and it is not the case that the payee has been confirmed as a fraudster by the analysts, hold it for the analysts as mule activity and keep checking the rest.
+    problem : when: missing: counterparty.confirmed_fraud eq true | unexpected: <undefined fact: always false> | expected=ALL[event.amount gte 1000, NOT(counterparty.confirmed_fraud eq true)] | got=ALL[event.amount gte 1000, NOT(<undefined fact: always false>)]
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"all": [{"fact": "event.amount", "op": "gte", "value": 1000}, {"not": {"fact": "counterparty.confirmed_fraud", "op": "eq", "value": true}}]}}
+    got     : {"enabled": true, "id": "NOT-INSIDE-ALL", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"all": [{"fact": "event.amount", "op": "gte", "value": 1000}, {"not": {"fact": "x.undefined", "op": "eq", "value": true}}]}}
+--- [FAIL] NOT-ALLTHESE (not; RL 1.7 Not + all of these)
+    text    : Hold it for the analysts as card testing and keep checking the rest if it is not the case that all of these are true: the card was used online, the amount is 100 Taka or less, and the merchant's country is "BD".
+    problem : when: missing: event.entry_mode eq "ONLINE" | unexpected: <undefined fact: always false> | expected=NOT(ALL[event.amount lte 100, event.entry_mode eq "ONLINE", event.merchant.country eq "BD"]) | got=NOT(ALL[<undefined fact: always false>, event.amount lte 100, event.merchant.country eq "BD"])
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "CARD_TESTING"}, "when": {"not": {"all": [{"fact": "event.entry_mode", "op": "eq", "value": "ONLINE"}, {"fact": "event.amount", "op": "lte", "value": 100}, {"fact": "event.merchant.country", "op": "eq", "value": "BD"}]}}}
+    got     : {"enabled": true, "id": "NOT-ALLTHESE", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "CARD_TESTING"}, "when": {"not": {"all": [{"fact": "x.undefined", "op": "eq", "value": true}, {"fact": "event.amount", "op": "lte", "value": 100}, {"fact": "event.merchant.country", "op": "eq", "value": "BD"}]}}}
+--- [FAIL] GRP-BOTH (grouping; RL 1.7 Grouping)
+    text    : If both the amount is 20000 Taka or more and the customer is elderly, hold it for the analysts as a social engineering scam and keep checking the rest.
+    problem : when: missing: event.customer.segment eq "ELDERLY" | unexpected: <undefined fact: always false> | expected=ALL[event.amount gte 20000, event.customer.segment eq "ELDERLY"] | got=ALL[<undefined fact: always false>, event.amount gte 20000]
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"all": [{"fact": "event.amount", "op": "gte", "value": 20000}, {"fact": "event.customer.segment", "op": "eq", "value": "ELDERLY"}]}}
+    got     : {"enabled": true, "id": "GRP-BOTH", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"all": [{"fact": "event.amount", "op": "gte", "value": 20000}, {"fact": "x.undefined", "op": "eq", "value": "ELDERLY"}]}}
+--- [FAIL] GRP-ALLTHESE (grouping; RL 1.7 Grouping)
+    text    : If all of these are true: the customer is a student, the amount is 10000 Taka or more, and the memo contains any of these, ignoring case: "job", "visa", then decline it as a social engineering scam and keep checking the rest.
+    problem : when: missing: event.customer.segment eq "STUDENT" | unexpected: <undefined fact: always false> | expected=ALL[event.amount gte 10000, event.customer.segment eq "STUDENT", event.memo contains_any ["job", "visa"]] | got=ALL[<undefined fact: always false>, event.amount gte 10000, event.memo contains_any ["job", "visa"]]
+    expected: {"stop": false, "then": {"decision": "DECLINE", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"all": [{"fact": "event.customer.segment", "op": "eq", "value": "STUDENT"}, {"fact": "event.amount", "op": "gte", "value": 10000}, {"fact": "event.memo", "op": "contains_any", "value": ["job", "visa"]}]}}
+    got     : {"enabled": true, "id": "GRP-ALLTHESE", "priority": 10, "stop": false, "then": {"decision": "DECLINE", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"all": [{"fact": "x.undefined", "op": "eq", "value": true}, {"fact": "event.amount", "op": "gte", "value": 10000}, {"fact": "event.memo", "op": "contains_any", "value": ["job", "visa"]}]}}
+--- [FAIL] GRP-ANYONE (grouping; RL 1.7 Grouping)
+    text    : Hold it for the analysts as an account takeover and keep checking the rest if any one of these is true: the customer's SIM was swapped 30 minutes ago or less, the customer's device was changed 30 minutes ago or less, or the customer's password was reset 30 minutes ago or less.
+    problem : when: missing: f.mins_since_device_change lte 30; f.mins_since_reset lte 30 | unexpected: <undefined fact: always false> | expected=ANY[f.mins_since_device_change lte 30, f.mins_since_reset lte 30, f.mins_since_sim_swap lte 30] | got=ALL[<undefined fact: always false>, f.mins_since_sim_swap lte 30]
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"any": [{"fact": "f.mins_since_sim_swap", "op": "lte", "value": 30}, {"fact": "f.mins_since_device_change", "op": "lte", "value": 30}, {"fact": "f.mins_since_reset", "op": "lte", "value": 30}]}}
+    got     : {"enabled": true, "id": "GRP-ANYONE", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"all": [{"fact": "f.mins_since_sim_swap", "op": "lte", "value": 30}, {"fact": "x.undefined", "op": "lte", "value": 30}]}}
+--- [MANUAL] GRP-THREE (grouping; RL 1.7 Grouping (spoken list))
+    text    : Decline it as mule activity, and don't check any further rules, when three things come together: the account has made 3 or more MFS cash-outs in the 10 minutes before this one, the amount is 5000 Taka or more, and the cash-out was made outside the customer's home city.
+    problem : when: missing: txn.geo_is_home eq false | unexpected: <undefined fact: always false> | expected=ALL[event.amount gte 5000, f.cashouts_10m gte 3, txn.geo_is_home eq false] | got=ALL[<undefined fact: always false>, event.amount gte 5000, f.cashouts_10m gte 3]
+    manual  : 'made outside the customer's home city' -> txn.geo_is_home eq false (or not(eq true)); semantically differ only when missing
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"all": [{"fact": "f.cashouts_10m", "op": "gte", "value": 3}, {"fact": "event.amount", "op": "gte", "value": 5000}, {"fact": "txn.geo_is_home", "op": "eq", "value": false}]}}
+    got     : {"enabled": true, "id": "GRP-THREE", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"all": [{"fact": "f.cashouts_10m", "op": "gte", "value": 3}, {"fact": "event.amount", "op": "gte", "value": 5000}, {"fact": "x.undefined", "op": "eq", "value": true}]}}
+--- [MANUAL] GRP-NESTED (grouping; RL 1.7 Grouping)
+    text    : If both the customer is elderly and either the amount is 50000 Taka or more or the payee is new, and it was sent by RTGS, hold it for the analysts as a social engineering scam and keep checking the rest.
+    problem : when: missing: counterparty.is_new eq true; event.customer.segment eq "ELDERLY" | unexpected: <undefined fact: always false>; <undefined fact: always false> | expected=ALL[ANY[counterparty.is_new eq true, event.amount gte 50000], event.customer.segment eq "ELDERLY", event.rail eq "RTGS"] | got=ALL[<undefined fact: always false>, ANY[<undefined fact: always false>, event.amount gte 50000], event.rail eq "RTGS"]
+    manual  : 'both A and either B or C, and D' — whether D joins the 'both' or the outer list is grouping-ambiguous; semantically the same AND
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"all": [{"fact": "event.customer.segment", "op": "eq", "value": "ELDERLY"}, {"any": [{"fact": "event.amount", "op": "gte", "value": 50000}, {"fact": "counterparty.is_new", "op": "eq", "value": true}]}, {"fact": "event.rail", "op": "eq", "value": "RTGS"}]}}
+    got     : {"enabled": true, "id": "GRP-NESTED", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"all": [{"fact": "x.undefined", "op": "eq", "value": "ELDERLY"}, {"any": [{"fact": "event.amount", "op": "gte", "value": 50000}, {"fact": "x.undefined", "op": "eq", "value": true}]}, {"fact": "event.rail", "op": "eq", "value": "RTGS"}]}}
+--- [FAIL] GRP-DEEP (grouping; RL 1.1 (≤5 levels) + 1.7)
+    text    : If all of these are true: the customer is elderly, either the amount is 20000 Taka or more or both the payee is new and the memo contains any of these, ignoring case: "police", "arrest", and it is not the case that the payee's bank is "Byte City Bank", then decline it as a social engineering scam and don't check any further rules.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: unbalanced groups
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"all": [{"fact": "event.customer.segment", "op": "eq", "value": "ELDERLY"}, {"any": [{"fact": "event.amount", "op": "gte", "value": 20000}, {"all": [{"fact": "counterparty.is_new", "op": "eq", "value": true}, {"fact": "event.memo", "op": "contains_any", "value": ["police", "arrest"]}]}]}, {"not": {"fact": "event.counterparty.bank", "op": "eq", "value": "Byte City Bank"}}]}}
+    got     : "CompilationError: unbalanced groups"
+--- [FAIL] GRP-ANY-OF-ALLS (grouping; RL 1.7 Grouping)
+    text    : If any one of these is true: both the card was used online and the merchant's country is something other than "BD", or both the card was used at a point of sale and the amount is more than 100000 Taka, decline it as card testing and keep checking the rest.
+    problem : when: missing: event.entry_mode eq "POS"; event.entry_mode eq "ONLINE"; event.merchant.country neq "BD" | unexpected: <undefined fact: always false>; event.entry_mode eq true | expected=ANY[ALL[event.amount gt 100000, event.entry_mode eq "POS"], ALL[event.entry_mode eq "ONLINE", event.merchant.country neq "BD"]] | got=ALL[<undefined fact: always false>, event.amount gt 100000, event.entry_mode eq true]
+    expected: {"stop": false, "then": {"decision": "DECLINE", "freeze": false, "reason": "CARD_TESTING"}, "when": {"any": [{"all": [{"fact": "event.entry_mode", "op": "eq", "value": "ONLINE"}, {"fact": "event.merchant.country", "op": "neq", "value": "BD"}]}, {"all": [{"fact": "event.entry_mode", "op": "eq", "value": "POS"}, {"fact": "event.amount", "op": "gt", "value": 100000}]}]}}
+    got     : {"enabled": true, "id": "GRP-ANY-OF-ALLS", "priority": 10, "stop": false, "then": {"decision": "DECLINE", "freeze": false, "reason": "CARD_TESTING"}, "when": {"all": [{"fact": "event.entry_mode", "op": "eq", "value": true}, {"fact": "x.undefined", "op": "eq", "value": true}, {"fact": "event.amount", "op": "gt", "value": 100000}]}}
+--- [FAIL] GRP-COMMA-AND (grouping; RL 1.7 Grouping (comma list))
+    text    : If the amount is 1000 Taka or more, the customer is a student, and the payee is new, hold it for the analysts as mule activity and keep checking the rest.
+    problem : when: missing: counterparty.is_new eq true; event.customer.segment eq "STUDENT" | unexpected: <undefined fact: always false>; <undefined fact: always false> | expected=ALL[counterparty.is_new eq true, event.amount gte 1000, event.customer.segment eq "STUDENT"] | got=ALL[<undefined fact: always false>, <undefined fact: always false>, event.amount gte 1000]
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"all": [{"fact": "event.amount", "op": "gte", "value": 1000}, {"fact": "event.customer.segment", "op": "eq", "value": "STUDENT"}, {"fact": "counterparty.is_new", "op": "eq", "value": true}]}}
+    got     : {"enabled": true, "id": "GRP-COMMA-AND", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"all": [{"fact": "event.amount", "op": "gte", "value": 1000}, {"fact": "x.undefined", "op": "eq", "value": true}, {"fact": "x.undefined", "op": "eq", "value": true}]}}
+--- [FAIL] OUT-HOLD-NOANALYST (outcome; RL 1.7 'hold it (for the analysts)')
+    text    : If the amount is 1 Taka or more, hold it as card testing and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "CARD_TESTING"}, "when": {"fact": "event.amount", "op": "gte", "value": 1}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] TY-TRUE (types; RL 1.4)
+    text    : If whether the payee is new equals true, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "counterparty.is_new", "op": "eq", "value": true}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] TY-STRNUM-LIST (types; RL 1.7 open text in quotes stays string)
+    text    : If the agent is one of these: "101", "202", then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "event.agent_id", "op": "in", "value": ["101", "202"]}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] TY-NUMWORD-IN-QUOTE (types; quoted operator words are data)
+    text    : If the memo is equal to "50000 Taka or more", then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "event.memo", "op": "eq", "value": "50000 Taka or more"}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] EN-ELDERLY (enum-words; RL 1.7 enum words)
+    text    : Hold it for the analysts as an account takeover if the customer is elderly. Once that matches, don't check any further rules.
+    problem : when: missing: event.customer.segment eq "ELDERLY" | unexpected: <undefined fact: always false> | expected=event.customer.segment eq "ELDERLY" | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "HOLD", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "event.customer.segment", "op": "eq", "value": "ELDERLY"}}
+    got     : {"enabled": true, "id": "EN-ELDERLY", "priority": 10, "stop": true, "then": {"decision": "HOLD", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "x.undefined", "op": "eq", "value": "ELDERLY"}}
+--- [FAIL] EN-ELDERLY2 (enum-words; RL 1.7 'elderly customers')
+    text    : If it comes from an elderly customer, hold it for the analysts as mule activity and keep checking the rest.
+    problem : when: missing: event.customer.segment eq "ELDERLY" | unexpected: <undefined fact: always false> | expected=event.customer.segment eq "ELDERLY" | got=<undefined fact: always false>
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "event.customer.segment", "op": "eq", "value": "ELDERLY"}}
+    got     : {"enabled": true, "id": "EN-ELDERLY2", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "x.undefined", "op": "eq", "value": true}}
+--- [FAIL] EN-EXPAT (enum-words; RL 1.7 enum words)
+    text    : If the customer's segment is expat family, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "event.customer.segment", "op": "eq", "value": "EXPAT_FAMILY"}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] EN-ONLINE (enum-words; RL 1.7 enum words)
+    text    : If the card was used online, decline it as a dormant reactivation. Keep checking the rest.
+    problem : when: missing: event.entry_mode eq "ONLINE" | unexpected: <undefined fact: always false> | expected=event.entry_mode eq "ONLINE" | got=<undefined fact: always false>
+    expected: {"stop": false, "then": {"decision": "DECLINE", "freeze": false, "reason": "DORMANT_REACTIVATION"}, "when": {"fact": "event.entry_mode", "op": "eq", "value": "ONLINE"}}
+    got     : {"enabled": true, "id": "EN-ONLINE", "priority": 10, "stop": false, "then": {"decision": "DECLINE", "freeze": false, "reason": "DORMANT_REACTIVATION"}, "when": {"fact": "x.undefined", "op": "eq", "value": true}}
+--- [MANUAL] EN-TYPE-LIST (enum-words; RL §2 event types)
+    text    : When the event is one of these: a transfer, a bill payment, decline it as card testing, freeze the account, and don't check any further rules.
+    problem : when: missing: event.type in ["TRANSFER", "BILL_PAY"] | unexpected: <undefined fact: always false> | expected=event.type in ["TRANSFER", "BILL_PAY"] | got=<undefined fact: always false>
+    manual  : spoken form of type list guessed
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "CARD_TESTING"}, "when": {"fact": "event.type", "op": "in", "value": ["TRANSFER", "BILL_PAY"]}}
+    got     : {"enabled": true, "id": "EN-TYPE-LIST", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "CARD_TESTING"}, "when": {"fact": "x.undefined", "op": "eq", "value": true}}
+--- [FAIL] EN-ISNEW-ONLY (enum-words; RL 1.7 example: no extra event.type condition)
+    text    : If it's a transfer to a payee they have never paid before, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "counterparty.is_new", "op": "eq", "value": true}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] EN-ISNEW-FALSE (enum-words; keyword table)
+    text    : If whether this customer has never paid the payee before is false, decline it as a dormant reactivation. Keep checking the rest.
+    problem : when: missing: counterparty.is_new eq false | unexpected: counterparty.is_new eq true | expected=counterparty.is_new eq false | got=counterparty.is_new eq true
+    expected: {"stop": false, "then": {"decision": "DECLINE", "freeze": false, "reason": "DORMANT_REACTIVATION"}, "when": {"fact": "counterparty.is_new", "op": "eq", "value": false}}
+    got     : {"enabled": true, "id": "EN-ISNEW-FALSE", "priority": 10, "stop": false, "then": {"decision": "DECLINE", "freeze": false, "reason": "DORMANT_REACTIVATION"}, "when": {"fact": "counterparty.is_new", "op": "eq", "value": true}}
+--- [FAIL] UD-WIN-CARDMAX60 (undefined; RL §2 card max only 30 / 120(incl))
+    text    : If the largest card payment with the same card in the 60 minutes before this one is 5000 Taka or more, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "x.undefined", "op": "gte", "value": 5000}}
+    got     : "CompilationError: no outcome found"
+--- [MANUAL] UD-MIX (undefined; RL 1.6 item 5)
+    text    : If the customer's fraud risk score is 80 or more, or the amount is 100000 Taka or more, hold it for the analysts as an account takeover and keep checking the rest.
+    problem : when: missing: <undefined fact: always false> | expected=ANY[<undefined fact: always false>, event.amount gte 100000] | got=event.amount gte 100000
+    manual  : bare 'A or B' at top level; spec says grouping is always explicit, this may never occur
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"any": [{"fact": "x.undefined", "op": "gte", "value": 80}, {"fact": "event.amount", "op": "gte", "value": 100000}]}}
+    got     : {"enabled": true, "id": "UD-MIX", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "event.amount", "op": "gte", "value": 100000}}
+--- [FAIL] EV-03-account_id (kw-event; RL §2 keyword table)
+    text    : Decline it as an account takeover and don't check any further rules when the account the money comes from is one of these: "A-1", "A-2".
+    problem : when: missing: event.account_id in ["A-1", "A-2"] | unexpected: <undefined fact: always false> | expected=event.account_id in ["A-1", "A-2"] | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "event.account_id", "op": "in", "value": ["A-1", "A-2"]}}
+    got     : {"enabled": true, "id": "EV-03-account_id", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "x.undefined", "op": "in", "value": ["A-1", "A-2"]}}
+--- [FAIL] EV-04-customer.id (kw-event; RL §2 keyword table)
+    text    : When the customer is "C-9", decline it as card testing, freeze the account, and don't check any further rules.
+    problem : when: missing: event.customer.id eq "C-9" | unexpected: <undefined fact: always false> | expected=event.customer.id eq "C-9" | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "CARD_TESTING"}, "when": {"fact": "event.customer.id", "op": "eq", "value": "C-9"}}
+    got     : {"enabled": true, "id": "EV-04-customer.id", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "CARD_TESTING"}, "when": {"fact": "x.undefined", "op": "eq", "value": "C-9"}}
+--- [FAIL] EV-05-customer.id (kw-event; RL §2 keyword table)
+    text    : If the customer's identifier is none of these: "C-1", then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "event.customer.id", "op": "not_in", "value": ["C-1"]}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] EV-10-customer.last_active_days (kw-event; RL §2 keyword table)
+    text    : If the customer was last active 365 days or more before tonight, hold it for the analysts as mule activity and keep checking the rest.
+    problem : when: missing: event.customer.last_active_days gte 365 | unexpected: <undefined fact: always false> | expected=event.customer.last_active_days gte 365 | got=<undefined fact: always false>
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "event.customer.last_active_days", "op": "gte", "value": 365}}
+    got     : {"enabled": true, "id": "EV-10-customer.last_active_days", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "x.undefined", "op": "eq", "value": true}}
+--- [FAIL] EV-11-customer.last_active_days (kw-event; RL §2 keyword table)
+    text    : Decline it as an account takeover and don't check any further rules when the days since the customer's last activity before tonight are more than 180.
+    problem : when: missing: event.customer.last_active_days gt 180 | unexpected: <undefined fact: always false> | expected=event.customer.last_active_days gt 180 | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "event.customer.last_active_days", "op": "gt", "value": 180}}
+    got     : {"enabled": true, "id": "EV-11-customer.last_active_days", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "x.undefined", "op": "gt", "value": 180}}
+--- [FAIL] EV-13-customer.avg_monthly_out (kw-event; RL §2 keyword table)
+    text    : If the average amount the customer sends out each month is at least 100000 Taka, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "event.customer.avg_monthly_out", "op": "gte", "value": 100000}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] EV-16-geo (kw-event; RL §2 keyword table)
+    text    : If the place where it was made is "Teknaf", decline it as mule activity and freeze the account, and don’t check any further rules.
+    problem : when: missing: event.geo eq "Teknaf" | unexpected: <undefined fact: always false> | expected=event.geo eq "Teknaf" | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "MULE_ACTIVITY"}, "when": {"fact": "event.geo", "op": "eq", "value": "Teknaf"}}
+    got     : {"enabled": true, "id": "EV-16-geo", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "MULE_ACTIVITY"}, "when": {"fact": "x.undefined", "op": "eq", "value": "Teknaf"}}
+--- [FAIL] EV-19-device_id (kw-event; RL §2 keyword table)
+    text    : Decline it as an account takeover and don't check any further rules when the device it was made on is none of these: "D-1", "D-2".
+    problem : when: missing: event.device_id not_in ["D-1", "D-2"] | unexpected: <undefined fact: always false> | expected=event.device_id not_in ["D-1", "D-2"] | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "event.device_id", "op": "not_in", "value": ["D-1", "D-2"]}}
+    got     : {"enabled": true, "id": "EV-19-device_id", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "x.undefined", "op": "not_in", "value": ["D-1", "D-2"]}}
+--- [FAIL] EV-21-memo (kw-event; RL §2 keyword table)
+    text    : If the customer's note on it is missing or null, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "event.memo", "op": "is_missing", "value": null}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] EV-23-counterparty.account_id (kw-event; RL §2 keyword table)
+    text    : If the account receiving the money is one of these: "X-1", "A-2", decline it as a dormant reactivation. Keep checking the rest.
+    problem : when: missing: event.counterparty.account_id in ["X-1", "A-2"] | unexpected: <undefined fact: always false> | expected=event.counterparty.account_id in ["X-1", "A-2"] | got=<undefined fact: always false>
+    expected: {"stop": false, "then": {"decision": "DECLINE", "freeze": false, "reason": "DORMANT_REACTIVATION"}, "when": {"fact": "event.counterparty.account_id", "op": "in", "value": ["X-1", "A-2"]}}
+    got     : {"enabled": true, "id": "EV-23-counterparty.account_id", "priority": 10, "stop": false, "then": {"decision": "DECLINE", "freeze": false, "reason": "DORMANT_REACTIVATION"}, "when": {"fact": "x.undefined", "op": "in", "value": ["X-1", "A-2"]}}
+--- [FAIL] EV-25-counterparty.bank (kw-event; RL §2 keyword table)
+    text    : Hold it for the analysts as an account takeover if the bank of the payee is none of these: "Byte City Bank". Once that matches, don't check any further rules.
+    problem : when: missing: event.counterparty.bank not_in ["Byte City Bank"] | unexpected: <undefined fact: always false> | expected=event.counterparty.bank not_in ["Byte City Bank"] | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "HOLD", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "event.counterparty.bank", "op": "not_in", "value": ["Byte City Bank"]}}
+    got     : {"enabled": true, "id": "EV-25-counterparty.bank", "priority": 10, "stop": true, "then": {"decision": "HOLD", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "x.undefined", "op": "not_in", "value": ["Byte City Bank"]}}
+--- [FAIL] EV-29-agent_id (kw-event; RL §2 keyword table)
+    text    : If the agent is one of these: "AG-1", "AG-2", then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "event.agent_id", "op": "in", "value": ["AG-1", "AG-2"]}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] EV-37-biller_category (kw-event; RL §2 keyword table)
+    text    : If the kind of bill is "GAS", then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "event.biller_category", "op": "eq", "value": "GAS"}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] EV-39-source (kw-event; RL §2 keyword table)
+    text    : If whoever paid the salary is "Acme Ltd", decline it as a dormant reactivation. Keep checking the rest.
+    problem : when: missing: event.source eq "Acme Ltd" | unexpected: <undefined fact: always false> | expected=event.source eq "Acme Ltd" | got=<undefined fact: always false>
+    expected: {"stop": false, "then": {"decision": "DECLINE", "freeze": false, "reason": "DORMANT_REACTIVATION"}, "when": {"fact": "event.source", "op": "eq", "value": "Acme Ltd"}}
+    got     : {"enabled": true, "id": "EV-39-source", "priority": 10, "stop": false, "then": {"decision": "DECLINE", "freeze": false, "reason": "DORMANT_REACTIVATION"}, "when": {"fact": "x.undefined", "op": "eq", "value": "Acme Ltd"}}
+--- [FAIL] EV-41-source_country (kw-event; RL §2 keyword table)
+    text    : Hold it for the analysts as an account takeover if the remittance came from "AE". Once that matches, don't check any further rules.
+    problem : when: missing: event.source_country eq "AE" | unexpected: <undefined fact: always false> | expected=event.source_country eq "AE" | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "HOLD", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "event.source_country", "op": "eq", "value": "AE"}}
+    got     : {"enabled": true, "id": "EV-41-source_country", "priority": 10, "stop": true, "then": {"decision": "HOLD", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "x.undefined", "op": "eq", "value": true}}
+--- [FAIL] EV-42-source_country (kw-event; RL §2 keyword table)
+    text    : If the country the incoming remittance came from is one of these: "MY", "IT", hold it for the analysts as mule activity and keep checking the rest.
+    problem : when: missing: event.source_country in ["MY", "IT"] | unexpected: <undefined fact: always false> | expected=event.source_country in ["MY", "IT"] | got=<undefined fact: always false>
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "event.source_country", "op": "in", "value": ["MY", "IT"]}}
+    got     : {"enabled": true, "id": "EV-42-source_country", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "x.undefined", "op": "in", "value": ["MY", "IT"]}}
+--- [FAIL] EV-45-old_device_id (kw-event; RL §2 keyword table)
+    text    : If the device before the change is "D-1", then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "event.old_device_id", "op": "eq", "value": "D-1"}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] EV-48-new_device_id (kw-event; RL §2 keyword table)
+    text    : If the new device in this device change is one of these: "D-9", decline it as mule activity and freeze the account, and don’t check any further rules.
+    problem : when: missing: event.new_device_id in ["D-9"] | unexpected: <undefined fact: always false> | expected=event.new_device_id in ["D-9"] | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "MULE_ACTIVITY"}, "when": {"fact": "event.new_device_id", "op": "in", "value": ["D-9"]}}
+    got     : {"enabled": true, "id": "EV-48-new_device_id", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "MULE_ACTIVITY"}, "when": {"fact": "x.undefined", "op": "in", "value": ["D-9"]}}
+--- [FAIL] EV-49-method (kw-event; RL §2 keyword table)
+    text    : Hold it for the analysts as an account takeover if the password was reset by "CALL_CENTER". Once that matches, don't check any further rules.
+    problem : when: missing: event.method eq "CALL_CENTER" | unexpected: <undefined fact: always false> | expected=event.method eq "CALL_CENTER" | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "HOLD", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "event.method", "op": "eq", "value": "CALL_CENTER"}}
+    got     : {"enabled": true, "id": "EV-49-method", "priority": 10, "stop": true, "then": {"decision": "HOLD", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "x.undefined", "op": "eq", "value": true}}
+--- [FAIL] EV-53-beneficiary.name (kw-event; RL §2 keyword table)
+    text    : If the saved payee's name contains any of these, ignoring case: "agent", then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "event.beneficiary.name", "op": "contains_any", "value": ["agent"]}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] BI-02-account.balance (kw-builtin; RL §2 keyword table)
+    text    : If the available balance before this payment is 1000000 Taka or more, hold it for the analysts as mule activity and keep checking the rest.
+    problem : when: missing: account.balance gte 1000000 | unexpected: <undefined fact: always false> | expected=account.balance gte 1000000 | got=<undefined fact: always false>
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "account.balance", "op": "gte", "value": 1000000}}
+    got     : {"enabled": true, "id": "BI-02-account.balance", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "x.undefined", "op": "gte", "value": 1000000}}
+--- [FAIL] BI-05-txn.geo_is_home (kw-builtin; RL §2 keyword table)
+    text    : If it was made in the customer's home city, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "txn.geo_is_home", "op": "eq", "value": true}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] BI-06-txn.geo_is_home (kw-builtin; RL §2 keyword table)
+    text    : Approve it with no fraud reason and keep checking the rest if whether the place it was made is exactly the customer's home city is false.
+    problem : when: missing: txn.geo_is_home eq false | unexpected: event.customer.home_geo eq false | expected=txn.geo_is_home eq false | got=event.customer.home_geo eq false
+    expected: {"stop": false, "then": {"decision": "APPROVE", "freeze": false, "reason": "NONE"}, "when": {"fact": "txn.geo_is_home", "op": "eq", "value": false}}
+    got     : {"enabled": true, "id": "BI-06-txn.geo_is_home", "priority": 10, "stop": false, "then": {"decision": "APPROVE", "freeze": false, "reason": "NONE"}, "when": {"fact": "event.customer.home_geo", "op": "eq", "value": false}}
+--- [FAIL] BI-08-txn.amount_pct_of_monthly_avg (kw-builtin; RL §2 keyword table)
+    text    : If the amount, as a share in percent of the customer's monthly average outgoing amount, is more than 150, decline it as mule activity and freeze the account, and don’t check any further rules.
+    problem : when: missing: txn.amount_pct_of_monthly_avg gt 150 | unexpected: event.amount gt 150 | expected=txn.amount_pct_of_monthly_avg gt 150 | got=event.amount gt 150
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "MULE_ACTIVITY"}, "when": {"fact": "txn.amount_pct_of_monthly_avg", "op": "gt", "value": 150}}
+    got     : {"enabled": true, "id": "BI-08-txn.amount_pct_of_monthly_avg", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "MULE_ACTIVITY"}, "when": {"fact": "event.amount", "op": "gt", "value": 150}}
+--- [FAIL] BI-09-counterparty.is_new (kw-builtin; RL §2 keyword table)
+    text    : Hold it for the analysts as an account takeover if the payee is new. Once that matches, don't check any further rules.
+    problem : when: missing: counterparty.is_new eq true | unexpected: <undefined fact: always false> | expected=counterparty.is_new eq true | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "HOLD", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "counterparty.is_new", "op": "eq", "value": true}}
+    got     : {"enabled": true, "id": "BI-09-counterparty.is_new", "priority": 10, "stop": true, "then": {"decision": "HOLD", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "x.undefined", "op": "eq", "value": true}}
+--- [FAIL] BI-10-counterparty.first_seen_days (kw-builtin; RL §2 keyword table)
+    text    : If the customer first paid this payee 1 days ago or less, hold it for the analysts as mule activity and keep checking the rest.
+    problem : when: missing: counterparty.first_seen_days lte 1 | unexpected: <undefined fact: always false> | expected=counterparty.first_seen_days lte 1 | got=<undefined fact: always false>
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "counterparty.first_seen_days", "op": "lte", "value": 1}}
+    got     : {"enabled": true, "id": "BI-10-counterparty.first_seen_days", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "x.undefined", "op": "eq", "value": true}}
+--- [FAIL] BI-11-counterparty.first_seen_days (kw-builtin; RL §2 keyword table)
+    text    : Decline it as an account takeover and don't check any further rules when the number of days since this customer first paid the payee is more than 30.
+    problem : when: missing: counterparty.first_seen_days gt 30 | unexpected: <undefined fact: always false> | expected=counterparty.first_seen_days gt 30 | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "counterparty.first_seen_days", "op": "gt", "value": 30}}
+    got     : {"enabled": true, "id": "BI-11-counterparty.first_seen_days", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "x.undefined", "op": "gt", "value": 30}}
+--- [FAIL] BI-12-counterparty.confirmed_fraud (kw-builtin; RL §2 keyword table)
+    text    : When the analysts have confirmed the payee as a fraudster, decline it as card testing, freeze the account, and don't check any further rules.
+    problem : when: missing: counterparty.confirmed_fraud eq true | unexpected: <undefined fact: always false> | expected=counterparty.confirmed_fraud eq true | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "CARD_TESTING"}, "when": {"fact": "counterparty.confirmed_fraud", "op": "eq", "value": true}}
+    got     : {"enabled": true, "id": "BI-12-counterparty.confirmed_fraud", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "CARD_TESTING"}, "when": {"fact": "x.undefined", "op": "eq", "value": true}}
+--- [FAIL] BI-13-counterparty.confirmed_fraud (kw-builtin; RL §2 keyword table)
+    text    : If whether the payee has been confirmed as a fraudster by the bank's analysts is false, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "counterparty.confirmed_fraud", "op": "eq", "value": false}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] BI-14-counterparty.mins_since_beneficiary_add (kw-builtin; RL §2 keyword table)
+    text    : Approve it with no fraud reason and keep checking the rest if this customer added the payee as a beneficiary 30 minutes ago or less.
+    problem : when: missing: counterparty.mins_since_beneficiary_add lte 30 | unexpected: <undefined fact: always false> | expected=counterparty.mins_since_beneficiary_add lte 30 | got=<undefined fact: always false>
+    expected: {"stop": false, "then": {"decision": "APPROVE", "freeze": false, "reason": "NONE"}, "when": {"fact": "counterparty.mins_since_beneficiary_add", "op": "lte", "value": 30}}
+    got     : {"enabled": true, "id": "BI-14-counterparty.mins_since_beneficiary_add", "priority": 10, "stop": false, "then": {"decision": "APPROVE", "freeze": false, "reason": "NONE"}, "when": {"fact": "x.undefined", "op": "lte", "value": 30}}
+--- [FAIL] BI-15-counterparty.mins_since_beneficiary_add (kw-builtin; RL §2 keyword table)
+    text    : If the minutes since the customer last saved this payee as a beneficiary are less than 10, decline it as a dormant reactivation. Keep checking the rest.
+    problem : when: missing: counterparty.mins_since_beneficiary_add lt 10 | unexpected: <undefined fact: always false> | expected=counterparty.mins_since_beneficiary_add lt 10 | got=<undefined fact: always false>
+    expected: {"stop": false, "then": {"decision": "DECLINE", "freeze": false, "reason": "DORMANT_REACTIVATION"}, "when": {"fact": "counterparty.mins_since_beneficiary_add", "op": "lt", "value": 10}}
+    got     : {"enabled": true, "id": "BI-15-counterparty.mins_since_beneficiary_add", "priority": 10, "stop": false, "then": {"decision": "DECLINE", "freeze": false, "reason": "DORMANT_REACTIVATION"}, "when": {"fact": "x.undefined", "op": "lt", "value": 10}}
+--- [FAIL] BI-16-counterparty.mins_since_beneficiary_add (kw-builtin; RL §2 keyword table)
+    text    : If the minutes since the customer last added this payee as a beneficiary are missing or null, decline it as mule activity and freeze the account, and don’t check any further rules.
+    problem : when: missing: counterparty.mins_since_beneficiary_add is_missing null | unexpected: <undefined fact: always false> | expected=counterparty.mins_since_beneficiary_add is_missing null | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "MULE_ACTIVITY"}, "when": {"fact": "counterparty.mins_since_beneficiary_add", "op": "is_missing", "value": null}}
+    got     : {"enabled": true, "id": "BI-16-counterparty.mins_since_beneficiary_add", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "MULE_ACTIVITY"}, "when": {"fact": "x.undefined", "op": "eq", "value": true}}
+--- [FAIL] FE-02-agents_90m (kw-feature; RL §2 keyword table)
+    text    : If the account has used more than 2 different agents for MFS cash-outs in the 90 minutes before this one, this cash-out included, hold it for the analysts as mule activity and keep checking the rest.
+    problem : when: unexpected: <undefined fact: always false> | expected=f.agents_90m gt 2 | got=ALL[<undefined fact: always false>, f.agents_90m gt 2]
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "f.agents_90m", "op": "gt", "value": 2}}
+    got     : {"enabled": true, "id": "FE-02-agents_90m", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"all": [{"fact": "f.agents_90m", "op": "gt", "value": 2}, {"fact": "x.undefined", "op": "eq", "value": true}]}}
+--- [FAIL] FE-05-card_30m (kw-feature; RL §2 keyword table)
+    text    : If the same card has been used for 3 or more card payments in the 30 minutes before this one, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "f.card_30m", "op": "gte", "value": 3}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] FE-10-card_max_120m (kw-feature; RL §2 keyword table)
+    text    : If the biggest card payment on this card in the 120 minutes before this one, this payment included, is at least 10000 Taka, hold it for the analysts as mule activity and keep checking the rest.
+    problem : when: missing: f.card_max_120m gte 10000 | unexpected: <undefined fact: always false>; <undefined fact: always false> | expected=f.card_max_120m gte 10000 | got=ALL[<undefined fact: always false>, <undefined fact: always false>]
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "f.card_max_120m", "op": "gte", "value": 10000}}
+    got     : {"enabled": true, "id": "FE-10-card_max_120m", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"all": [{"fact": "x.undefined", "op": "eq", "value": true}, {"fact": "x.undefined", "op": "gte", "value": 10000}]}}
+--- [FAIL] FE-13-card_count_10m (kw-feature; RL §2 keyword table)
+    text    : If the same card was used for 4 or more card payments in the 10 minutes before this one, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "f.card_count_10m", "op": "gte", "value": 4}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] FE-17-small_card_10m (kw-feature; RL §2 keyword table)
+    text    : Hold it for the analysts as an account takeover if the same card has made 3 or more card payments of 100 Taka or less in the 10 minutes before this one. Once that matches, don't check any further rules.
+    problem : when: missing: f.small_card_10m gte 3 | unexpected: f.card_count_10m lte 100 | expected=f.small_card_10m gte 3 | got=f.card_count_10m lte 100
+    expected: {"stop": true, "then": {"decision": "HOLD", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "f.small_card_10m", "op": "gte", "value": 3}}
+    got     : {"enabled": true, "id": "FE-17-small_card_10m", "priority": 10, "stop": true, "then": {"decision": "HOLD", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "f.card_count_10m", "op": "lte", "value": 100}}
+--- [FAIL] FE-18-small_card_10m (kw-feature; RL §2 keyword table)
+    text    : If the number of card payments of 100 Taka or less on this card in the 10 minutes before this one is at least 5, hold it for the analysts as mule activity and keep checking the rest.
+    problem : when: missing: f.small_card_10m gte 5 | unexpected: f.card_count_10m gte 5 | expected=f.small_card_10m gte 5 | got=f.card_count_10m gte 5
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "f.small_card_10m", "op": "gte", "value": 5}}
+    got     : {"enabled": true, "id": "FE-18-small_card_10m", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "f.card_count_10m", "op": "gte", "value": 5}}
+--- [FAIL] FE-21-cashouts_10m (kw-feature; RL §2 keyword table)
+    text    : If the account has made 2 or more MFS cash-outs in the 10 minutes before this one, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "f.cashouts_10m", "op": "gte", "value": 2}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] FE-25-cp_senders_30m (kw-feature; RL §2 keyword table)
+    text    : Hold it for the analysts as an account takeover if the number of different accounts that sent transfers to this payee in the 30 minutes before this one, counting this one, is 3 or more. Once that matches, don't check any further rules.
+    problem : when: missing: f.cp_senders_30m gte 3 | unexpected: <undefined fact: always false> | expected=f.cp_senders_30m gte 3 | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "HOLD", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "f.cp_senders_30m", "op": "gte", "value": 3}}
+    got     : {"enabled": true, "id": "FE-25-cp_senders_30m", "priority": 10, "stop": true, "then": {"decision": "HOLD", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "x.undefined", "op": "gte", "value": 3}}
+--- [FAIL] FE-26-cp_senders_30m (kw-feature; RL §2 keyword table)
+    text    : If at least 4 different sending accounts, this one included, have made transfers to the same payee account in the 30 minutes before this one, hold it for the analysts as mule activity and keep checking the rest.
+    problem : when: missing: f.cp_senders_30m gte 4 | unexpected: <undefined fact: always false>; <undefined fact: always false> | expected=f.cp_senders_30m gte 4 | got=ALL[<undefined fact: always false>, <undefined fact: always false>]
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "f.cp_senders_30m", "op": "gte", "value": 4}}
+    got     : {"enabled": true, "id": "FE-26-cp_senders_30m", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"all": [{"fact": "x.undefined", "op": "gte", "value": 4}, {"fact": "x.undefined", "op": "eq", "value": true}]}}
+--- [FAIL] FE-27-senders_15m (kw-feature; RL §2 keyword table)
+    text    : Decline it as an account takeover and don't check any further rules when the number of different accounts that sent transfers to this payee in the 15 minutes before this one, counting this one, is 2 or more.
+    problem : when: missing: f.senders_15m gte 2 | unexpected: <undefined fact: always false> | expected=f.senders_15m gte 2 | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "f.senders_15m", "op": "gte", "value": 2}}
+    got     : {"enabled": true, "id": "FE-27-senders_15m", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "x.undefined", "op": "gte", "value": 2}}
+--- [FAIL] FE-28-senders_15m (kw-feature; RL §2 keyword table)
+    text    : When more than 2 different accounts, including this one, sent transfers to this payee in the 15 minutes before this one, decline it as card testing, freeze the account, and don't check any further rules.
+    problem : when: missing: f.senders_15m gt 2 | unexpected: <undefined fact: always false> | expected=f.senders_15m gt 2 | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "CARD_TESTING"}, "when": {"fact": "f.senders_15m", "op": "gt", "value": 2}}
+    got     : {"enabled": true, "id": "FE-28-senders_15m", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "CARD_TESTING"}, "when": {"fact": "x.undefined", "op": "gt", "value": 2}}
+--- [FAIL] FE-29-senders_to_cp_60m (kw-feature; RL §2 keyword table)
+    text    : If the number of different accounts that sent transfers to this payee in the 60 minutes before this one, counting this one too, is 5 or more, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "f.senders_to_cp_60m", "op": "gte", "value": 5}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] FE-30-senders_to_cp_60m (kw-feature; RL §2 keyword table)
+    text    : Approve it with no fraud reason and keep checking the rest if the number of different sending accounts, this transfer included, that paid the same payee account in the 60 minutes before this one is less than 2.
+    problem : when: missing: f.senders_to_cp_60m lt 2 | unexpected: <undefined fact: always false>; <undefined fact: always false>; <undefined fact: always false> | expected=f.senders_to_cp_60m lt 2 | got=ALL[<undefined fact: always false>, <undefined fact: always false>, <undefined fact: always false>]
+    expected: {"stop": false, "then": {"decision": "APPROVE", "freeze": false, "reason": "NONE"}, "when": {"fact": "f.senders_to_cp_60m", "op": "lt", "value": 2}}
+    got     : {"enabled": true, "id": "FE-30-senders_to_cp_60m", "priority": 10, "stop": false, "then": {"decision": "APPROVE", "freeze": false, "reason": "NONE"}, "when": {"all": [{"fact": "x.undefined", "op": "eq", "value": true}, {"fact": "x.undefined", "op": "eq", "value": true}, {"fact": "x.undefined", "op": "lt", "value": 2}]}}
+--- [FAIL] FE-31-payers_60m (kw-feature; RL §2 keyword table)
+    text    : If the number of different accounts that sent earlier transfers to this payee in the 60 minutes before this one, not counting this one, is 3 or more, decline it as a dormant reactivation. Keep checking the rest.
+    problem : when: missing: f.payers_60m gte 3 | unexpected: <undefined fact: always false> | expected=f.payers_60m gte 3 | got=<undefined fact: always false>
+    expected: {"stop": false, "then": {"decision": "DECLINE", "freeze": false, "reason": "DORMANT_REACTIVATION"}, "when": {"fact": "f.payers_60m", "op": "gte", "value": 3}}
+    got     : {"enabled": true, "id": "FE-31-payers_60m", "priority": 10, "stop": false, "then": {"decision": "DECLINE", "freeze": false, "reason": "DORMANT_REACTIVATION"}, "when": {"fact": "x.undefined", "op": "gte", "value": 3}}
+--- [FAIL] FE-34-dev_big_60m (kw-feature; RL §2 keyword table)
+    text    : If the same device was used for 2 or more transfers or MFS cash-outs of 10000 Taka or more in the 60 minutes before this one, hold it for the analysts as mule activity and keep checking the rest.
+    problem : when: missing: f.dev_big_60m gte 2 | unexpected: f.dev_big_60m gte 10000 | expected=f.dev_big_60m gte 2 | got=f.dev_big_60m gte 10000
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "f.dev_big_60m", "op": "gte", "value": 2}}
+    got     : {"enabled": true, "id": "FE-34-dev_big_60m", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "f.dev_big_60m", "op": "gte", "value": 10000}}
+--- [FAIL] FE-37-dev_fail_30m (kw-feature; RL §2 keyword table)
+    text    : If the number of failed logins on this device in the 30 minutes before this one is at least 2, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "f.dev_fail_30m", "op": "gte", "value": 2}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] FE-45-failed_logins_30m (kw-feature; RL §2 keyword table)
+    text    : If the number of the customer's failed logins in the 30 minutes before this event is more than 4, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "f.failed_logins_30m", "op": "gt", "value": 4}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] FE-50-last_memo (kw-feature; RL §2 keyword table)
+    text    : If the memo on the last transfer from this account is equal to "rent", hold it for the analysts as mule activity and keep checking the rest.
+    problem : when: missing: f.last_memo eq "rent" | unexpected: event.memo eq "rent" | expected=f.last_memo eq "rent" | got=event.memo eq "rent"
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "f.last_memo", "op": "eq", "value": "rent"}}
+    got     : {"enabled": true, "id": "FE-50-last_memo", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "event.memo", "op": "eq", "value": "rent"}}
+--- [FAIL] FE-52-last_out_memo (kw-feature; RL §2 keyword table)
+    text    : When the memo on the account's last transfer or MFS cash-out is missing or null, decline it as card testing, freeze the account, and don't check any further rules.
+    problem : when: missing: f.last_out_memo is_missing null | unexpected: event.memo is_missing null | expected=f.last_out_memo is_missing null | got=event.memo is_missing null
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "CARD_TESTING"}, "when": {"fact": "f.last_out_memo", "op": "is_missing", "value": null}}
+    got     : {"enabled": true, "id": "FE-52-last_out_memo", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "CARD_TESTING"}, "when": {"fact": "event.memo", "op": "is_missing", "value": null}}
+--- [FAIL] FE-53-last_reset_method (kw-feature; RL §2 keyword table)
+    text    : If the customer's most recent password reset was done by "CALL_CENTER", then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "f.last_reset_method", "op": "eq", "value": "CALL_CENTER"}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] FE-61-mins_since_out (kw-feature; RL §2 keyword table)
+    text    : If the account's latest outgoing payment (a transfer, MFS cash-out, card payment or bill payment) was 2 minutes ago or less, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "f.mins_since_out", "op": "lte", "value": 2}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] FE-68-new_device (kw-feature; RL §2 keyword table)
+    text    : When the device the customer moved to in their most recent earlier device change is something other than "D-1", decline it as card testing, freeze the account, and don't check any further rules.
+    problem : when: missing: f.new_device neq "D-1" | unexpected: <undefined fact: always false> | expected=f.new_device neq "D-1" | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "CARD_TESTING"}, "when": {"fact": "f.new_device", "op": "neq", "value": "D-1"}}
+    got     : {"enabled": true, "id": "FE-68-new_device", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "CARD_TESTING"}, "when": {"fact": "x.undefined", "op": "neq", "value": "D-1"}}
+--- [FAIL] FE-69-out_cnt_60m (kw-feature; RL §2 keyword table)
+    text    : If the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the account in the 60 minutes before this one is more than 8, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "f.out_cnt_60m", "op": "gt", "value": 8}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] FE-77-out_new_sum_90m (kw-feature; RL §2 keyword table)
+    text    : If the total amount of the account's transfers to payees it had never paid before in the 90 minutes before this one is 100000 Taka or more, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "f.out_new_sum_90m", "op": "gte", "value": 100000}}
+    got     : "CompilationError: no outcome found"
+--- [FAIL] FE-80-out_sum_30m_inc (kw-feature; RL §2 keyword table)
+    text    : If the account's outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 30 minutes before this one, including this one, add up to at least 80000 Taka, decline it as mule activity and freeze the account, and don’t check any further rules.
+    problem : when: missing: f.out_sum_30m_inc gte 80000 | unexpected: <undefined fact: always false> | expected=f.out_sum_30m_inc gte 80000 | got=<undefined fact: always false>
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "MULE_ACTIVITY"}, "when": {"fact": "f.out_sum_30m_inc", "op": "gte", "value": 80000}}
+    got     : {"enabled": true, "id": "FE-80-out_sum_30m_inc", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "MULE_ACTIVITY"}, "when": {"fact": "x.undefined", "op": "gte", "value": 80000}}
+--- [FAIL] FE-82-out_sum_30m (kw-feature; RL §2 keyword table)
+    text    : If the total amount of the account's outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 30 minutes before this one is more than 60000 Taka, hold it for the analysts as mule activity and keep checking the rest.
+    problem : when: missing: f.out_sum_30m gt 60000 | unexpected: f.out_sum_30m_inc gt 60000 | expected=f.out_sum_30m gt 60000 | got=f.out_sum_30m_inc gt 60000
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "f.out_sum_30m", "op": "gt", "value": 60000}}
+    got     : {"enabled": true, "id": "FE-82-out_sum_30m", "priority": 10, "stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "MULE_ACTIVITY"}, "when": {"fact": "f.out_sum_30m_inc", "op": "gt", "value": 60000}}
+--- [FAIL] FE-83-out_sum_30m (kw-feature; RL §2 keyword table)
+    text    : Decline it as an account takeover and don't check any further rules when the account's earlier outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 30 minutes before this one add up to less than 1000 Taka.
+    problem : when: missing: f.out_sum_30m lt 1000 | unexpected: f.out_count_30m lt 1000 | expected=f.out_sum_30m lt 1000 | got=f.out_count_30m lt 1000
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "f.out_sum_30m", "op": "lt", "value": 1000}}
+    got     : {"enabled": true, "id": "FE-83-out_sum_30m", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": false, "reason": "ACCOUNT_TAKEOVER"}, "when": {"fact": "f.out_count_30m", "op": "lt", "value": 1000}}
+--- [FAIL] FE-85-out_sum_90m (kw-feature; RL §2 keyword table)
+    text    : If the total of the account's outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 90 minutes before this one is more than 200000 Taka, then hold it as a social engineering scam and keep checking the rest.
+    problem : EXCEPTION rule_parser_under_test.CompilationError: no outcome found
+    expected: {"stop": false, "then": {"decision": "HOLD", "freeze": false, "reason": "SOCIAL_ENGINEERING_SCAM"}, "when": {"fact": "f.out_sum_90m", "op": "gt", "value": 200000}}
+    got     : "CompilationError: no outcome found"
+--- [MANUAL] FE-PAYERS-NOCOUNT (kw-feature; RL §2 keyword table)
+    text    : If the number of different accounts that paid this payee in the 60 minutes before this one is more than 2, decline it as mule activity and freeze the account, and don’t check any further rules.
+    problem : when: missing: f.payers_60m gt 2 | unexpected: <undefined fact: always false> | expected=f.payers_60m gt 2 | got=<undefined fact: always false>
+    manual  : without 'counting this one' the reading is excl-current -> f.payers_60m; spec does not show how incl/excl is said
+    expected: {"stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "MULE_ACTIVITY"}, "when": {"fact": "f.payers_60m", "op": "gt", "value": 2}}
+    got     : {"enabled": true, "id": "FE-PAYERS-NOCOUNT", "priority": 10, "stop": true, "then": {"decision": "DECLINE", "freeze": true, "reason": "MULE_ACTIVITY"}, "when": {"fact": "x.undefined", "op": "gt", "value": 2}}
+
+PARSER LOG (85 entries, first 150):
+  ["UNDEFINED", "If the account has used more than 2 different agents for MFS cash-outs in the 90 minutes before this one, this cash-out included, hold it for the analysts as mule activity and keep checking the rest.", "this cash-out included"]
+  ["VALIDATION", "If the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have\n never paid before, and on top of both of those either the amount is 50000 Taka or more or the account has already\n sent 1 or more outgoing payments (transfers, MFS cash-outs, card pa
+  ["UNDEFINED", "If the memo contains any of an empty list of values, ignoring case, which is never true, hold it for the analysts as mule activity and keep checking the rest.", "the memo contains any of an empty list of values, ignoring case, which is never true"]
+  ["VALIDATION", "If the memo contains any of an empty list of values, ignoring case, which is never true, hold it for the analysts as mule activity and keep checking the rest.", "operator word for contains_any not reflected in the tree"]
+  ["UNDEFINED", "If any one of an empty list of conditions is met, which is never true, decline it as mule activity and don't check any further rules.", "any one of an empty list of conditions is met, which is never true"]
+  ["UNDEFINED", "Decline it as a social engineering scam and keep checking the rest when it is not the case that either the customer is elderly or the amount is less than 100 Taka.", "the customer"]
+  ["UNDEFINED", "If the amount is 1000 Taka or more, and it is not the case that the payee has been confirmed as a fraudster by the analysts, hold it for the analysts as mule activity and keep checking the rest.", "the payee has been confirmed as a fraudster by the analysts"]
+  ["UNDEFINED", "If it is not the case that the customer's fraud risk score is 80 or more, hold it for the analysts as a social engineering scam, and keep checking the rest.", "the customer's fraud risk score is"]
+  ["UNDEFINED", "Hold it for the analysts as card testing and keep checking the rest if it is not the case that all of these are true: the card was used online, the amount is 100 Taka or less, and the merchant's country is «Q0».", "all of these are true: the card was used online"]
+  ["UNDEFINED", "If both the amount is 20000 Taka or more and the customer is elderly, hold it for the analysts as a social engineering scam and keep checking the rest.", "the customer"]
+  ["UNDEFINED", "If all of these are true: the customer is a student, the amount is 10000 Taka or more, and the memo contains any of these, ignoring case: «Q0», «Q1», then decline it as a social engineering scam and keep checking the rest.", "all of these are true: the customer is a student"]
+  ["UNDEFINED", "Hold it for the analysts as an account takeover and keep checking the rest if any one of these is true: the customer's SIM was swapped 30 minutes ago or less, the customer's device was changed 30 minutes ago or less, or the customer's password was reset 30 minutes ago or less.", "the 
+  ["VALIDATION", "Hold it for the analysts as an account takeover and keep checking the rest if any one of these is true: the customer's SIM was swapped 30 minutes ago or less, the customer's device was changed 30 minutes ago or less, or the customer's password was reset 30 minutes ago or less.", "val
+  ["UNDEFINED", "Decline it as mule activity, and don't check any further rules, when three things come together: the account has made 3 or more MFS cash-outs in the 10 minutes before this one, the amount is 5000 Taka or more, and the cash-out was made outside the customer's home city.", "the cash-out
+  ["UNDEFINED", "If both the customer is elderly and either the amount is 50000 Taka or more or the payee is new, and it was sent by RTGS, hold it for the analysts as a social engineering scam and keep checking the rest.", "the customer"]
+  ["UNDEFINED", "If both the customer is elderly and either the amount is 50000 Taka or more or the payee is new, and it was sent by RTGS, hold it for the analysts as a social engineering scam and keep checking the rest.", "the payee is new"]
+  ["UNDEFINED", "If all of these are true: the customer is elderly, either the amount is 20000 Taka or more or both the payee is new and the memo contains any of these, ignoring case: «Q0», «Q1», and it is not the case that the payee's bank is «Q2», then decline it as a social engineering scam and don
+  ["UNDEFINED", "If any one of these is true: both the card was used online and the merchant's country is something other than «Q0», or both the card was used at a point of sale and the amount is more than 100000 Taka, decline it as card testing and keep checking the rest.", "the merchant's country is
+  ["VALIDATION", "If any one of these is true: both the card was used online and the merchant's country is something other than «Q0», or both the card was used at a point of sale and the amount is more than 100000 Taka, decline it as card testing and keep checking the rest.", "quoted string missing fr
+  ["VALIDATION", "If any one of these is true: both the card was used online and the merchant's country is something other than «Q0», or both the card was used at a point of sale and the amount is more than 100000 Taka, decline it as card testing and keep checking the rest.", "operator word for neq no
+  ["UNDEFINED", "If the amount is 1000 Taka or more, the customer is a student, and the payee is new, hold it for the analysts as mule activity and keep checking the rest.", "the customer is a student"]
+  ["UNDEFINED", "If the amount is 1000 Taka or more, the customer is a student, and the payee is new, hold it for the analysts as mule activity and keep checking the rest.", "the payee is new"]
+  ["UNDEFINED", "Hold it for the analysts as an account takeover if the customer is elderly. Once that matches, don't check any further rules.", "the customer"]
+  ["UNDEFINED", "If it comes from an elderly customer, hold it for the analysts as mule activity and keep checking the rest.", "it comes from an elderly customer"]
+  ["UNDEFINED", "If the card was used online, decline it as a dormant reactivation. Keep checking the rest.", "the card was used online"]
+  ["UNDEFINED", "When the event is one of these: a transfer, a bill payment, decline it as card testing, freeze the account, and don't check any further rules.", "the event is one of these: a transfer, a bill payment"]
+  ["VALIDATION", "When the event is one of these: a transfer, a bill payment, decline it as card testing, freeze the account, and don't check any further rules.", "operator word for in not reflected in the tree"]
+  ["UNDEFINED", "If the customer's fraud risk score is 80 or more, decline it as mule activity and freeze the account, and don't check any further rules.", "the customer's fraud risk score is"]
+  ["UNDEFINED", "Hold it for the analysts as an account takeover if the customer has failed to log in 2 or more times in the 12 minutes before this one. Once that matches, don't check any further rules.", "the customer has failed to log in in the 12 minutes before this one"]
+  ["UNDEFINED", "If the total amount of the account's outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 45 minutes before this one is more than 10000 Taka, hold it for the analysts as mule activity and keep checking the rest.", "the total amount of the account's outgo
+  ["UNDEFINED", "When the same card has been used for 3 or more card payments in the 20 minutes before this one, decline it as card testing, freeze the account, and don't check any further rules.", "the same card has been used for card payments in the 20 minutes before this one"]
+  ["UNDEFINED", "Approve it with no fraud reason and keep checking the rest if the customer's transaction velocity score is more than 5.", "the customer's transaction velocity score is"]
+  ["UNDEFINED", "If the customer's credit score is missing or null, decline it as a dormant reactivation. Keep checking the rest.", "the customer's credit score"]
+  ["UNDEFINED", "If the number of different accounts that sent earlier transfers to this payee in the 30 minutes before this one, not counting this one, is 3 or more, decline it as mule activity and freeze the account, and don't check any further rules.", "the number of different accounts that sent ea
+  ["VALIDATION", "If the customer's fraud risk score is 80 or more, or the amount is 100000 Taka or more, hold it for the analysts as an account takeover and keep checking the rest.", "value 80 missing from tree"]
+  ["UNDEFINED", "Decline it as an account takeover and don't check any further rules when the account the money comes from is one of these: «Q0», «Q1».", "the account the money comes from"]
+  ["UNDEFINED", "When the customer is «Q0», decline it as card testing, freeze the account, and don't check any further rules.", "the customer"]
+  ["UNDEFINED", "If the customer was last active 365 days or more before tonight, hold it for the analysts as mule activity and keep checking the rest.", "the customer was last active 365 days or more before tonight"]
+  ["VALIDATION", "If the customer was last active 365 days or more before tonight, hold it for the analysts as mule activity and keep checking the rest.", "value 365 missing from tree"]
+  ["VALIDATION", "If the customer was last active 365 days or more before tonight, hold it for the analysts as mule activity and keep checking the rest.", "operator word for gte not reflected in the tree"]
+  ["UNDEFINED", "Decline it as an account takeover and don't check any further rules when the days since the customer's last activity before tonight are more than 180.", "the days since the customer's last activity before tonight are"]
+  ["UNDEFINED", "If the place where it was made is «Q0», decline it as mule activity and freeze the account, and don't check any further rules.", "the place where it was made"]
+  ["UNDEFINED", "Decline it as an account takeover and don't check any further rules when the device it was made on is none of these: «Q0», «Q1».", "the device it was made on"]
+  ["UNDEFINED", "If the account receiving the money is one of these: «Q0», «Q1», decline it as a dormant reactivation. Keep checking the rest.", "the account receiving the money"]
+  ["UNDEFINED", "Hold it for the analysts as an account takeover if the bank of the payee is none of these: «Q0». Once that matches, don't check any further rules.", "the bank of the payee"]
+  ["UNDEFINED", "If whoever paid the salary is «Q0», decline it as a dormant reactivation. Keep checking the rest.", "whoever paid the salary"]
+  ["UNDEFINED", "Hold it for the analysts as an account takeover if the remittance came from «Q0». Once that matches, don't check any further rules.", "the remittance came from «Q0»"]
+  ["VALIDATION", "Hold it for the analysts as an account takeover if the remittance came from «Q0». Once that matches, don't check any further rules.", "quoted string missing from tree: AE"]
+  ["UNDEFINED", "If the country the incoming remittance came from is one of these: «Q0», «Q1», hold it for the analysts as mule activity and keep checking the rest.", "the country the incoming remittance came from"]
+  ["UNDEFINED", "If the new device in this device change is one of these: «Q0», decline it as mule activity and freeze the account, and don't check any further rules.", "the new device in this device change"]
+  ["UNDEFINED", "Hold it for the analysts as an account takeover if the password was reset by «Q0». Once that matches, don't check any further rules.", "the password was reset by «Q0»"]
+  ["VALIDATION", "Hold it for the analysts as an account takeover if the password was reset by «Q0». Once that matches, don't check any further rules.", "quoted string missing from tree: CALL_CENTER"]
+  ["UNDEFINED", "If the available balance before this payment is 1000000 Taka or more, hold it for the analysts as mule activity and keep checking the rest.", "the available balance before this payment is"]
+  ["UNDEFINED", "Hold it for the analysts as an account takeover if the payee is new. Once that matches, don't check any further rules.", "the payee is new"]
+  ["UNDEFINED", "If the customer first paid this payee 1 days ago or less, hold it for the analysts as mule activity and keep checking the rest.", "the customer first paid this payee 1 days ago or less"]
+  ["VALIDATION", "If the customer first paid this payee 1 days ago or less, hold it for the analysts as mule activity and keep checking the rest.", "value 1 missing from tree"]
+  ["VALIDATION", "If the customer first paid this payee 1 days ago or less, hold it for the analysts as mule activity and keep checking the rest.", "operator word for lte not reflected in the tree"]
+  ["UNDEFINED", "Decline it as an account takeover and don't check any further rules when the number of days since this customer first paid the payee is more than 30.", "the number of days since this customer first paid the payee is"]
+  ["UNDEFINED", "When the analysts have confirmed the payee as a fraudster, decline it as card testing, freeze the account, and don't check any further rules.", "the analysts have confirmed the payee as a fraudster"]
+  ["UNDEFINED", "Approve it with no fraud reason and keep checking the rest if this customer added the payee as a beneficiary 30 minutes ago or less.", "this customer added the payee as a beneficiary"]
+  ["UNDEFINED", "If the minutes since the customer last saved this payee as a beneficiary are less than 10, decline it as a dormant reactivation. Keep checking the rest.", "the minutes since the customer last saved this payee as a beneficiary are"]
+  ["UNDEFINED", "If the minutes since the customer last added this payee as a beneficiary are missing or null, decline it as mule activity and freeze the account, and don't check any further rules.", "the minutes since the customer last added this payee as a beneficiary are missing or null"]
+  ["UNDEFINED", "If the biggest card payment on this card in the 120 minutes before this one, this payment included, is at least 10000 Taka, hold it for the analysts as mule activity and keep checking the rest.", "the biggest card payment on this card in the 120 minutes before this one"]
+  ["UNDEFINED", "If the biggest card payment on this card in the 120 minutes before this one, this payment included, is at least 10000 Taka, hold it for the analysts as mule activity and keep checking the rest.", "this payment included, is Taka"]
+  ["VALIDATION", "Hold it for the analysts as an account takeover if the same card has made 3 or more card payments of 100 Taka or less in the 10 minutes before this one. Once that matches, don't check any further rules.", "value 3 missing from tree"]
+  ["VALIDATION", "Hold it for the analysts as an account takeover if the same card has made 3 or more card payments of 100 Taka or less in the 10 minutes before this one. Once that matches, don't check any further rules.", "operator word for gte not reflected in the tree"]
+  ["VALIDATION", "If the number of card payments of 100 Taka or less on this card in the 10 minutes before this one is at least 5, hold it for the analysts as mule activity and keep checking the rest.", "value 100 missing from tree"]
+  ["VALIDATION", "If the number of card payments of 100 Taka or less on this card in the 10 minutes before this one is at least 5, hold it for the analysts as mule activity and keep checking the rest.", "operator word for lte not reflected in the tree"]
+  ["UNDEFINED", "Hold it for the analysts as an account takeover if the number of different accounts that sent transfers to this payee in the 30 minutes before this one, counting this one, is 3 or more. Once that matches, don't check any further rules.", "the number of different accounts that sent tra
+  ["UNDEFINED", "If at least 4 different sending accounts, this one included, have made transfers to the same payee account in the 30 minutes before this one, hold it for the analysts as mule activity and keep checking the rest.", "different sending accounts"]
+  ["UNDEFINED", "If at least 4 different sending accounts, this one included, have made transfers to the same payee account in the 30 minutes before this one, hold it for the analysts as mule activity and keep checking the rest.", "this one included, have made transfers to the same payee account in th
+  ["UNDEFINED", "Decline it as an account takeover and don't check any further rules when the number of different accounts that sent transfers to this payee in the 15 minutes before this one, counting this one, is 2 or more.", "the number of different accounts that sent transfers to this payee in the 
+  ["UNDEFINED", "When more than 2 different accounts, including this one, sent transfers to this payee in the 15 minutes before this one, decline it as card testing, freeze the account, and don't check any further rules.", "different accounts, including this one, sent transfers to this payee in the 15
+  ["UNDEFINED", "Approve it with no fraud reason and keep checking the rest if the number of different sending accounts, this transfer included, that paid the same payee account in the 60 minutes before this one is less than 2.", "the number of different sending accounts"]
+  ["UNDEFINED", "Approve it with no fraud reason and keep checking the rest if the number of different sending accounts, this transfer included, that paid the same payee account in the 60 minutes before this one is less than 2.", "this transfer included"]
+  ["UNDEFINED", "Approve it with no fraud reason and keep checking the rest if the number of different sending accounts, this transfer included, that paid the same payee account in the 60 minutes before this one is less than 2.", "that paid the same payee account in the 60 minutes before this one is"]
+  ["UNDEFINED", "If the number of different accounts that sent earlier transfers to this payee in the 60 minutes before this one, not counting this one, is 3 or more, decline it as a dormant reactivation. Keep checking the rest.", "the number of different accounts that sent earlier transfers to this p
+  ["VALIDATION", "If the same device was used for 2 or more transfers or MFS cash-outs of 10000 Taka or more in the 60 minutes before this one, hold it for the analysts as mule activity and keep checking the rest.", "value 2 missing from tree"]
+  ["UNDEFINED", "When the device the customer moved to in their most recent earlier device change is something other than «Q0», decline it as card testing, freeze the account, and don't check any further rules.", "the device the customer moved to in their most recent earlier device change"]
+  ["UNDEFINED", "If the account's outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 30 minutes before this one, including this one, add up to at least 80000 Taka, decline it as mule activity and freeze the account, and don't check any further rules.", "the account's o
+  ["LOW_CONFIDENCE", "If the total amount of the account's outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 30 minutes before this one is more than 60000 Taka, hold it for the analysts as mule activity and keep checking the rest.", "the total amount of the account's 
+  ["UNDEFINED", "If the number of different accounts that paid this payee in the 60 minutes before this one is more than 2, decline it as mule activity and freeze the account, and don't check any further rules.", "the number of different accounts that paid this payee in the 60 minutes before this one 
+  ["UNDEFINED", "If the customer's fraud risk score is 80 or more, decline it as an account takeover and don't check any further rules.", "the customer's fraud risk score is"]
+  ["UNDEFINED", "If the amount is 5000 Taka or more and the available balance before this payment is less than 10000 Taka, hold it for the analysts as mule activity and keep checking the rest.", "the available balance before this payment is Taka"]
+  ["UNDEFINED", "If the moon phase index is 3 or more, hold it for the analysts as mule activity and keep checking the rest.", "the moon phase index is"]
