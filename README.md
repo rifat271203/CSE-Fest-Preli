@@ -30,6 +30,12 @@ uv run --env-file .env uvicorn app.main:app --reload
 uv run pytest
 ```
 
+Replay the practice night against any running service (local or deployed):
+
+```bash
+uv run python scripts/replay_night.py problem_set/Night_Watch_Night_0.json --base http://localhost:8000/
+```
+
 Docker (same image Railway builds):
 
 ```bash
@@ -39,17 +45,38 @@ docker run --rm -p 8000:8000 --env-file .env night-watch
 
 The service keeps all night state in memory, so it must run as a single process (one uvicorn worker, one instance).
 
+## How it works
+
+| Module | Role |
+| --- | --- |
+| `app/validation.py` | Request checks and 400 errors |
+| `app/sequencer.py` | Per-night ordering: out-of-order buffering, gap timeout, duplicates, `PAYLOAD_MISMATCH`, `STALE_SEQ` |
+| `app/night.py` | Balances, holds, freezes, analyst verdicts and the decision pipeline |
+| `app/keywords.py`, `app/features.py` | The keyword table, built-in facts and history features |
+| `app/engine.py` | Condition and ruleset evaluation |
+| `app/compiler/` | English rule text to condition tree: hand-written parser first (`parser.py`), LLM fallback (`llm.py`), then validation against the keyword table. Results are cached by text. |
+
+Every night processes its events one at a time in `seq` order, so concurrent requests on one account can never overspend.
+
+When several rules match without stopping, the most severe decision wins (DECLINE > HOLD > APPROVE), and `reason_codes` lists the matched reasons in evaluation order without duplicates. The spec does not define this case.
+
 ## Tech stack
 
 - Python 3.13, FastAPI, Uvicorn
-- Rule compilation: LLM via OpenRouter (OpenAI SDK)
-- Tests: pytest
+- Rule compilation: LLM via the OpenRouter Python SDK (`openrouter`), model set by `OPENROUTER_MODEL`
+- Tests: pytest (async tests via anyio), httpx
 - Packaging: uv
 - Hosting: Railway (Dockerfile)
+
+## Credits
+
+Open-source libraries: [FastAPI](https://fastapi.tiangolo.com/), [Uvicorn](https://www.uvicorn.org/), [OpenRouter Python SDK](https://github.com/OpenRouterTeam/python-sdk), [pytest](https://pytest.org/), [HTTPX](https://www.python-httpx.org/), [uv](https://docs.astral.sh/uv/).
 
 ## AI tools used
 
 - Cursor (Grok)
+- Claude Code (Claude Opus 5.5)
+- Rule compilation at runtime: an LLM served through OpenRouter
 
 List any other models or coding assistants here before you submit.
 
