@@ -19,17 +19,33 @@ Official materials: [ruetcsefest2k27.xyz](https://ruetcsefest2k27.xyz)
 
 ## Setup
 
-Fill this in once you pick a stack and deploy.
+Requires [uv](https://docs.astral.sh/uv/).
 
 ```bash
 git clone https://github.com/rifat271203/CSE-Fest-Preli.git
 cd CSE-Fest-Preli
-# install, configure, run
+uv sync
+cp .env.example .env   # fill in OPENROUTER_API_KEY and OPENROUTER_MODEL
+uv run --env-file .env uvicorn app.main:app --reload
+uv run pytest
 ```
+
+Docker (same image Railway builds):
+
+```bash
+docker build -t night-watch .
+docker run --rm -p 8000:8000 --env-file .env night-watch
+```
+
+The service keeps all night state in memory, so it must run as a single process (one uvicorn worker, one instance).
 
 ## Tech stack
 
-To be filled in (language, framework, hosting).
+- Python 3.13, FastAPI, Uvicorn
+- Rule compilation: LLM via OpenRouter (OpenAI SDK)
+- Tests: pytest
+- Packaging: uv
+- Hosting: Railway (Dockerfile)
 
 ## AI tools used
 
