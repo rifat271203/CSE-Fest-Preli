@@ -10,7 +10,7 @@ from typing import Any
 
 from openrouter import OpenRouter
 
-from app.compiler.validate import InvalidRule, normalize_rule
+from app.compiler.validate import InvalidRule, is_known_fact, normalize_rule
 from app.keywords import BUILTINS, EVENT_FIELDS, FEATURES
 
 log = logging.getLogger(__name__)
@@ -169,6 +169,7 @@ async def compile_rule(text: str) -> dict:
     ]
     deadline = time.monotonic() + BUDGET_S
     last_error: Exception | None = None
+    last_answer: Any = None  # latest reply that parsed as JSON
     for _ in range(2):
         remaining = deadline - time.monotonic()
         if remaining < 1.0:
@@ -191,7 +192,8 @@ async def compile_rule(text: str) -> dict:
                 timeout,
             )
             content = _content(result)
-            return normalize_rule(_extract_json(content))
+            last_answer = _extract_json(content)
+            return _check_windows(text, normalize_rule(last_answer))
         except (InvalidRule, ValueError) as exc:
             last_error = exc
             messages += [
@@ -200,7 +202,72 @@ async def compile_rule(text: str) -> dict:
             ]
         except Exception as exc:  # network, timeout, provider error
             last_error = exc
+    if last_answer is not None:
+        # Still a made-up keyword or a swapped window: that leaf becomes unknown.<name>, as the prompt asks.
+        try:
+            return _check_windows(text, normalize_rule(_placeholder_facts(text, last_answer)))
+        except (InvalidRule, ValueError, TypeError, AttributeError) as exc:
+            last_error = exc
     raise RuntimeError(f"LLM compile failed: {last_error}")
+
+
+def _leaves(cond: dict):
+    for key in ("all", "any"):
+        if key in cond:
+            for child in cond[key]:
+                yield from _leaves(child)
+            return
+    if "not" in cond:
+        yield from _leaves(cond["not"])
+    else:
+        yield cond
+
+
+def _window_said(text: str, minutes: int) -> bool:
+    said = text.lower()
+    phrases = [f"{minutes} minute"]
+    if minutes % 60 == 0:
+        phrases.append(f"{minutes // 60} hour")
+    if minutes == 60:
+        phrases += ["an hour", "one hour"]
+    return any(p in said for p in phrases)
+
+
+def _check_windows(text: str, tree: dict) -> dict:
+    """Reject a feature whose window the text never states: the model likes to swap 50 minutes for 60.
+
+    The retry gets the error; if it errs again, _placeholder_facts turns that leaf into unknown.<name>.
+    """
+    for leaf in _leaves(tree["when"]):
+        feature = FEATURES.get(leaf["fact"])
+        if feature is not None and feature.window is not None and not _window_said(text, feature.window):
+            raise InvalidRule(f"{leaf['fact']} counts over {feature.window} minutes, but the text names no "
+                              f"{feature.window}-minute window. Use the keyword whose window matches the text "
+                              "exactly, or unknown.<short_snake_name> if the table has none")
+    return tree
+
+
+def _placeholder_facts(text: str, tree: dict) -> dict:
+    """The raw answer with every made-up keyword or unstated window replaced by unknown.<name>."""
+
+    def fix(cond: Any) -> Any:
+        if not isinstance(cond, dict):
+            return cond
+        for key in ("all", "any"):
+            if isinstance(cond.get(key), list):
+                return {**cond, key: [fix(c) for c in cond[key]]}
+        if "not" in cond:
+            return {**cond, "not": fix(cond["not"])}
+        fact = cond.get("fact")
+        if not isinstance(fact, str) or fact.startswith("unknown.") or fact == "x.undefined":
+            return cond
+        feature = FEATURES.get(fact)
+        unstated = feature is not None and feature.window is not None and not _window_said(text, feature.window)
+        if is_known_fact(fact) and not unstated:
+            return cond
+        return {**cond, "fact": "unknown." + fact.rsplit(".", 1)[-1]}
+
+    return {**tree, "when": fix(tree.get("when"))}
 
 
 def _content(result: Any) -> str:

@@ -58,7 +58,7 @@ def mode(request, monkeypatch, target):
             pytest.skip("cannot switch the parser off in a deployed service")
         import app.compiler as comp
 
-        monkeypatch.setattr(comp, "_try_parser", lambda text: None)
+        monkeypatch.setattr(comp, "_try_parser", lambda text: (None, False))
     return request.param
 
 
@@ -66,8 +66,8 @@ def mode(request, monkeypatch, target):
 def _needs_key(target):
     import os
 
-    if target != "live" and not (os.environ.get("OPENROUTER_API_KEY") and os.environ.get("OPENROUTER_MODEL")):
-        pytest.skip("OPENROUTER_API_KEY / OPENROUTER_MODEL not set (put them in .env)")
+    if target != "live" and not os.environ.get("OPENROUTER_API_KEY"):  # the model is hardcoded in app/compiler/llm.py
+        pytest.skip("OPENROUTER_API_KEY not set (put it in .env)")
 
 
 # --------------------------------------------------------------------------- helpers

@@ -97,3 +97,31 @@ async def test_disabled_rules_are_not_compiled(client, fake_llm) -> None:
                "rules": [{"id": "R1", "priority": 1, "enabled": False, "text": "unknowable"}]}
     assert (await post(client, start(rules=ruleset)))[0] == 200
     assert fake_llm == []
+
+
+async def test_journal_restores_nights_after_a_restart(client, fake_llm, monkeypatch, tmp_path) -> None:
+    from app import sequencer
+
+    monkeypatch.setenv("JOURNAL_DIR", str(tmp_path))
+    monkeypatch.setattr(sequencer, "_journal_file", None)
+    sequencer.open_journal()
+    KNOWN_TEXTS["hold everything"] = HOLD_ALL
+    await post(client, start(balance=100, gap_ms=100))
+    first = await post(client, transfer(2, 1, 30))
+    await post(client, rules_update(3, 2, "hold everything"))
+    bad = await post(client, rules_update(4, 3, "gibberish nobody can compile"))
+    held = await post(client, transfer(6, 4, 20))  # seq 5 never arrives: given up
+    sequencer._journal_file.close()
+
+    sequencer.sessions.clear()  # the restart
+    monkeypatch.setattr(sequencer, "_journal_file", None)
+    KNOWN_TEXTS.clear()  # no recompiling at boot: the journal carries the compiled rules
+    sequencer.open_journal()
+    assert await post(client, transfer(2, 1, 30)) == first
+    assert await post(client, rules_update(4, 3, "gibberish nobody can compile")) == bad
+    assert await post(client, transfer(6, 4, 20)) == held
+    assert await post(client, transfer(5, 4, 1)) == (409, {"error": "STALE_SEQ"})
+    after = await post(client, transfer(7, 5, 10))
+    assert (after[1]["decision"], after[1]["balance_after"]) == ("HOLD", 40)  # rules and balance survived
+    sequencer._journal_file.close()
+    monkeypatch.setattr(sequencer, "_journal_file", None)

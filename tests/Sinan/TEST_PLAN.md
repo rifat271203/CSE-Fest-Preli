@@ -152,7 +152,7 @@ uv run pytest tests/Sinan/test_e2e_live_llm.py --llm -v                      # i
 uv run pytest tests/Sinan/test_e2e_live_llm.py --llm --target live --live-url https://...
 ```
 
-`--llm` loads OPENROUTER_API_KEY / OPENROUTER_MODEL from the git-ignored `.env`. Nothing is faked: rule texts
+`--llm` loads OPENROUTER_API_KEY from the git-ignored `.env`. Nothing is faked: rule texts
 are English, every answer is checked against the reference model, every request must answer in < 8 s, and a
 latency table (p50 / p95 / max per scenario) prints at the end. Each test runs twice: `deployed` (parser first,
 as shipped) and `llm_only` (parser switched off, so every text hits the LLM: the worst case).

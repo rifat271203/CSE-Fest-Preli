@@ -7,8 +7,11 @@ account can never overspend. Nights are independent of each other.
 import asyncio
 import json
 import logging
+import os
+from pathlib import Path
 
 from app.compiler import CompilationFailed, compile_ruleset
+from app.engine import Ruleset
 from app.errors import ApiError
 from app.keywords import MONEY_IN, MONEY_OUT
 from app.night import Night, ack
@@ -84,6 +87,8 @@ class Session:
                     log.exception("processing failed for seq %s", event["seq"])
                     response = (500, {"error": "INTERNAL_ERROR"})
                 self.done[event["seq"]] = (response, fp)
+                _journal(event, self.night.ruleset if event["type"] in ("SESSION_START", "RULES_UPDATE") else None,
+                         response[0])
                 del self.pending[event["seq"]]
                 self.arrived.pop(event["seq"], None)
                 self.next_seq += 1
@@ -101,6 +106,23 @@ class Session:
         except CompilationFailed:
             return 422, {"error": "COMPILATION_FAILED"}  # previous ruleset (or the default) stays
         return 200, ack()
+
+    def replay(self, event: dict, ruleset: dict | None, status: int) -> None:
+        """Re-apply one journaled event exactly as it was processed (same seq order, same compiled rules)."""
+        if event["type"] in ("SESSION_START", "RULES_UPDATE"):
+            self.night.record(event)
+            if status == 200:
+                self.night.ruleset = Ruleset(ruleset["default"], ruleset["rules"])
+                response: Response = (200, ack())
+            else:
+                response = (422, {"error": "COMPILATION_FAILED"})
+        else:
+            try:
+                response = (200, self.night.process(event))
+            except Exception:
+                response = (500, {"error": "INTERNAL_ERROR"})
+        self.done[event["seq"]] = (response, fingerprint(event))
+        self.next_seq = event["seq"] + 1  # seqs skipped in the journal were given up: they answer STALE_SEQ
 
     def _arm_gap_timer(self) -> None:
         waiting = bool(self.pending) and self.next_seq not in self.pending
@@ -135,6 +157,48 @@ def _check_accounts(event: dict, night: Night) -> None:
 
 
 sessions: dict[str, Session] = {}
+
+# Journal: one JSON line per processed event, on a Railway volume, so a restart does not lose the nights.
+# Off unless a volume (RAILWAY_VOLUME_MOUNT_PATH) or JOURNAL_DIR is set.
+_journal_file = None
+
+
+def _journal(event: dict, ruleset: Ruleset | None, status: int) -> None:
+    if _journal_file is None:
+        return
+    record = {"event": event, "status": status}
+    if ruleset is not None:
+        record["ruleset"] = {"default": ruleset.default, "rules": ruleset.rules}
+    try:
+        _journal_file.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
+        _journal_file.flush()
+    except OSError:
+        log.exception("journal write failed")  # keep answering; only restart safety is lost
+
+
+def open_journal() -> None:
+    """Replay the journal into `sessions`, then keep appending to it."""
+    global _journal_file
+    folder = os.environ.get("JOURNAL_DIR") or os.environ.get("RAILWAY_VOLUME_MOUNT_PATH")
+    if not folder or _journal_file is not None:
+        return
+    path = Path(folder) / "journal.jsonl"
+    replayed = 0
+    if path.exists():
+        with path.open(encoding="utf-8") as f:
+            for line in f:
+                try:
+                    record = json.loads(line)
+                except ValueError:
+                    continue  # a line cut short by the crash
+                event = record["event"]
+                session = sessions.get(event["session_id"])
+                if session is None:
+                    session = sessions[event["session_id"]] = Session(event)
+                session.replay(event, record.get("ruleset"), record["status"])
+                replayed += 1
+    _journal_file = path.open("a", encoding="utf-8")
+    log.warning("journal %s: replayed %d events into %d nights", path, replayed, len(sessions))
 
 
 async def submit(event: dict) -> Response:

@@ -54,6 +54,17 @@ def value_pool(conds: list[dict]) -> dict[str, list]:
     return pool
 
 
+def _placeholders(cond: dict) -> dict:
+    """Rename every fact outside the keyword table to one placeholder."""
+    for key in ("all", "any"):
+        if key in cond:
+            return {key: [_placeholders(c) for c in cond[key]]}
+    if "not" in cond:
+        return {"not": _placeholders(cond["not"])}
+    known = is_echoed_fact(cond["fact"]) or cond["fact"].startswith(("event.", "counterparty.", "txn."))
+    return cond if known else {**cond, "fact": "x.undefined"}
+
+
 def equivalent(a: dict, b: dict, rng: random.Random) -> tuple[bool, dict | None]:
     pool = value_pool([a, b])
     for _ in range(SAMPLES):
@@ -94,6 +105,9 @@ async def test_compiles_to_an_equivalent_rule(name, text, expected, trap):
         assert then.get(k) == want[k], f"then.{k}: expected {want[k]}, got {then.get(k)}"
     assert bool(then.get("freeze", False)) == want["freeze"], f"freeze: expected {want['freeze']}, got {then}"
     assert got["stop"] is expected["stop"], f"stop: expected {expected['stop']}, got {got['stop']}"
+    # A fact the table does not define reads as missing whatever it is called (x.undefined, unknown.*, ...).
+    got = {**got, "when": _placeholders(got["when"])}
+    expected = {**expected, "when": _placeholders(expected["when"])}
     want_facts = {f for f in leaf_facts(expected["when"]) if is_echoed_fact(f)}
     got_facts = {f for f in leaf_facts(got["when"]) if is_echoed_fact(f)}
     assert got_facts == want_facts, f"echoed facts differ: expected {sorted(want_facts)}, got {sorted(got_facts)}"

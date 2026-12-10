@@ -1,4 +1,5 @@
 import re
+from contextlib import asynccontextmanager
 from http import HTTPStatus
 
 from fastapi import FastAPI, Request
@@ -9,7 +10,14 @@ from app import sequencer
 from app.errors import ApiError
 from app.validation import parse_event
 
-app = FastAPI(title="Night Watch", redirect_slashes=False)
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    sequencer.open_journal()  # restore the nights a restart would otherwise lose
+    yield
+
+
+app = FastAPI(title="Night Watch", redirect_slashes=False, lifespan=lifespan)
 
 
 class NormalizePath:

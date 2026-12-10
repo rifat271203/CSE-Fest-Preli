@@ -21,7 +21,10 @@ REASONS = (
 OPERATORS = ("eq", "neq", "gt", "gte", "lt", "lte", "in", "not_in", "contains_any", "is_missing")
 
 EVENT_FIELDS = {
-    "event.type": "The event type",
+    "event.type": (
+        "The event type: TRANSFER, MFS_CASHOUT, CARD_TXN (a card payment), BILL_PAY, SALARY_CREDIT, REMITTANCE_IN, "
+        "LOGIN, SIM_SWAP, DEVICE_CHANGE, PASSWORD_RESET, BENEFICIARY_ADD, ANALYST_VERDICT"
+    ),
     "event.amount": "The amount in whole Taka (money events)",
     "event.account_id": "The customer's own account at the bank (money events)",
     "event.customer.id": "The customer",

@@ -1,0 +1,3 @@
+# Railway config as code: restart the service whenever it exits, so a crash never leaves the URL dead.
+[deploy]
+restartPolicyType = "ALWAYS"
