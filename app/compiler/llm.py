@@ -1,5 +1,199 @@
-"""LLM rule compiler (filled in with the OpenRouter client in the next step)."""
+"""LLM rule compiler through OpenRouter: one rule text in, one validated rule tree out."""
+
+import asyncio
+import json
+import os
+import re
+import time
+from typing import Any
+
+from openrouter import OpenRouter
+
+from app.compiler.validate import InvalidRule, normalize_rule
+from app.keywords import BUILTINS, EVENT_FIELDS, FEATURES
+
+BUDGET_S = 6.0  # whole compile of one rule, retries included; the request limit is 8 s
+CALL_TIMEOUT_S = 5.0
+
+_client: OpenRouter | None = None
+
+
+def _get_client() -> OpenRouter:
+    global _client
+    if _client is None:
+        key = os.environ.get("OPENROUTER_API_KEY")
+        if not key:
+            raise RuntimeError("OPENROUTER_API_KEY is not set")
+        _client = OpenRouter(api_key=key)
+    return _client
+
+
+def _keyword_table() -> str:
+    lines = ["Event fields (read from the current event):"]
+    lines += [f"- {k}: {v}" for k, v in EVENT_FIELDS.items()]
+    lines.append("Built-in facts:")
+    lines += [f"- {k}: {v}" for k, v in BUILTINS.items()]
+    lines.append("Features (computed from tonight's history):")
+    lines += [f"- {k}: {f.meaning}" for k, f in FEATURES.items()]
+    return "\n".join(lines)
+
+
+EXAMPLE_TEXT = (
+    "Decline it as an account takeover and freeze the account when three things come together: the customer's "
+    "latest SIM swap was 60 minutes ago or less, it's a transfer to a payee this customer has never paid before, "
+    "and either the amount is at least 50000 Taka or this account already made at least 1 outgoing payment (a "
+    "transfer, MFS cash-out, card payment or bill payment) in the 10 minutes before this one. Once that matches, "
+    "don't check any further rules."
+)
+EXAMPLE_TREE = {
+    "when": {"all": [
+        {"fact": "f.mins_since_sim_swap", "op": "lte", "value": 60},
+        {"fact": "counterparty.is_new", "op": "eq", "value": True},
+        {"any": [{"fact": "event.amount", "op": "gte", "value": 50000},
+                 {"fact": "f.out_count_10m", "op": "gte", "value": 1}]},
+    ]},
+    "then": {"decision": "DECLINE", "reason": "ACCOUNT_TAKEOVER", "freeze": True},
+    "stop": True,
+}
+
+SYSTEM_PROMPT = f"""You compile one bank fraud rule, spoken in English, into an exact JSON rule. Output only JSON.
+
+Output shape:
+{{"when": CONDITION, "then": {{"decision": D, "reason": R, "freeze": BOOL}}, "stop": BOOL}}
+CONDITION is one of:
+  {{"fact": KEYWORD, "op": OP, "value": VALUE}}
+  {{"all": [CONDITION, ...]}}   every child true ("both ... and ...", "all of these:", "N things:")
+  {{"any": [CONDITION, ...]}}   at least one child true ("either ... or ...", "any one of these:")
+  {{"not": CONDITION}}          "it is not the case that ..."
+D: APPROVE ("approve it"), HOLD ("hold it"), DECLINE ("decline it").
+R: ACCOUNT_TAKEOVER ("as an account takeover"), MULE_ACTIVITY ("as mule activity"),
+   SOCIAL_ENGINEERING_SCAM ("as a social engineering scam"), CARD_TESTING ("as card testing"),
+   DORMANT_REACTIVATION ("as a dormant reactivation"), NONE ("with no fraud reason").
+freeze: true only when the text says "freeze the account" (DECLINE rules only), else false.
+stop: true for "don't check any further rules", false for "keep checking the rest".
+
+Operators and how the desk says them:
+  gte: "X or more", "at least X"      lte: "X or less", "no more than X"
+  gt: "more than X"                   lt: "less than X"
+  eq: "is X", "equals X"              neq: "is not equal to X", "is something other than X"
+  in: "is one of" [list]              not_in: "is none of" [list]
+  contains_any: "contains any of these, ignoring case:" [list of strings]
+  is_missing: "is missing or null" (value null)
+Values: numbers are integers exactly as written. Quoted text is a string, kept exactly (case, spaces,
+Bangla). true/false are booleans, null is null. "the number 1" is the integer 1 and "the string "7000"" is
+the string "7000", even when the fact holds another type: keep the stated type. Plain words for published
+enum values map to the exact value: "sent by RTGS" -> event.rail eq "RTGS", "elderly customers" ->
+event.customer.segment eq "ELDERLY", "aged 60 or more" -> event.customer.age_band eq "60+".
+An empty list is said as an empty list: keep it as [].
+Every part of the condition is said once; add nothing that is not said. Keep the nesting exactly as spoken.
+
+Facts: use exactly one KEYWORD from the table below per leaf: the one whose meaning fits every detail
+(what is counted, which event types, same account / customer / card / device / payee, the window in
+minutes, whether the current event counts). "Outgoing payments" means transfers, MFS cash-outs, card
+payments and bill payments. "A transfer to a payee they have never paid before" is
+counterparty.is_new eq true. If the text names something the table does not define (a risk score, a
+count over a window the table lacks, ...), use "unknown.<short_snake_name>" as the fact. Never
+substitute a nearby keyword or window.
+
+{_keyword_table()}
+
+Example text: {EXAMPLE_TEXT}
+Example output: {json.dumps(EXAMPLE_TREE)}"""
+
+_VALUE = {"anyOf": [
+    {"type": "string"}, {"type": "integer"}, {"type": "boolean"}, {"type": "null"},
+    {"type": "array", "items": {"anyOf": [{"type": "string"}, {"type": "integer"}, {"type": "boolean"}]}},
+]}
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "when": {"$ref": "#/$defs/cond"},
+        "then": {
+            "type": "object",
+            "properties": {
+                "decision": {"type": "string", "enum": ["APPROVE", "HOLD", "DECLINE"]},
+                "reason": {"type": "string", "enum": [
+                    "ACCOUNT_TAKEOVER", "MULE_ACTIVITY", "SOCIAL_ENGINEERING_SCAM", "CARD_TESTING",
+                    "DORMANT_REACTIVATION", "NONE"]},
+                "freeze": {"type": "boolean"},
+            },
+            "required": ["decision", "reason", "freeze"],
+        },
+        "stop": {"type": "boolean"},
+    },
+    "required": ["when", "then", "stop"],
+    "$defs": {"cond": {"anyOf": [
+        {"type": "object", "properties": {"fact": {"type": "string"}, "op": {"type": "string"}, "value": _VALUE},
+         "required": ["fact", "op", "value"]},
+        {"type": "object", "properties": {"all": {"type": "array", "items": {"$ref": "#/$defs/cond"}}},
+         "required": ["all"]},
+        {"type": "object", "properties": {"any": {"type": "array", "items": {"$ref": "#/$defs/cond"}}},
+         "required": ["any"]},
+        {"type": "object", "properties": {"not": {"$ref": "#/$defs/cond"}}, "required": ["not"]},
+    ]}},
+}
 
 
 async def compile_rule(text: str) -> dict:
-    raise RuntimeError("LLM compiler not configured")
+    """Ask the model, validate, retry once with the error if time remains."""
+    model = os.environ.get("OPENROUTER_MODEL")
+    if not model:
+        raise RuntimeError("OPENROUTER_MODEL is not set")
+    client = _get_client()
+    messages: list[dict[str, Any]] = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": text},
+    ]
+    deadline = time.monotonic() + BUDGET_S
+    last_error: Exception | None = None
+    for _ in range(2):
+        remaining = deadline - time.monotonic()
+        if remaining < 1.0:
+            break
+        timeout = min(CALL_TIMEOUT_S, remaining)
+        content = ""
+        try:
+            result = await asyncio.wait_for(
+                client.chat.send_async(
+                    model=model,
+                    messages=messages,
+                    temperature=0,
+                    max_tokens=1500,
+                    # Measured on Night 0: reasoning took 2-9.5 s (over budget) and erred once; none took 1-2.3 s.
+                    reasoning={"effort": "none"},
+                    response_format={"type": "json_schema",
+                                     "json_schema": {"name": "rule", "schema": SCHEMA, "strict": False}},
+                    timeout_ms=int(timeout * 1000),
+                ),
+                timeout,
+            )
+            content = _content(result)
+            return normalize_rule(_extract_json(content))
+        except (InvalidRule, ValueError) as exc:
+            last_error = exc
+            messages += [
+                {"role": "assistant", "content": content},
+                {"role": "user", "content": f"That output is invalid: {exc}. Reply with the corrected JSON only."},
+            ]
+        except Exception as exc:  # network, timeout, provider error
+            last_error = exc
+    raise RuntimeError(f"LLM compile failed: {last_error}")
+
+
+def _content(result: Any) -> str:
+    content = result.choices[0].message.content
+    if isinstance(content, list):  # content parts
+        content = "".join(getattr(p, "text", None) or (p.get("text", "") if isinstance(p, dict) else "") for p in content)
+    if not isinstance(content, str) or not content.strip():
+        raise ValueError("empty model output")
+    return content
+
+
+def _extract_json(content: str) -> Any:
+    try:
+        return json.loads(content)
+    except ValueError:
+        match = re.search(r"\{.*\}", content, re.S)  # models like to wrap JSON in prose or fences
+        if match is None:
+            raise ValueError("no JSON object in model output") from None
+        return json.loads(match.group(0))
