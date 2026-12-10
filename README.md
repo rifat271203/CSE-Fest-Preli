@@ -70,7 +70,7 @@ When several rules match without stopping, the most severe decision wins (DECLIN
 ## Tech stack
 
 - Python 3.13, FastAPI, Uvicorn
-- Rule compilation: OpenRouter Python SDK (`openrouter`): `deepseek/deepseek-v4.1-flash-1017` (thinking off) compiles, `typesafe/jev-1.14` verifies parser output
+- Rule compilation: OpenRouter Python SDK (`openrouter`): `anthropic/claude-haiku-5.5` (thinking off) compiles, `typesafe/jev-1.14` verifies parser output
 - Tests: pytest (async tests via anyio), httpx
 - Packaging: uv
 - Hosting: Railway (Dockerfile)
@@ -83,7 +83,7 @@ Open-source libraries: [FastAPI](https://fastapi.tiangolo.com/), [Uvicorn](https
 
 - Cursor (Grok)
 - Claude Code (Claude Opus 5.5)
-- Rule compilation at runtime: DeepSeek V4.1 Flash and TypeSafe Jev 1.14, served through OpenRouter
+- Rule compilation at runtime: Claude Haiku 5.5 and TypeSafe Jev 1.14, served through OpenRouter
 
 List any other models or coding assistants here before you submit.
 

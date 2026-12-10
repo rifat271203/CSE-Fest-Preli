@@ -15,14 +15,14 @@ from app.keywords import BUILTINS, EVENT_FIELDS, FEATURES
 
 log = logging.getLogger(__name__)
 
-MODEL = "deepseek/deepseek-v4.1-flash-1017"  # benchmarked: faster and more accurate than claude-haiku-5.5; gemini-3.5-flash-lite cannot turn thinking off
+MODEL = "anthropic/claude-haiku-5.5"  # team choice; gemini-3.5-flash-lite cannot turn thinking off
 BUDGET_S = 2.0  # whole compile of one rule, retries included (team decision: answer within 2 s)
 CALL_TIMEOUT_S = 2.0
 JEV_MODEL = "typesafe/jev-1.14"  # TypeSafe decisions model: probability that the parser's tree is right
 JEV_TIMEOUT_S = 2.0
 JEV_THRESHOLD = 0.5  # measured on 274 parser cases: rejects 17 correct trees, catches 249/274 corrupted ones
 # OpenRouter routing: fastest provider first, never above $0.80 per 1M output tokens (USD), and only
-# providers that honour every parameter we send (JSON schema output, reasoning off).
+# providers that honour every parameter we send (JSON output, reasoning off).
 PROVIDER = {"sort": "latency", "max_price": {"completion": 0.8}, "require_parameters": True}
 
 _client: OpenRouter | None = None
@@ -142,39 +142,6 @@ substitute a nearby keyword or window.
 Example text: {EXAMPLE_TEXT}
 Example output: {json.dumps(EXAMPLE_TREE)}"""
 
-_VALUE = {"anyOf": [
-    {"type": "string"}, {"type": "integer"}, {"type": "boolean"}, {"type": "null"},
-    {"type": "array", "items": {"anyOf": [{"type": "string"}, {"type": "integer"}, {"type": "boolean"}]}},
-]}
-SCHEMA = {
-    "type": "object",
-    "properties": {
-        "when": {"$ref": "#/$defs/cond"},
-        "then": {
-            "type": "object",
-            "properties": {
-                "decision": {"type": "string", "enum": ["APPROVE", "HOLD", "DECLINE"]},
-                "reason": {"type": "string", "enum": [
-                    "ACCOUNT_TAKEOVER", "MULE_ACTIVITY", "SOCIAL_ENGINEERING_SCAM", "CARD_TESTING",
-                    "DORMANT_REACTIVATION", "NONE"]},
-                "freeze": {"type": "boolean"},
-            },
-            "required": ["decision", "reason", "freeze"],
-        },
-        "stop": {"type": "boolean"},
-    },
-    "required": ["when", "then", "stop"],
-    "$defs": {"cond": {"anyOf": [
-        {"type": "object", "properties": {"fact": {"type": "string"}, "op": {"type": "string"}, "value": _VALUE},
-         "required": ["fact", "op", "value"]},
-        {"type": "object", "properties": {"all": {"type": "array", "items": {"$ref": "#/$defs/cond"}}},
-         "required": ["all"]},
-        {"type": "object", "properties": {"any": {"type": "array", "items": {"$ref": "#/$defs/cond"}}},
-         "required": ["any"]},
-        {"type": "object", "properties": {"not": {"$ref": "#/$defs/cond"}}, "required": ["not"]},
-    ]}},
-}
-
 
 async def compile_rule(text: str) -> dict:
     """Ask the model, validate, retry once with the error if time remains."""
@@ -196,13 +163,12 @@ async def compile_rule(text: str) -> dict:
                 client.chat.send_async(
                     model=MODEL,
                     messages=messages,
-                    temperature=0,
+                    # No temperature: Haiku 5.5 endpoints refuse it. No JSON schema: they refuse the recursive
+                    # condition schema, so plain JSON mode and normalize_rule do the checking.
                     max_completion_tokens=16384,
-                    # Thinking off. Measured on Night 0: reasoning took 2-9.5 s and erred once; none took 1-2.3 s.
-                    reasoning={"effort": "none"},
+                    reasoning={"effort": "none"},  # thinking off
                     provider=PROVIDER,
-                    response_format={"type": "json_schema",
-                                     "json_schema": {"name": "rule", "schema": SCHEMA, "strict": False}},
+                    response_format={"type": "json_object"},
                     timeout_ms=int(timeout * 1000),
                 ),
                 timeout,
