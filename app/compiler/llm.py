@@ -16,8 +16,10 @@ from app.keywords import BUILTINS, EVENT_FIELDS, FEATURES
 log = logging.getLogger(__name__)
 
 MODEL = "anthropic/claude-haiku-5.5"  # team choice; gemini-3.5-flash-lite cannot turn thinking off
-BUDGET_S = 2.0  # whole compile of one rule, retries included (team decision: answer within 2 s)
-CALL_TIMEOUT_S = 2.0
+# Whole compile of one rule, retries included. Worst path is Jev (2 s) then this: 6.5 s inside the 8 s limit.
+# 2 s was too tight: one Haiku call takes 1.7-2.3 s alone and more under load, so a slow call lost the LLM answer.
+BUDGET_S = 4.5
+CALL_TIMEOUT_S = 4.5  # one slow call may use it all; a retry still happens after a fast invalid answer
 JEV_MODEL = "typesafe/jev-1.14"  # TypeSafe decisions model: probability that the parser's tree is right
 JEV_TIMEOUT_S = 2.0
 JEV_THRESHOLD = 0.5  # measured on 274 parser cases: rejects 17 correct trees, catches 249/274 corrupted ones
@@ -49,12 +51,47 @@ def _keyword_table() -> str:
 
 
 KEYWORD_TABLE = _keyword_table()
+
+# How the desk speaks (Rule Language §1.7): shared by the compile prompt and Jev's check.
+CONVENTIONS = """Operators and how the desk says them:
+  gte: "X or more", "at least X"      lte: "X or less", "no more than X"
+  gt: "more than X"                   lt: "less than X"
+  eq: "is X", "equals X"              neq: "is not equal to X", "is something other than X"
+  in: "is one of" [list]              not_in: "is none of" [list], also for a list of one element
+  contains_any: "contains any of these, ignoring case:" [list of strings]
+  is_missing: "is missing or null" (value null)
+Grouping: "both ... and ...", "all of these:", "N things:" -> all; "either ... or ...", "any one of these:" -> any;
+"it is not the case that ..." -> not, over the whole group it covers. An empty list or group is said as one
+("one of an empty list of values, which is never true", "all of an empty list of conditions, which is always
+true") and compiles to [] exactly.
+Values: numbers are integers exactly as written. Quoted text is a string, kept exactly (case, spaces,
+Bangla). true/false are booleans, null is null. "whether X is false" is X eq false, never a not over
+X eq true: the two differ when X is missing. "the number 1" is the integer 1 and "the string "7000"" is
+the string "7000", even when the fact holds another type: keep the stated type. Plain words for published
+enum values map to the exact value: "sent by RTGS" -> event.rail eq "RTGS", "elderly customers" ->
+event.customer.segment eq "ELDERLY", "aged 60 or more" -> event.customer.age_band eq "60+".
+Every part of the condition is said once; nothing is added that is not said. Keep the nesting exactly as spoken.
+Outcome: "approve it" / "hold it" / "decline it" is then.decision, said even when it equals the default.
+"as an account takeover" / "as mule activity" / "as a social engineering scam" / "as card testing" /
+"as a dormant reactivation" / "with no fraud reason" is then.reason. "freeze the account" makes then.freeze
+true (DECLINE only); not said means false. "don't check any further rules" is stop true; "keep checking the
+rest" is stop false. The outcome may be said first or last, in one sentence or two.
+Facts: each leaf uses exactly one keyword from the table, the one whose meaning fits every detail (what is
+counted, which event types, same account / customer / card / device / payee, the window in minutes, whether
+the current event counts). "Outgoing payments" means transfers, MFS cash-outs, card payments and bill
+payments. "A transfer to a payee they have never paid before" is counterparty.is_new eq true. A text may
+name, on purpose, something the table does not define (a risk score, a count over a window the table lacks):
+that leaf uses a placeholder fact "unknown.<name>" or "x.undefined", which is correct, and never a nearby
+keyword or window."""
+
 JEV_QUESTION = {"correct": {
     "type": "noul",
     "instructions": "Is `compiled` an exact compilation of `rule_text` into the JSON rule language? Check every leaf "
                     "(fact keyword, operator, value), the all/any/not grouping, then.decision, then.reason, "
-                    "then.freeze and stop.",
-    "criteria": {"true": "Every part matches the text exactly.",
+                    "then.freeze and stop, using the desk's `conventions` and the `keyword_table`. Judge meaning, "
+                    "not wording: the order of children inside all/any does not matter, and a placeholder fact "
+                    "(unknown.* or x.undefined) is right for anything the table does not define.",
+    "criteria": {"true": "Every part matches the text exactly under the conventions.",
                  "false": "Any fact, operator, value, grouping, decision, reason, freeze or stop differs from the text."},
 }}
 
@@ -66,7 +103,7 @@ async def verify(text: str, tree: dict) -> bool:
             _get_client().alpha.decisions.create_async(
                 model=JEV_MODEL,
                 questions=JEV_QUESTION,
-                state={"rule_text": text, "compiled": tree, "keyword_table": KEYWORD_TABLE},
+                state={"rule_text": text, "compiled": tree, "conventions": CONVENTIONS, "keyword_table": KEYWORD_TABLE},
                 timeout_ms=int(JEV_TIMEOUT_S * 1000),
             ),
             JEV_TIMEOUT_S,
@@ -114,28 +151,8 @@ R: ACCOUNT_TAKEOVER ("as an account takeover"), MULE_ACTIVITY ("as mule activity
 freeze: true only when the text says "freeze the account" (DECLINE rules only), else false.
 stop: true for "don't check any further rules", false for "keep checking the rest".
 
-Operators and how the desk says them:
-  gte: "X or more", "at least X"      lte: "X or less", "no more than X"
-  gt: "more than X"                   lt: "less than X"
-  eq: "is X", "equals X"              neq: "is not equal to X", "is something other than X"
-  in: "is one of" [list]              not_in: "is none of" [list]
-  contains_any: "contains any of these, ignoring case:" [list of strings]
-  is_missing: "is missing or null" (value null)
-Values: numbers are integers exactly as written. Quoted text is a string, kept exactly (case, spaces,
-Bangla). true/false are booleans, null is null. "the number 1" is the integer 1 and "the string "7000"" is
-the string "7000", even when the fact holds another type: keep the stated type. Plain words for published
-enum values map to the exact value: "sent by RTGS" -> event.rail eq "RTGS", "elderly customers" ->
-event.customer.segment eq "ELDERLY", "aged 60 or more" -> event.customer.age_band eq "60+".
-An empty list is said as an empty list: keep it as [].
-Every part of the condition is said once; add nothing that is not said. Keep the nesting exactly as spoken.
-
-Facts: use exactly one KEYWORD from the table below per leaf: the one whose meaning fits every detail
-(what is counted, which event types, same account / customer / card / device / payee, the window in
-minutes, whether the current event counts). "Outgoing payments" means transfers, MFS cash-outs, card
-payments and bill payments. "A transfer to a payee they have never paid before" is
-counterparty.is_new eq true. If the text names something the table does not define (a risk score, a
-count over a window the table lacks, ...), use "unknown.<short_snake_name>" as the fact. Never
-substitute a nearby keyword or window.
+{CONVENTIONS}
+In your output, use "unknown.<short_snake_name>" for a fact the table does not define.
 
 {KEYWORD_TABLE}
 
