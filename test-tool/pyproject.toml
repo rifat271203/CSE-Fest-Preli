@@ -1,0 +1,13 @@
+[project]
+name = "night-watch-venom"
+version = "0.1.0"
+description = "Adversarial tester for our own Night Watch service"
+requires-python = ">=3.13"
+dependencies = ["aiohttp>=3.10"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
